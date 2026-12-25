@@ -23,7 +23,7 @@ page("/", "Home", "SPILHENST: Software for Circular DNA and RNA",
                 ("Synthetic biology", "/solutions/synthetic-biology", "Compose parts into circuits that stay readable", "own-cell"),
                 ("Teaching", "/solutions/teaching", "Show students the molecule and the reasoning together", "own-uptake")),
      lambda: news_band(),
-     pair(("Our mission", "/company", "own-facade", "sage"), ("Careers", "/careers", "own-lobby", "stone")),
+     pair(("Our mission", "/company", "own-facade", "sage"), ("Careers", "/careers", "stage", "stone")),
      kind="page", photo="cell-texture")
 
 

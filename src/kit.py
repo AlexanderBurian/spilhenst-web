@@ -312,6 +312,7 @@ ALT = {
  "own-primers": "Drawing of a short primer paired with a longer strand of DNA, a polymerase at its end",
  "own-plasmid": "Drawing of a complete plasmid, a closed ring of DNA with proteins on it", "own-enzymes": "Drawing of a restriction enzyme whose two halves close around DNA",
  "needles": "Four metal needles filling a rack of sample tubes", "own-platform": "Drawing of a long strand of DNA with ten different proteins on it", "own-strands": "Drawing of a DNA molecule whose two strands have parted, with their bases exposed",
+ "stage": "Man in a dark suit behind a pale desk with the SPILHENST name, a large strand of DNA on the screen behind him",
  "own-lobby": "Drawing of an entrance hall with a glowing glass wall and the SPILHENST name on it",
  "own-facade": "Drawing of a building clad in metal panels with the SPILHENST name on its front",
  "own-quantum": "Drawing of an open quantum computer, golden plates hanging from a steel flange engraved SPILHENST",

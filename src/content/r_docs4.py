@@ -63,7 +63,7 @@ Static files. Every page is HTML written to disk before anybody asks for it, so 
 | The stylesheet | One file, about 53 kB |
 | The script | One file, about 18 kB |
 | Typefaces | Three files, about 157 kB in total, served from this site |
-| Pictures | 30 photographs and 18 drawings of our own, rendered into every size and format the page needs |
+| Pictures | 31 photographs and 18 drawings of our own, rendered into every size and format the page needs |
 | Films | Ten, without sound, each in two sizes |
 
 There is no framework, no component library and no build step that downloads a thousand packages. The whole generator is about 540 lines of Python in three files, and the pages themselves are another four and a half thousand lines of text and structure.
@@ -84,7 +84,7 @@ Every one of them has a plain version behind it. With scripting switched off the
 
 ## Pictures
 
-The 30 photographs are from Unsplash, used under a licence that allows commercial use. Every one of them is credited by name on the [picture credits page](/legal/photo-credits). One film is from Pexels. The other films and 18 of the pictures are computer renderings we made ourselves, and the same page says what they are and what they are not.
+Of the 31 photographs, 30 are from Unsplash and one is from Pexels, all used under licences that allow commercial use. Every one of them is credited by name on the [picture credits page](/legal/photo-credits). One film is from Pexels too. The other films and 18 of the pictures are computer renderings we made ourselves, and the same page says what they are and what they are not.
 
 Each picture is rendered to several widths and served in a modern format, so a phone fetches a small file and a large screen fetches a large one. The pages that do not need a photograph do not have one.
 

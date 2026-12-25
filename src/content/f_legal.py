@@ -386,10 +386,12 @@ def credits():
 
 
 page("/legal/photo-credits", "Photo credits", "Photo Credits", "Authors and licences of the photographs used on the SPILHENST website, with links to the originals.",
-     '<section class="plain-open on-paper"><h1>Photo Credits</h1><p>The photographs on this website were made by independent authors who published them on Unsplash. We thank each of them. One film comes from Pexels. The other films and the drawn pictures are our own.</p></section>', credits,
+     '<section class="plain-open on-paper"><h1>Photo Credits</h1><p>The photographs on this website were made by independent authors who published them on Unsplash and, in one case, on Pexels. We thank each of them. One film comes from Pexels as well. The other films and the drawn pictures are our own.</p></section>', credits,
      text("Licence and editing", """The photographs are used under the [Unsplash License](https://unsplash.com/license), which permits commercial use without charge and does not require attribution. We name the authors because it is the right thing to do.
 
      The film of a microscope in the opening sequence was made by [Edward Jenner](https://www.pexels.com/video/laboratory-medical-medicine-virus-4114797/) and published on Pexels under the [Pexels License](https://www.pexels.com/license/), which also permits commercial use without charge. We shortened it, cropped it and made it darker and colder.
+
+     The man behind the desk was photographed by [Mohamed Abdelghaffar](https://www.pexels.com/photo/elegant-young-man-in-a-black-suit-posing-indoors-33290974/) and published on Pexels under the same licence. We cut him out, adjusted the light and placed him on a stage that we drew on a computer. The desk, the screen and the room do not exist, and no such event took place. He is a model. He does not work for SPILHENST.
 
      We have cropped the photographs, reduced their size and toned down their colour and brightness so that they fit together. The originals look different and usually better.
 
