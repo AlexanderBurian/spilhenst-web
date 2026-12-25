@@ -88,10 +88,17 @@ def tile(name, path, line, photo, shape=""):
 
 
 def gel_tile(name, path, line, pick, *lanes):
-    """The same shape as tile(), filled with calculated band positions and nothing else. pick is the lane in violet."""
-    lo, hi = math.log10(400), math.log10(50000); w = 400 / (len(lanes) + 1); y = lambda f: 26 + 300 * (hi - math.log10(max(400, f))) / (hi - lo)
-    o = [f'<rect class="lane" x="{w * (pick + .62) - 6:.1f}" y="34" width="{w * .76 + 12:.1f}" height="300"/>']
-    for i, fr in enumerate(lanes): o += [f'<rect{" class=pick" if i == pick else ""} x="{w * (i + .62):.1f}" y="{y(f):.1f}" width="{w * .76:.1f}" height="4.2" rx="1.6" opacity="{min(1, (.5 if i == pick else .3) + 1.6 * f / sum(fr)):.2f}"/>' for f in fr]
+    """The same shape as tile(), filled with calculated band positions and nothing else. pick is the lane in violet.
+    Fragments too close to tell apart share one brighter band, as they do in a gel; anything under 400 bases has run off."""
+    lo, hi = math.log10(400), math.log10(50000); w = 400 / (len(lanes) + 1); o = []
+    for i, fr in enumerate(lanes):
+        bands = []
+        for f in sorted(fr, reverse=True):
+            y = 24 + 255 * (hi - math.log10(f)) / (hi - lo)
+            if f < 400: continue
+            if bands and y - bands[-1][0] < 12: bands[-1][1] += f
+            else: bands.append([y, f])
+        o += [f'<rect{" class=pick" if i == pick else ""} x="{w * (i + .62):.1f}" y="{y:.1f}" width="{w * .76:.1f}" height="5" opacity="{min(1, (.5 if i == pick else .3) + 1.6 * f / sum(fr)):.2f}"/>' for y, f in bands]
     return f'<a class="tile" href="{path}"><svg class="plot" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{"".join(o)}</svg><div class="cap"><h2>{esc(name)}</h2><p>{esc(line)}</p></div><span class="go" aria-hidden="true"></span></a>'
 
 
