@@ -1,7 +1,7 @@
 """Builds the SPILHENST website into ../site. Run: python build.py
 Pages are defined in content/*.py with the blocks from kit.py. Links are written as /section/page and
 turned into relative .html links here, so the site works from a server and straight from disk."""
-import html, importlib, json, os, re, shutil, sys, time
+import functools, hashlib, html, importlib, json, os, re, shutil, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 SRC = Path(__file__).parent; OUT = SRC.parent / "site"
@@ -155,12 +155,21 @@ def shell(pg):
 BAD = []
 
 
+@functools.cache
+def stamp(path):
+    """The version of a file under /assets, taken from its content: a browser that keeps an old copy asks for the new one at once."""
+    f = OUT / path; m = re.fullmatch(r"(.+)-\d+\.(avif|jpg)", f.name); origin = SRC / "photos" / f"{m[1]}.jpg" if m else f
+    f = origin if origin.exists() else f
+    return "?v=" + hashlib.sha256(f.read_bytes()).hexdigest()[:8] if f.exists() and f.suffix != ".woff2" else ""
+
+
 def relink(page, text):
     here = Path(file_of(page)).parent
     def fix(m):
         attr, target = m.group(1), m.group(2)
         path, _, frag = target.partition("#")
-        if path.startswith("/assets/"): to = path[1:]
+        tail = ""
+        if path.startswith("/assets/"): to = path[1:]; tail = stamp(to)
         else:
             key = path.rstrip("/") or "/"
             if path == "/": to = "index.html"
@@ -169,10 +178,10 @@ def relink(page, text):
                     BAD.append((page, target)); frag = ""
                     while key not in PAGES: key = key.rsplit("/", 1)[0] or "/"
                 to = file_of(key)
-        return f'{attr}="{os.path.relpath(to, here).replace(os.sep, "/")}{"#" + frag if frag else ""}"'
+        return f'{attr}="{os.path.relpath(to, here).replace(os.sep, "/")}{tail}{"#" + frag if frag else ""}"'
     text = text.replace('data-root="/"', f'data-root="{(os.path.relpath(".", here).replace(os.sep, "/") + "/") if str(here) != "." else ""}"')
     text = re.sub(r'(href|src|data-src|data-index|poster|data-poster)="(/[^"]*)"', fix, text)
-    return re.sub(r'(data-srcset|srcset)="([^"]+)"', lambda m: m.group(1) + '="' + re.sub(r"/assets/\S+", lambda a: os.path.relpath(a.group(0)[1:], here).replace(os.sep, "/"), m.group(2)) + '"', text)
+    return re.sub(r'(data-srcset|srcset)="([^"]+)"', lambda m: m.group(1) + '="' + re.sub(r"/assets/\S+", lambda a: os.path.relpath(a.group(0)[1:], here).replace(os.sep, "/") + stamp(a.group(0)[1:]), m.group(2)) + '"', text)
 
 
 def photos():
@@ -198,14 +207,14 @@ def main():
     for f in sorted((SRC / "content").glob("*.py")): importlib.import_module(f.stem)
     shutil.copytree(SRC / "assets", OUT / "assets", dirs_exist_ok=True)
     kit.finish(PAGES)
+    idx = [[file_of(p), g["name"], g["desc"], re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", "".join(g["blocks"]))))[:900]] for p, g in PAGES.items() if (not g["noindex"] or g.get("fiction")) and p != "/search"]
+    (OUT / "assets/search-index.js").write_text("window.SEARCH=" + json.dumps(idx, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     written = set()
     for path, pg in PAGES.items():
         f = OUT / file_of(path); f.parent.mkdir(parents=True, exist_ok=True); written.add(f.resolve())
         f.write_text(relink(path, shell(pg)), encoding="utf-8", newline="\n")
     for f in OUT.rglob("*.html"):
         if f.resolve() not in written: f.unlink()
-    idx = [[file_of(p), g["name"], g["desc"], re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", "".join(g["blocks"]))))[:900]] for p, g in PAGES.items() if (not g["noindex"] or g.get("fiction")) and p != "/search"]
-    (OUT / "assets/search-index.js").write_text("window.SEARCH=" + json.dumps(idx, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     urls = "".join(f"<url><loc>{url_of(p)}</loc>{'<lastmod>' + g['date'] + '</lastmod>' if g['date'] else ''}</url>\n" for p, g in PAGES.items() if not g["noindex"])
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE['url']}/sitemap.xml\n", encoding="utf-8")
