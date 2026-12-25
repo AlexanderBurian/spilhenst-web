@@ -42,7 +42,7 @@ sol("/solutions/molecular-cloning", "Molecular cloning", "Software for Molecular
           ("Can it replace our present software?", "We do not know your present software. If it reads annotated files from several programs and you depend on that, the answer today is no. This belongs to the exchange stage."),
           ("Does our data leave the building?", "No. The application contains no network functions. See [data handling](/trust/data-handling)."),
           ("Is there a price for academic groups?", "There will be separate terms for schools and universities. No price has been set. The principles are under [software licence](/legal/software-licence)."), tone="stone"),
-    nxt=(("Cloning workspace", "/platform/cloning", "own-cloning"), ("Synthetic biology", "/solutions/synthetic-biology", "molecule")))
+    nxt=(("Cloning workspace", "/platform/cloning", "needles"), ("Synthetic biology", "/solutions/synthetic-biology", "molecule")))
 
 sol("/solutions/synthetic-biology", "Synthetic biology", "Software for Synthetic Biology", "How teams that design constructs from many parts can keep them readable: naming, direction, versions and an honest view of what software can know.", "cell-texture",
     "Many parts. One thing that has to make sense.", "Synthetic biology borrows its language from engineering: parts, devices, circuits. The comparison is useful as long as one remembers that these parts are alive to their surroundings. Our contribution is modest and practical. We keep the design readable.",

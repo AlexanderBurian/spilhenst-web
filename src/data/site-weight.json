@@ -2,29 +2,29 @@
  "pages": {
   "Homepage": {
    "desktop": {
-    "first": 3579,
-    "whole": 8023,
-    "requests": 25,
+    "first": 3558,
+    "whole": 7719,
+    "requests": 19,
     "by": {
-     "Page text": 71,
-     "Styles": 52,
-     "Pictures": 856,
-     "Script": 18,
+     "Page text": 70,
+     "Pictures": 553,
+     "Styles": 51,
      "Films": 6960,
+     "Script": 18,
      "Fonts": 66
     }
    },
    "phone": {
-    "first": 1265,
-    "whole": 3025,
-    "requests": 25,
+    "first": 1228,
+    "whole": 2705,
+    "requests": 19,
     "by": {
-     "Page text": 71,
-     "Styles": 52,
-     "Pictures": 946,
-     "Fonts": 66,
+     "Page text": 70,
+     "Styles": 51,
+     "Pictures": 627,
+     "Films": 1873,
      "Script": 18,
-     "Films": 1873
+     "Fonts": 66
     }
    }
   },
@@ -35,20 +35,20 @@
     "requests": 14,
     "by": {
      "Page text": 40,
-     "Styles": 52,
      "Pictures": 508,
+     "Styles": 51,
      "Script": 18,
      "Fonts": 44
     }
    },
    "phone": {
     "first": 293,
-    "whole": 484,
-    "requests": 14,
+    "whole": 302,
+    "requests": 10,
     "by": {
      "Page text": 40,
-     "Styles": 52,
-     "Pictures": 331,
+     "Styles": 51,
+     "Pictures": 149,
      "Script": 18,
      "Fonts": 44
     }
@@ -57,14 +57,14 @@
   "Plasmid map": {
    "desktop": {
     "first": 345,
-    "whole": 399,
-    "requests": 12,
+    "whole": 390,
+    "requests": 11,
     "by": {
      "Page text": 69,
-     "Styles": 52,
-     "Pictures": 195,
-     "Fonts": 66,
-     "Script": 18
+     "Styles": 51,
+     "Pictures": 186,
+     "Script": 18,
+     "Fonts": 66
     }
    },
    "phone": {
@@ -73,10 +73,10 @@
     "requests": 12,
     "by": {
      "Page text": 69,
-     "Styles": 52,
+     "Styles": 51,
      "Pictures": 124,
-     "Fonts": 66,
-     "Script": 18
+     "Script": 18,
+     "Fonts": 66
     }
    }
   },
@@ -87,9 +87,9 @@
     "requests": 8,
     "by": {
      "Page text": 36,
-     "Styles": 52,
-     "Fonts": 132,
+     "Styles": 51,
      "Script": 18,
+     "Fonts": 132,
      "Pictures": 8
     }
    },
@@ -99,7 +99,7 @@
     "requests": 8,
     "by": {
      "Page text": 36,
-     "Styles": 52,
+     "Styles": 51,
      "Script": 18,
      "Fonts": 132,
      "Pictures": 8

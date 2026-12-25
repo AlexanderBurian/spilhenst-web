@@ -200,7 +200,7 @@ exec(open(__file__.replace("film.py","acts.py"),encoding="utf-8").read())
 for part in ("views.py","stills.py","desk.py"):
     if "film_"+SCENE not in globals(): exec(open(__file__.replace("film.py",part),encoding="utf-8").read())
 t0=time.time(); globals()["film_"+SCENE](); print("TIME build",round(time.time()-t0,1),flush=True)
-sc.render.engine="BLENDER_EEVEE"; e=sc.eevee; e.taa_render_samples=SM; e.use_shadows=True; e.use_raytracing=SCENE not in ("dust","haze","fork","orbit","recombine","crossing","uptake","tree","guide","insert","primers","ligate","plasmid","enzymes")
+sc.render.engine="BLENDER_EEVEE"; e=sc.eevee; e.taa_render_samples=SM; e.use_shadows=True; e.use_raytracing=SCENE not in ("dust","haze","fork","orbit","recombine","crossing","uptake","tree","guide","insert","primers","ligate","plasmid","enzymes","strands","platform")
 for q,v in (("volumetric_tile_size","4"),("volumetric_samples",96),("volumetric_sample_distribution",.75),("use_volumetric_shadows",True),("volumetric_shadow_samples",24),("use_volume_custom_range",True),("volumetric_start",2.0),("volumetric_end",130.0 if SCENE=="campus" else 78.0 if SCENE=="orbit" else 42.0),("volumetric_light_clamp",0),("shadow_pool_size","1024")):
     try: setattr(e,q,v)
     except Exception as x: print("skip",q,x)

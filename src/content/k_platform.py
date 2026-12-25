@@ -145,9 +145,9 @@ view("/platform/gel", "Gel", "Gel Preview", "The SPILHENST gel preview draws the
            ("Can it read a photograph of my gel?", "No. It draws an expectation and does not analyse images."),
            ("Can I print it?", "Not in the current build. A printable summary of a complete plan belongs to the construction stage of the [roadmap](/company/roadmap).")
            , tone="black"),
-     nxt=(("Enzymes", "/platform/enzymes", "own-enzymes"), ("Cloning", "/platform/cloning", "own-cloning")))
+     nxt=(("Enzymes", "/platform/enzymes", "own-enzymes"), ("Cloning", "/platform/cloning", "needles")))
 
-view("/platform/cloning", "Cloning", "Cloning Planner", "The SPILHENST cloning workspace shows which construct an assembly should produce and draws the expected product before work at the bench begins.", "own-cloning",
+view("/platform/cloning", "Cloning", "Cloning Planner", "The SPILHENST cloning workspace shows which construct an assembly should produce and draws the expected product before work at the bench begins.", "needles",
      "See the product before you make it.", "Joining two pieces of DNA is routine. Joining the right two, in the right direction, with nothing lost in between, still goes wrong every day. Most of these mistakes can be found on paper, if the paper can count.",
      triple(("Restriction", "Pieces that share an end", "You choose the vector, the insert and the enzymes. The workspace shows the pieces and judges whether their ends fit together."),
             ("Overlap", "Pieces that share a sequence", "For assembly by overlap the workspace looks at the shared stretches and shows the order in which the parts would join."),

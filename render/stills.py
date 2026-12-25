@@ -71,3 +71,34 @@ def film_enzymes():
     EACH.append(each); sun=(4.8,16,8.5)
     area((5.5,15,13),(0,0,.5),9800,7,5,(1,.20,.13)); area((-14,3,6),(0,0,0),1900,1.2,6,(1,.36,.26)); area((-5,-9,7),(0,0,0),430,3,4,(1,.74,.66))
     water(sun,((0,(.016,.002,.002)),(.35,(.26,.022,.018)),(1,(1,.17,.11))),((0,.085),(LAST,.055)),((0,.12),(LAST,.05)),.72); specks((1,.42,.32),kk); camera((.1,-14.2,.5),(0,0,.1),31,1.9,(0,-1.2,0))
+def bent(q,j):
+    """A free base does not stand to attention: it leans, bends and differs in length from its neighbours."""
+    v=lambda i:Vector((nz(j*5.3+i,41),nz(j*4.7+i,42),nz(j*6.1+i,43))); n=len(q)-1; l=(q[-1]-q[0]).length; k=1+.45*nz(j*3.9,44); return [q[0]+(p-q[0])*k+l*(.75*v(0)*(i/n)+.55*v(7)*(i/n)**2) for i,p in enumerate(q)]
+def film_strands():
+    """Both strands of one DNA have parted for a moment. The bases stand open on either side and loose ones drift past."""
+    world((.0003,.0006,.0012)); k=hide("k",(.013,.019,.030),.28,.25,.5,.12); kk=hide("kk",(.010,.013,.019),coat=.25,bump=.3); g=hide("g",(.150,.195,.260),.30,.15,.5,.12); st,rg,ln,bs=threads(k,g); r_=random.Random(8); E=2.9
+    d=Vector((.80,.12,.58)).normalized(); o=Vector((0,.3,0)); up=Vector((-.55,-.30,.78)).normalized(); side=protein(HAND,kk,.98)
+    loose_=[(Vector((r_.uniform(-4.2,4.2),r_.uniform(-3.2,1.5),r_.uniform(-3.4,3.4))),Vector((r_.uniform(-1,1),r_.uniform(-1,1),r_.uniform(-1,1))).normalized()) for _ in range(13)]
+    def each(f):
+        t=f/FPS; P,a=rope(o,d,-14,14,51,t,.60)
+        def gap(x,s_): w=soft(-E,-E+1.5,x)*soft(E,E-1.5,x); return .86*w,up*(s_*(1.18+.16*nz(x*.7,s_+5)))+Vector((0,.22*nz(x*.6,s_+9),0))
+        x=Duplex(P,a,12,up,gap=gap); L,T,R_,G=[],[],[],[]
+        for s_ in (1,-1):
+            l,w=x.strand(-13.6,13.6,s_); L.append(l); T.append(w); r,h=x.stubs(-E+.75,E-.75,s_,k=.84); R_+=[bent(q,j*2+s_) for j,q in enumerate(r)]; G+=[[z*(1+.22*nz(j*2.3+i*.9,s_+31)) for i,z in enumerate(q)] for j,q in enumerate(h)]
+        for u0,u1 in ((-13.4,-E+.7),(E-.7,13.4)): r,h=x.pairs(u0,u1); R_+=r; G+=h
+        st.tubes(L,T); rg.tubes(R_,G); bs.tubes([bent([p+q*z+Vector((.10*t,0,.06*t)) for z in (0,.05,.13,.24,.36,.47,.56,.61)],i*3+9) for i,(p,q) in enumerate(loose_)],[[.5,1.6,1.9,1.05,1.35,1.55,1.05,.3] for _ in loose_]); sit(side,x,-E-2.0,2.0+.08*math.sin(t),1.12)
+    EACH.append(each); sun=(4.4,16,9.0)
+    area((5,15,13),(0,0,.5),10000,7,5,(.30,.56,1)); area((-14,3,6),(0,0,0),1900,1.2,6,(.42,.66,1)); area((-4,-9,7),(0,0,0),480,3,4,(.70,.84,1))
+    water(sun,((0,(.003,.007,.016)),(.35,(.022,.068,.165)),(1,(.30,.58,.95))),power=1.10); specks((.66,.82,1),kk); camera((.3,-12.4,.4),(.05,0,.05),31,1.9,(0,-.8,0))
+def film_platform():
+    """Ten instruments over one sequence: ten different proteins at work along a single DNA."""
+    world((.0005,.0006,.0007)); k=hide("k",(.020,.021,.023),.28,.25,.5,.12); kk=hide("kk",(.013,.0135,.0145),coat=.25,bump=.3); st,rg=Live(k,.104),Live(k,.056); r_=random.Random(21); N=10; pol=[]
+    for i in range(N):  # each has its own shape: lobes placed around the groove
+        q=r_.uniform(0,6.3); lobes=tuple((r_.uniform(.62,.95)*math.cos(q+j*6.28/n),r_.uniform(.62,.95)*math.sin(q+j*6.28/n),r_.uniform(-.8,.8),r_.uniform(.42,.72)) for n in (r_.choice((2,3,3,4)),) for j in range(n)); pol.append((protein(lobes,kk,.86,2.2),r_.uniform(.62,.88),r_.uniform(0,6.3)))
+    d=Vector((.985,.10,-.06)).normalized(); up=Vector((0,-.25,1)).normalized()
+    def each(f):
+        t=f/FPS; P,a=rope(Vector((0,.6,.1)),d,-15,15,63,t,.42,lambda s:Vector((0,.42*math.sin(s*.27+.6),.62*math.cos(s*.46+.4)))); x=Duplex(P,a,4,up,R=.66,RISE=.26,PITCH=2.75); L,T=zip(*(x.strand(-14.6,14.6,s_) for s_ in (1,-1))); st.tubes(L,T); rg.tubes(*x.pairs(-14.4,14.4))
+        for i,(e,size,turn) in enumerate(pol): sit(e,x,-10.6+2.36*i+.5*nz(i*1.7,3),turn+.1*t,size)
+    EACH.append(each); sun=(3.6,17,7.5)
+    area((4,16,11),(0,0,.5),13000,9,5,(.86,.93,1)); area((-15,4,5),(0,0,0),2100,1.2,6,(.90,.95,1)); area((-4,-10,7),(0,0,0),520,4,4,(1,.96,.90))
+    water(sun,((0,(.0025,.0028,.0032)),(.35,(.034,.038,.043)),(1,(.66,.73,.80))),power=.80); specks((.88,.94,1),kk); camera((.2,-14.6,.5),(0,0,.05),30,2.2,(0,-.9,0))

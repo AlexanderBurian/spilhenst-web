@@ -87,15 +87,11 @@ def tile(name, path, line, photo, shape=""):
     return f'<a class="tile {shape}" href="{path}">{pic(photo, "", s)}<div class="cap"><h2>{esc(name)}</h2><p>{esc(line)}</p></div><span class="go" aria-hidden="true"></span></a>'
 
 
-def gel_tile(name, path, line, pick, at, *lanes):
-    """The same shape as tile(), filled with calculated band positions. pick is the lane under the cursor, at the fragment it is reading."""
-    lo, hi = math.log10(400), math.log10(50000); w = 400 / (len(lanes) + 1); y = lambda f: 26 + 300 * (hi - math.log10(max(400, f))) / (hi - lo); r = lambda x, y, w, h, more="": f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:g}"{more}/>'
-    x = lambda i: w * (i + .62); o = [r(x(pick) - 6, 34, w * .76 + 12, 300, ' class="lane"')]
-    for i, fr in enumerate(lanes):
-        o.append(r(x(i), 40, w * .76, 2, ' class="pick"' if i == pick else ' opacity=".28"'))
-        o += [r(x(i), y(f), w * .76, 4.2, f' rx="1.6" opacity="{min(1, (.5 if i == pick else .3) + 1.6 * f / sum(fr)):.2f}"' + (' class="pick"' if i == pick else "")) for f in fr]
-    o += [r(0, y(f) + 1.8, 7, 1, ' opacity=".5"') + f'<text x="11" y="{y(f) + 5:.1f}">{f // 1000}k</text>' for f in (20000, 10000, 5000, 2000, 1000)]
-    g = y(at) + 2.1; o.append(f'<path class="read" d="M42 {g:.1f}H400"/>' + r(x(pick) + w * .76 + 10, g - 9, 46, 18, ' class="pick" rx="2"') + f'<text class="tag" x="{x(pick) + w * .76 + 33:.1f}" y="{g + 3.6:.1f}">{at:,}</text>')
+def gel_tile(name, path, line, pick, *lanes):
+    """The same shape as tile(), filled with calculated band positions and nothing else. pick is the lane in violet."""
+    lo, hi = math.log10(400), math.log10(50000); w = 400 / (len(lanes) + 1); y = lambda f: 26 + 300 * (hi - math.log10(max(400, f))) / (hi - lo)
+    o = [f'<rect class="lane" x="{w * (pick + .62) - 6:.1f}" y="34" width="{w * .76 + 12:.1f}" height="300"/>']
+    for i, fr in enumerate(lanes): o += [f'<rect{" class=pick" if i == pick else ""} x="{w * (i + .62):.1f}" y="{y(f):.1f}" width="{w * .76:.1f}" height="4.2" rx="1.6" opacity="{min(1, (.5 if i == pick else .3) + 1.6 * f / sum(fr)):.2f}"/>' for f in fr]
     return f'<a class="tile" href="{path}"><svg class="plot" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{"".join(o)}</svg><div class="cap"><h2>{esc(name)}</h2><p>{esc(line)}</p></div><span class="go" aria-hidden="true"></span></a>'
 
 
@@ -299,10 +295,11 @@ todo = lambda what: f'<span class="todo">to be completed: {what}</span>'
 
 ALT = {
  "own-campus": "Drawing of a ring-shaped building beside dark water at dusk", "own-cell": "Drawing of a cell surface with red bacteria, in the manner of an electron micrograph", "own-inject": "Drawing of a needle entering a single cell",
- "own-ringtop": "Drawing of a ring of DNA held in a round instrument, seen from above", "own-deep": "Drawing of a DNA strand hanging below a cell membrane",
+
  "own-crossing": "Drawing of two DNA molecules crossing and exchanging strands", "own-uptake": "Drawing of a bacterium pulling a DNA molecule in through an opening in its surface",
- "own-primers": "Drawing of a short primer paired with a longer strand of DNA, a polymerase at its end", "own-cloning": "Drawing of a DNA fragment turning into the gap of an open plasmid",
+ "own-primers": "Drawing of a short primer paired with a longer strand of DNA, a polymerase at its end",
  "own-plasmid": "Drawing of a complete plasmid, a closed ring of DNA with proteins on it", "own-enzymes": "Drawing of a restriction enzyme whose two halves close around DNA",
+ "needles": "Four metal needles filling a rack of sample tubes", "own-platform": "Drawing of a long strand of DNA with ten different proteins on it", "own-strands": "Drawing of a DNA molecule whose two strands have parted, with their bases exposed",
  "hall-dark": "Long, empty industrial hall with steel trusses", "hall-light": "Bright concrete hall with regular columns", "gantry": "Narrow service passage lined with pipes",
  "corridor": "Dark concrete passage under a strip of light", "tunnel": "Concrete tunnel receding into the dark", "concrete-level": "Empty underground hall with concrete columns", "surface-black": "Droplets on a black surface in raking light",
  "racks": "Rows of server racks in a dark room", "racks-panel": "Cabling on the back of a server rack", "wafer": "Close view of the circuits on a silicon wafer", "wafer-grid": "Grid of dies on a silicon wafer", "wafer-disc": "Silicon wafer seen edge to edge",

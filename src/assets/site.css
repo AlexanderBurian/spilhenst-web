@@ -618,8 +618,7 @@ blockquote p+p{margin-top:.8em}
 .js .ring-still{display:none}
 /* A tile that shows calculated data in place of a photograph */
 .tile .plot{position:absolute;inset:0;width:100%;height:100%;fill:currentColor;transition:opacity var(--base) var(--ease)}
-.plot .pick{fill:var(--violet)}.plot .lane{fill:var(--violet);opacity:.13}.plot .read{stroke:var(--violet);stroke-dasharray:3 3;opacity:.8}
-.plot text{font:500 9px var(--mono);opacity:.5}.plot .tag{fill:var(--black);opacity:1;text-anchor:middle}
+.plot .pick{fill:var(--violet)}.plot .lane{fill:var(--violet);opacity:.13}
 
 /* Plasmid map: a ring drawn from a sequence, which draws itself as the reader scrolls */
 .pmap{margin:0}
