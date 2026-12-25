@@ -235,7 +235,7 @@ The definition is the simplest one there is. A peak is a local maximum. Noise th
 The import, obviously: a column of numbers from a plate reader or a thermal cycler, pasted or read from a file, and saved with the project. After that, a second series on the same chart so two conditions can be compared, and a scale that says what the numbers are.
 
 Until then, treat this workspace as a preview of a view rather than as a tool. The [roadmap](/company/roadmap) places it in the measurement stage, after the parts of the program that people are waiting for.""",
-   nxt=(("Analysis", "/docs/analysis", "bubbles"), ("Roadmap", "/company/roadmap", "own-quantum")), photo="glass-rods")
+   nxt=(("Analysis", "/docs/analysis", "bubbles"), ("Roadmap", "/company/roadmap", "own-strands")), photo="glass-rods")
 
 dp("keyboard", "Keyboard and mouse", "Keyboard and Mouse Reference", "Every shortcut, menu command and mouse action in SPILHENST, collected in one table you can keep open beside the application.",
    "Everything in one place, because hunting for a shortcut is not work.",

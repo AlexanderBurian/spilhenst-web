@@ -53,7 +53,7 @@ co("/trust/data-handling", "Data handling", "Data Handling", "Where your SPILHEN
    numbered("The life of a project",
             ("Open", "You choose a file.", "The application reads the file you select and nothing else. It does not search your disk or build an index of what it finds there.", "glass-rods", None),
             ("Work", "It lives in memory.", "While you work, the project is in the memory of your computer. The current build does not save automatically, so unsaved changes are lost if the program closes.", "wafer", None),
-            ("Save", "You choose the place.", "The project is written as a readable text file, in the folder you pick. If that folder is synchronised with a cloud service, the synchronisation is done by that service and not by us.", "own-quantum", None),
+            ("Save", "You choose the place.", "The project is written as a readable text file, in the folder you pick. If that folder is synchronised with a cloud service, the synchronisation is done by that service and not by us.", "wafer-disc", None),
             ("Share", "You send it, if you want to.", "Sharing means sending a file by whatever route your institution approves. There is no link to forget about and no guest account to close.", "corridor", None),
             ("Delete", "Deleting is really deleting.", "Remove the file and it is gone from our point of view as well. There is no copy on a server and no recycle bin of ours.", "surface-black", None), tone="stone"),
    block("Who can see what", table(["Data", "On your computer", "At SPILHENST"], [["Sequences and annotations", "Yes, in files you save", "Never"], ["Project names", "Yes", "Never"], ["What you clicked", "Not recorded", "Never"], ["A file you attach to a support request", "Yes", "Until the request is closed"], ["Your email address, if you write to us", "Yes", "As stated in the privacy policy"]], "Applies to the current build"), "paper"),
@@ -76,7 +76,7 @@ co("/trust/known-limits", "Known limits", "Known Limits", "What the current SPIL
    ## How to use this page
 
    Read the row that touches your work before you depend on a result. If a limit is missing from the list, it is a fault in the list. Tell us through the [support page](/contact/support) and we will add it, usually before we fix it.""", "panel"),
-   pair(("Roadmap", "/company/roadmap", "own-quantum", "sage"), ("Quality", "/company/quality", "objective", "stone")))
+   pair(("Roadmap", "/company/roadmap", "own-strands", "sage"), ("Quality", "/company/quality", "objective", "stone")))
 
 co("/trust/responsible-use", "Responsible use", "Responsible Use", "The SPILHENST policy on responsible use: permitted, restricted and prohibited uses, duties of users and how concerns are handled.", "virions",
    opening("A tool for biology comes with a duty of care.", "black"),
@@ -102,7 +102,7 @@ co("/trust/responsible-use", "Responsible use", "Responsible Use", "The SPILHENS
    text("Raise a concern", """Write to the [contact address](/contact) with the subject line Responsible use. You do not need proof. Tell us what you saw and why it worries you. Reports are treated confidentially as described under [governance](/company/governance).
 
    Please do not include technical details that could themselves be dangerous. Say that you have them and we will arrange a suitable way to pass them on, or direct you to the authority that should receive them.""", "panel"),
-   pair(("Software licence", "/legal/software-licence", "own-node", "sage"), ("Export control", "/legal/export-control", "own-quantum", "stone")))
+   pair(("Software licence", "/legal/software-licence", "own-node", "sage"), ("Export control", "/legal/export-control", "own-chrom", "stone")))
 
 co("/trust/accessibility", "Accessibility", "Accessibility Statement", "How accessible the SPILHENST website and application are, what does not work yet and how to ask for content in another form.", "glass-sphere",
    opening("Who can use this, and who cannot yet."), 

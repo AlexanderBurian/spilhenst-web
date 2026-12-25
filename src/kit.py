@@ -44,7 +44,7 @@ def md(t):
 
 
 KEEP = {  # what must stay in the frame when a picture is cropped: the name on the machine or the building
-    "own-lobby": "20% 40%", "own-facade": "80% 75%", "own-quantum": "50% 0", "own-chrom": "45% 10%", "own-node": "60% 55%", "own-rotor": "45% 80%", "own-sequencer": "45% 15%", "own-vessel": "42% 65%"}
+    "own-lobby": "20% 40%", "own-facade": "80% 75%", "own-chrom": "45% 10%", "own-node": "60% 55%", "own-rotor": "45% 80%", "own-sequencer": "45% 15%", "own-vessel": "42% 65%"}
 
 
 def pic(name, alt="", sizes="100vw", eager=False):
@@ -315,7 +315,6 @@ ALT = {
  "stage": "Man in a dark suit behind a pale desk with the SPILHENST name, a large strand of DNA on the screen behind him",
  "own-lobby": "Drawing of an entrance hall with a glowing glass wall and the SPILHENST name on it",
  "own-facade": "Drawing of a building clad in metal panels with the SPILHENST name on its front",
- "own-quantum": "Drawing of an open quantum computer, golden plates hanging from a steel flange engraved SPILHENST",
  "own-chrom": "Drawing of a chromatography machine with two glass columns and six valves, engraved SPILHENST",
  "own-node": "Drawing of three stacked computing units in dark metal, engraved SPILHENST",
  "own-rotor": "Drawing of an ultracentrifuge rotor in black metal, engraved SPILHENST",

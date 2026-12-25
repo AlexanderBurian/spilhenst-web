@@ -130,7 +130,7 @@ co("/company/releases", "Release policy", "Release Policy", "How SPILHENST numbe
    text("Where we stand", """No version has been released to the public yet, so there is no number to quote. Work on the next version begins on 1 January 2027 and follows the order on the [roadmap](/company/roadmap).
 
    Vulnerabilities are handled separately, because timing works differently when a fault could be exploited. See [vulnerability disclosure](/trust/vulnerability-disclosure).""", "stone"),
-   pair(("Roadmap", "/company/roadmap", "own-quantum", "sage"), ("Commitments", "/company/commitments", "own-node", "stone")))
+   pair(("Roadmap", "/company/roadmap", "own-strands", "sage"), ("Commitments", "/company/commitments", "own-node", "stone")))
 
 co("/company/education", "Education", "Education", "How SPILHENST approaches teaching: public example data, material that explains the reasoning, and fair terms for schools and universities.", "own-vessel",
    opening("Teach the molecule and the reasoning together.", "black"), bleed("own-vessel"),
@@ -209,7 +209,7 @@ co("/company/governance", "Governance", "Governance", "Who is responsible at SPI
           ("Written decisions", "Reasons are recorded at the time", "Decisions that affect results, data or safety are recorded with the date, the options considered and the reason. A reason written afterwards is a story."),
           ("Conflicts of interest", "Declared first, then avoided", "Anyone who could gain personally from a decision says so and steps back from it. The declaration is kept with the record of the decision."),
           ("Money", "It does not buy a result", "Revenue comes from software and services around it. No payment can change what a calculation says or how an option is ranked."), tone="black"),
-   scene("own-quantum", tone="black"),
+   scene("own-facade", tone="black"),
    numbered("How a difficult decision is made",
             ("State it", "Write the question so that both answers are possible.", "A question phrased to have one reasonable answer has already been decided. We write it neutrally or we write it twice.", "surface-black", None),
             ("Check it", "Compare it with the principles.", "The [principles](/company/principles) are in order for a reason. We note which of them the decision strains.", "own-node", None),

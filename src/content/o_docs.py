@@ -22,7 +22,7 @@ DOCS = [("First steps", "/docs/first-steps", "Create or open a construct and fin
         ("How this website is built", "/docs/website", "The record of our own work on these pages")]
 
 
-def dp(slug, name, title, desc, h, intro, where, body, *blocks, nxt=(("Known limits", "/trust/known-limits", "surface-black"), ("Roadmap", "/company/roadmap", "own-quantum")), photo=None):
+def dp(slug, name, title, desc, h, intro, where, body, *blocks, nxt=(("Known limits", "/trust/known-limits", "surface-black"), ("Roadmap", "/company/roadmap", "own-strands")), photo=None):
     """One documentation page: opening, a lead, the reading column with its contents list, then the other pages."""
     path = f"/docs/{slug}"
     b = md(body); toc = "".join(f'<a href="#{i}">{t}</a>' for t, i in contents(b))

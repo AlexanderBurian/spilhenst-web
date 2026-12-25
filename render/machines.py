@@ -188,31 +188,6 @@ def film_vessel():
     for a in (math.radians(-95),math.radians(25),math.radians(145)): rod((2.4*math.cos(a),2.4*math.sin(a),-3.0),.20,4.2,pol,48); rod((2.4*math.cos(a),2.4*math.sin(a),-4.9),.42,.16,dk,48)
     area((-15,-9,9),(0,0,3),3400,2.2,14,(.88,.94,1)); area((14,-10,6),(0,0,4),1500,1.6,12,(1,.92,.82)); area((-2,-20,12),(0,0,4),900,16,3,(.9,.95,1))
     camera((-6.4,-22.5,2.2),(.62,0,4.25),58,.14,(-.8,-3.1,3.2)); key(sc.camera,"location",((0,(-7.0,-22.3,2.1)),(LAST,(-5.8,-22.7,2.3)))); straight(sc.camera)
-def film_quantum():
-    """A dilution refrigerator: gold plated stages, each colder than the one above, and the lines that reach the processor at the bottom."""
-    hall(-14,1.1,side=-1); au=steel("au",(.86,.56,.27),.20,centre=(0,0,0),grain=.05); auv=steel("auv",(.86,.56,.27),.22,2,grain=.04); st=steel("st",(.60,.61,.62),.18,2,grain=.04); body=paint("body",(.045,.049,.054),.40,.45); raw=steel("raw",(.86,.87,.88),.46); dk=paint("dk",(.026,.028,.031),.45); gap=solid("gap",(.003,.003,.003),.8)
-    top=revolve([(0,8.3),(3.45,8.3),(3.50,8.35),(3.50,9.75),(3.45,9.80),(3.95,9.84),(3.95,10.20),(0,10.20)],body,seg=360,smooth=24); engrave(top,5.0,(0,0,9.04),raw,.06,3.50,turn=math.radians(-12),smooth=24)
-    for p in ring(28,3.72,9.82): rod(p-Vector((0,0,.10)),.13,.16,st,6)
-    L=((7.0,3.05,.16),(5.45,2.85,.20),(4.05,2.65,.20),(2.80,2.45,.18),(1.45,2.30,.24)); za=8.3
-    for i,(z,r,t) in enumerate(L):
-        revolve([(0,z-t),(r-.03,z-t),(r,z-t+.03),(r,z-.03),(r-.03,z),(0,z)],au,seg=240,smooth=30)
-        screws(ring(30,r-.14,z),(0,0,1),.045,st,gap); screws(ring(30,r-.14,z-t),(0,0,-1),.045,st,gap); screws(ring(18,r-.52,z-t,.1),(0,0,-1),.060,st,gap)
-        for p in ring(3,r-.42,0,.5+i*.35)+ring(3,r-.95,0,1.2-i*.3): rod((p.x,p.y,(za+z)/2),.075,za-z,st if i%2 else auv,28); [rod((p.x,p.y,q),.17,.14,auv,32) for q in (z+.07,za-(.0 if i==0 else L[i-1][2])-.07)]
-        for a0,m in ((-2.32,auv),(-1.38,st),(-.55,auv),(.6,st),(2.3,auv)):  # rows of coaxial lines, each with one loop to take up the shrinking
-            for k in range(8):
-                e=Vector((math.cos(a0),math.sin(a0),0)); f=Vector((-e.y,e.x,0)); b=e*(r-.98 if m is st else r-.80)+f*((k-3.5)*.155); h0=za-(0 if i==0 else L[i-1][2]); rl=.17+.02*nz(k*.9,i); mid=(h0+z)/2+.10*nz(k*1.3+i,4)
-                P=[b+Vector((0,0,h0)),b+Vector((0,0,mid+.30))]+[b+f*(rl*math.sin(q))*1.0+e*(.10*q/TAU_-.05)+Vector((0,0,mid+rl*(math.cos(q)-1)*1.0+.20)) for q in (TAU_*j/22 for j in range(1,23))]+[b+Vector((0,0,mid-.12)),b+Vector((0,0,z))]
-                tube(P,.021,m,res=4); [rod((b.x,b.y,q),.052,.26,auv if (k+i)%3 else st,16) for q in (z+.15,z-t-.12)]
-        za=z-0
-    for (z0,r0,h,m) in ((5.45,.72,.85,st),(4.05,.60,.70,auv),(1.45,.78,.86,auv)): revolve([(0,z0),(r0,z0),(r0,z0+.08),(r0-.07,z0+.10),(r0-.07,z0+h-.10),(r0,z0+h-.08),(r0,z0+h),(0,z0+h)],m,seg=120)
-    tube([Vector(((.62+.03*math.sin(t*3))*math.cos(t),(.62)*math.sin(t),2.80+.12+.90*t/(TAU_*7))) for t in (TAU_*7*i/420 for i in range(421))],.050,st,res=6)
-    for p in ring(3,1.25,0,-1.9): rod((p.x,p.y,.55),.07,1.6,auv,24)
-    revolve([(0,-.05),(1.55,-.05),(1.58,-.02),(1.58,.10),(1.55,.13),(0,.13)],au,seg=200); screws(ring(20,1.42,-.05),(0,0,-1),.045,st,gap)
-    revolve([(0,-2.35),(.82,-2.35),(.90,-2.27),(.90,-.30),(1.02,-.28),(1.02,-.05),(0,-.05)],au,seg=200); screws(ring(12,.96,-.165),(0,0,-1),.03,st,gap)
-    for x in (-5.4,5.4): box((x,0,1),(.55,.55,30),dk,.04); screws([Vector((x,-.275,-9+j*1.1)) for j in range(19)],(0,-1,0),.09,st,gap)
-    box((0,0,10.62),(12,1.0,.80),dk,.05); box((0,0,10.62),(1.0,9,.80),dk,.05)
-    area((-13,-11,8),(0,0,4),3000,2.4,14,(.90,.95,1)); area((13,-9,4),(0,0,4),2000,2,14,(1,.90,.78)); area((0,-16,-7),(0,0,3),700,12,3,(.9,.95,1)); area((-6,-15,10.5),(-.7,-3.4,9),420,7,1.6,(.93,.97,1))
-    camera((-5.2,-24.5,3.6),(.10,0,5.75),50,.14,(-.7,-3.2,7.6)); key(sc.camera,"location",((0,(-6.0,-24.3,3.4)),(LAST,(-4.4,-24.7,3.8)))); straight(sc.camera)
 def film_chrom():
     """A chromatography system: two glass columns that part a mixture into bands, and the valves that feed them."""
     hall(-9,2.4,side=1); case=paint("case",(.095,.102,.110),.42); dark=paint("dark",(.016,.0175,.019),.46,.2); raw=steel("raw",(.86,.87,.88),.46); st=steel("st",(.58,.59,.60),.20,2,grain=.05); gap=solid("gap",(.003,.003,.003),.8); g=glassy("glass"); peek=solid("peek",(.42,.33,.20),.42); blue=solid("line",(.02,.09,.22),.30); amb=paint("amb",(.62,.30,.035),.5,0)

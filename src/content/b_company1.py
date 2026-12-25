@@ -32,7 +32,7 @@ co("/company", "Company", "Our Mission", "SPILHENST builds software for reading,
          ("Who is it for?", "People who design, check or teach genetic constructs: research groups, core facilities, and the students who will run both one day. It is not a consumer product, it is not a medical device, and it does not interpret anyone's personal genome."),
          ("Who runs the company?", "SPILHENST is independent. How decisions are made, and who is legally responsible for them, is set out under [governance](/company/governance) and in the [legal notice](/legal/notice)."),
          ("Do you work with institutions?", "We want to. Universities, core facilities and suppliers can read how we approach joint work under [partnerships](/company/partnerships) and [education](/company/education).")),
-   pair(("Principles", "/company/principles", "own-campus", "sage"), ("Roadmap", "/company/roadmap", "own-quantum", "stone")), kind="about")
+   pair(("Principles", "/company/principles", "own-campus", "sage"), ("Roadmap", "/company/roadmap", "own-strands", "stone")), kind="about")
 
 co("/company/principles", "Principles", "Our Principles", "The ten principles SPILHENST uses to decide what to build, what to refuse and how to behave when the two are hard to tell apart.", "own-campus",
    opening("Ten principles, and what each of them costs us.", "black"), bleed("own-campus"),
@@ -93,8 +93,8 @@ co("/company/commitments", "Commitments", "What You Can Expect From Us", "The co
          ("Escalate", "If the answer does not settle it, ask for a review. The steps, and the outside bodies you can turn to, are listed under [complaints](/legal/complaints).")),
    pair(("Release policy", "/company/releases", "wafer-disc", "stone"), ("Contact", "/contact", "corridor", "sage")))
 
-co("/company/roadmap", "Roadmap", "Roadmap", "What SPILHENST is working on, in what order and why. Development of the next version begins on 1 January 2027.", "own-quantum",
-   opening("The order of work, and the reasons for the order.", "black"), bleed("own-quantum"),
+co("/company/roadmap", "Roadmap", "Roadmap", "What SPILHENST is working on, in what order and why. Development of the next version begins on 1 January 2027.", "own-strands",
+   opening("The order of work, and the reasons for the order.", "black"), bleed("own-strands"),
    lead("Development of the next version starts on 1 January 2027. Below is the sequence we intend to follow. It has stages in place of dates wherever a date would be a guess.", "black"),
    today("What exists today", "own-campus",
          ("The current build", "Ten connected workspaces", "May 2026. Not offered for download"),

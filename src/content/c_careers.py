@@ -26,7 +26,7 @@ co("/careers", "Careers", "Careers", "Work at SPILHENST: engineering, scientific
           ("What you will not find", "Urgency for its own sake", "There is no prize for answering at midnight. Deadlines exist where another person depends on them. The remaining work takes the time that good work takes."),
           ("What we ask", "Write clearly, disagree early", "Most of our decisions are made in writing. You do not have to be a stylist. You do have to be able to say what you mean, and to say no while it is still cheap."),
           ("What we give", "Reasons, credit and quiet", "You will know why something is being built, your name will be on what you made, and your calendar will leave room for thinking."), tone="black"),
-   scene("own-quantum", tone="black"),
+   scene("own-campus", tone="black"),
    opens("Before you write to us",
          ("Are there open roles now?", "Look at [open roles](/careers/open-roles). It is always current. If it says there are none, there are none."),
          ("I do not know any biology. Is that a problem?", "Not for engineering, design or quality. Curiosity is required and the rest can be learned. For scientific software, experience with real sequences is necessary."),
@@ -185,7 +185,7 @@ co("/careers/how-we-work", "How we work", "How We Work", "The working habits of 
          ("Which language do you work in?", "Czech and English. Everything written for the product is in English."),
          ("What equipment do I get?", "What the work needs. You choose within a sensible budget and we do not hand out leftovers."),
          ("Do you support learning?", "Yes: books, courses and time to use them, agreed with you and written into your plan so that they do not lose to the next deadline."), tone="black"),
-   pair(("How we hire", "/careers/how-we-hire", "corridor", "sage"), ("Open roles", "/careers/open-roles", "own-quantum", "stone")))
+   pair(("How we hire", "/careers/how-we-hire", "corridor", "sage"), ("Open roles", "/careers/open-roles", "own-chrom", "stone")))
 
 co("/careers/how-we-hire", "How we hire", "How We Hire", "The SPILHENST hiring process in four steps: application, conversation, paid work sample and decision, with timing and what we look at.", "corridor",
    opening("Four steps, no riddles."), bleed("corridor"),
@@ -210,7 +210,7 @@ co("/careers/how-we-hire", "How we hire", "How We Hire", "The SPILHENST hiring p
          ("Can I apply again?", "Yes. If we suggested something to work on, six months is a sensible gap."),
          ("What happens to my data?", "It is used for this selection and deleted afterwards, unless you ask us to keep it. The details are in the [candidate privacy notice](/legal/candidate-privacy)."),
          ("I received an offer that looks odd.", "Read [recruitment fraud](/careers/recruitment-fraud). We never ask candidates for money and we never make an offer without a conversation.")),
-   pair(("Open roles", "/careers/open-roles", "own-quantum", "sage"), ("How we work", "/careers/how-we-work", "own-lobby", "stone")))
+   pair(("Open roles", "/careers/open-roles", "own-chrom", "sage"), ("How we work", "/careers/how-we-work", "own-lobby", "stone")))
 
 co("/careers/early-careers", "Early careers", "Early Careers", "Internships, student theses and first jobs at SPILHENST: what they involve, who supports you and how to propose a topic.", "own-sequencer",
    opening("Start with a real problem and somebody who will read your answer."), bleed("own-sequencer"),
@@ -234,7 +234,7 @@ co("/careers/early-careers", "Early careers", "Early Careers", "Internships, stu
    We answer every proposal. If we cannot supervise it well, we will say so, because a neglected student is worse than a declined one.""", "stone"),
    pair(("Education", "/company/education", "own-chrom", "sage"), ("How we hire", "/careers/how-we-hire", "corridor", "stone")))
 
-co("/careers/open-roles", "Open roles", "Open Roles", "Current vacancies at SPILHENST. The page is kept up to date and says so plainly when nothing is open.", "own-quantum",
+co("/careers/open-roles", "Open roles", "Open Roles", "Current vacancies at SPILHENST. The page is kept up to date and says so plainly when nothing is open.", "own-chrom",
    counted("Open roles", 0, "Open roles at the moment"),
    lead("We publish a vacancy when there is a budget, a task and a person ready to work with you. At present there is none. The next phase of development begins on 1 January 2027, and roles that follow from it will appear here first.", "black"),
    scene("own-facade", tone="black"),
@@ -260,4 +260,4 @@ co("/careers/recruitment-fraud", "Recruitment fraud", "Recruitment Fraud", "How 
          ("Tell us", "Forward the message to our contact address with the subject line Fraud. We cannot recover money, but we can warn others and report the sender."),
          ("If you have already paid or sent documents", "Contact your bank immediately and report the matter to the police. In the Czech Republic call 158. If you sent an identity document, ask the authority that issued it how to block it."), tone="black"),
    text("What we do about it", """We report false accounts and websites to the services that host them and keep a record of the reports we receive. We cannot prevent somebody from using our name, so the most effective protection is a public page that a careful person can find. If you found it, please pass it on.""", "stone"),
-   pair(("Open roles", "/careers/open-roles", "own-quantum", "sage"), ("Contact", "/contact", "corridor", "stone")))
+   pair(("Open roles", "/careers/open-roles", "own-chrom", "sage"), ("Contact", "/contact", "corridor", "stone")))
