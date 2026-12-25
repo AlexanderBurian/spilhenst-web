@@ -29,7 +29,7 @@ co("/trust/security", "Security", "Security", "Security at SPILHENST: an applica
          ("Does it require administrator rights?", "Running it does not. The installer for the public version has not been finished, so we cannot answer for installation yet."),
          ("Where are the logs?", "The application does not keep a log of your activity. If diagnostic logs are added, they will be off by default, stored on your computer and readable as text."),
          ("Will you complete our security questionnaire?", "Yes, truthfully, including the questions to which the answer is no. Send it to the [contact address](/contact) with the subject line Security.")),
-   pair(("Vulnerability disclosure", "/trust/vulnerability-disclosure", "corridor", "sage"), ("Data handling", "/trust/data-handling", "concrete-level", "stone")))
+   pair(("Vulnerability disclosure", "/trust/vulnerability-disclosure", "corridor", "sage"), ("Data handling", "/trust/data-handling", "own-node", "stone")))
 
 co("/trust/privacy", "Privacy", "Privacy", "The short version of the SPILHENST privacy policy: no cookies, no analytics, no accounts, and only the data you send us yourself.", "glass-rods",
    opening("We cannot lose what we never collected."), bleed("glass-rods"),
@@ -45,15 +45,15 @@ co("/trust/privacy", "Privacy", "Privacy", "The short version of the SPILHENST p
          ("Do you share data with anyone?", "Only with those who have to process it on our behalf, such as the hosting and email providers named in the privacy policy, and with authorities when the law obliges us."),
          ("How do I see what you hold about me?", "Write to us. The procedure and deadlines are under [your data rights](/legal/your-rights)."),
          ("Will this change when the product is sold?", "Selling requires an invoice, and an invoice contains personal data. The policy will be updated before the first sale, and the application will still not report on you.")),
-   pair(("Privacy policy", "/legal/privacy", "hall-dark", "sage"), ("Your data rights", "/legal/your-rights", "window-silhouette", "stone")))
+   pair(("Privacy policy", "/legal/privacy", "own-lobby", "sage"), ("Your data rights", "/legal/your-rights", "window-silhouette", "stone")))
 
-co("/trust/data-handling", "Data handling", "Data Handling", "Where your SPILHENST projects are stored, what formats they use, what the company never receives and how to protect sensitive files.", "concrete-level",
-   opening("Your sequences stay where you put them."), bleed("concrete-level"),
+co("/trust/data-handling", "Data handling", "Data Handling", "Where your SPILHENST projects are stored, what formats they use, what the company never receives and how to protect sensitive files.", "own-node",
+   opening("Your sequences stay where you put them."), bleed("own-node"),
    lead("Unpublished sequences can be worth years of work. Here is exactly what happens to them in our software. It is a short story because very little happens."),
    numbered("The life of a project",
             ("Open", "You choose a file.", "The application reads the file you select and nothing else. It does not search your disk or build an index of what it finds there.", "glass-rods", None),
             ("Work", "It lives in memory.", "While you work, the project is in the memory of your computer. The current build does not save automatically, so unsaved changes are lost if the program closes.", "wafer", None),
-            ("Save", "You choose the place.", "The project is written as a readable text file, in the folder you pick. If that folder is synchronised with a cloud service, the synchronisation is done by that service and not by us.", "concrete-level", None),
+            ("Save", "You choose the place.", "The project is written as a readable text file, in the folder you pick. If that folder is synchronised with a cloud service, the synchronisation is done by that service and not by us.", "own-quantum", None),
             ("Share", "You send it, if you want to.", "Sharing means sending a file by whatever route your institution approves. There is no link to forget about and no guest account to close.", "corridor", None),
             ("Delete", "Deleting is really deleting.", "Remove the file and it is gone from our point of view as well. There is no copy on a server and no recycle bin of ours.", "surface-black", None), tone="stone"),
    block("Who can see what", table(["Data", "On your computer", "At SPILHENST"], [["Sequences and annotations", "Yes, in files you save", "Never"], ["Project names", "Yes", "Never"], ["What you clicked", "Not recorded", "Never"], ["A file you attach to a support request", "Yes", "Until the request is closed"], ["Your email address, if you write to us", "Yes", "As stated in the privacy policy"]], "Applies to the current build"), "paper"),
@@ -76,7 +76,7 @@ co("/trust/known-limits", "Known limits", "Known Limits", "What the current SPIL
    ## How to use this page
 
    Read the row that touches your work before you depend on a result. If a limit is missing from the list, it is a fault in the list. Tell us through the [support page](/contact/support) and we will add it, usually before we fix it.""", "panel"),
-   pair(("Roadmap", "/company/roadmap", "tunnel", "sage"), ("Quality", "/company/quality", "objective", "stone")))
+   pair(("Roadmap", "/company/roadmap", "own-quantum", "sage"), ("Quality", "/company/quality", "objective", "stone")))
 
 co("/trust/responsible-use", "Responsible use", "Responsible Use", "The SPILHENST policy on responsible use: permitted, restricted and prohibited uses, duties of users and how concerns are handled.", "virions",
    opening("A tool for biology comes with a duty of care.", "black"),
@@ -98,11 +98,11 @@ co("/trust/responsible-use", "Responsible use", "Responsible Use", "The SPILHENS
             ("Screen features", "Each proposal is asked how it could be misused.", "The answer is recorded, and it can stop the feature. Convenience for many does not automatically outweigh serious harm by a few.", "wafer-grid", None),
             ("Limit scope", "We leave some things out.", "SPILHENST does not design pathogens, does not optimise harmful properties and does not interpret human genomes. These are choices and not gaps that are waiting to be filled.", "surface-black", None),
             ("Refuse", "We decline work that crosses the line.", "That applies to customers, partners and employees, and there is no price that changes it.", "corridor", None),
-            ("Cooperate", "We help when the law requires it.", "If we learn of a credible danger, we inform the competent authorities.", "hall-dark", None), tone="stone"),
+            ("Cooperate", "We help when the law requires it.", "If we learn of a credible danger, we inform the competent authorities.", "own-lobby", None), tone="stone"),
    text("Raise a concern", """Write to the [contact address](/contact) with the subject line Responsible use. You do not need proof. Tell us what you saw and why it worries you. Reports are treated confidentially as described under [governance](/company/governance).
 
    Please do not include technical details that could themselves be dangerous. Say that you have them and we will arrange a suitable way to pass them on, or direct you to the authority that should receive them.""", "panel"),
-   pair(("Software licence", "/legal/software-licence", "hall-dark", "sage"), ("Export control", "/legal/export-control", "tunnel", "stone")))
+   pair(("Software licence", "/legal/software-licence", "own-node", "sage"), ("Export control", "/legal/export-control", "own-quantum", "stone")))
 
 co("/trust/accessibility", "Accessibility", "Accessibility Statement", "How accessible the SPILHENST website and application are, what does not work yet and how to ask for content in another form.", "glass-sphere",
    opening("Who can use this, and who cannot yet."), 
@@ -161,7 +161,7 @@ co("/trust/artificial-intelligence", "Artificial intelligence", "Artificial Inte
    text("Why we are cautious", """A formula fails in the same way each time, which makes the failure possible to find. A trained model can be right a thousand times and then confidently wrong, in a way that nobody can trace. For some tasks that is an acceptable trade. For a number on which someone will act at the bench, it has to earn its place with evidence.
 
    We follow the European Union's Artificial Intelligence Act. In our present understanding the application is not an artificial intelligence system within the meaning of that law. If this changes, this page will say so.""", "stone"),
-   pair(("Scientific standards", "/company/scientific-standards", "glass-sphere", "sage"), ("Data handling", "/trust/data-handling", "concrete-level", "stone")))
+   pair(("Scientific standards", "/company/scientific-standards", "glass-sphere", "sage"), ("Data handling", "/trust/data-handling", "own-node", "stone")))
 
 co("/trust/supply-chain", "Software supply chain", "Software Supply Chain", "The components SPILHENST is built from, how they are chosen and updated, and what we publish about them.", "wafer",
    opening("Know what is inside.", "black"), bleed("wafer"),
@@ -217,10 +217,10 @@ co("/trust/vulnerability-disclosure", "Vulnerability disclosure", "Vulnerability
    ## Legal duties
 
    European rules on the cyber resilience of products with digital elements require manufacturers to report actively exploited vulnerabilities to the authorities. Once we place a product on the market, we will fulfil that duty in addition to informing you.""", UPDATED),
-   pair(("Security", "/trust/security", "racks-panel", "sage"), ("Incident response", "/trust/incident-response", "hall-dark", "stone")))
+   pair(("Security", "/trust/security", "racks-panel", "sage"), ("Incident response", "/trust/incident-response", "own-lobby", "stone")))
 
-co("/trust/incident-response", "Incident response", "Incident Response", "What SPILHENST does when a security incident, a data breach or a harmful software fault occurs, step by step and with deadlines.", "hall-dark",
-   opening("The plan for a bad day, written on a good one.", "black"), bleed("hall-dark"),
+co("/trust/incident-response", "Incident response", "Incident Response", "What SPILHENST does when a security incident, a data breach or a harmful software fault occurs, step by step and with deadlines.", "own-lobby",
+   opening("The plan for a bad day, written on a good one.", "black"), bleed("own-lobby"),
    lead("Nobody improvises well at three in the morning. This is the order in which we act when something goes wrong with our software, our website or the data we hold.", "black"),
    numbered("Six steps",
             ("Notice", "Someone says that something is wrong.", "A user, a researcher, a provider or our own checks. The time is written down, because deadlines count from this moment.", "window-silhouette", None),

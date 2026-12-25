@@ -370,7 +370,7 @@ Open the developer tools of your browser, choose the network view, switch off th
 
 article("development-starts-in-january", "Development of the next version starts on 1 January 2027", "Next Version: Development Starts January 2027",
     "SPILHENST begins work on the next version of its application on 1 January 2027. What comes first, what has to wait and why there is no release date.",
-    "2026-12-23", "Company", "tunnel",
+    "2026-12-23", "Company", "own-lobby",
     "On 1 January 2027 we begin to build the next version of SPILHENST. The first stage will produce almost nothing that you could show in a picture. We think that this is the right way to start.",
     """## What exists today
 

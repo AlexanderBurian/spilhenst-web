@@ -7,14 +7,14 @@ def sol(path, name, title, desc, photo, h, ld, *blocks, nxt):
     page(path, name, title, desc, opening(h, "black"), bleed(photo), lead(ld, "black"), *blocks, pair((a[0], a[1], a[2], "sage"), (b[0], b[1], b[2], "stone")), photo=photo)
 
 
-sol("/solutions/molecular-cloning", "Molecular cloning", "Software for Molecular Cloning", "How research groups can use SPILHENST to plan a construct, predict the result and keep the plan together with the sequence it belongs to.", "tubes",
+sol("/solutions/molecular-cloning", "Molecular cloning", "Software for Molecular Cloning", "How research groups can use SPILHENST to plan a construct, predict the result and keep the plan together with the sequence it belongs to.", "own-chrom",
     "Most failed constructs failed on paper first.", "Cloning is a craft of small steps, and each of them can be done well while the plan behind it is wrong. This page follows one construct from the first idea to the archive, and says where our software helps and where it does not.",
     triple(("Before", "Is the plan sound?", "Parts, direction, reading frame and the choice of enzymes. A mistake found here costs minutes."),
            ("During", "What should I see now?", "An expected length and an expected pattern for each check. A mistake found here costs days."),
            ("After", "What did we actually make?", "The sequence that came back from the sequencing service, compared with the plan. A mistake found here costs weeks."),
            ("Years later", "Can anybody still understand it?", "A file that opens, with names that mean something. A mistake found here usually costs the whole construct."), h="Four chances to find a mistake", tone="stone"),
     numbered("One construct, five decisions",
-             ("Choose", "Begin with the vector you really have.", "Open its sequence in the [editor](/platform/sequence) and draw the [map](/platform/plasmid-map). Compare it with the label on the tube and with the drawing in the group folder. Resolve every difference now.", "tubes", None),
+             ("Choose", "Begin with the vector you really have.", "Open its sequence in the [editor](/platform/sequence) and draw the [map](/platform/plasmid-map). Compare it with the label on the tube and with the drawing in the group folder. Resolve every difference now.", "own-rotor", None),
              ("Cut", "Find the enzymes that help.", "The [enzymes workspace](/platform/enzymes) shows single cutters. Then ask the opposite question of the insert: which of these enzymes must not be used, because they would cut it?", "colonies", None),
              ("Join", "Look at the joints.", "The [cloning workspace](/platform/cloning) shows which ends meet. Read the letters across each joint, and check the frame if a protein continues there.", "glass-rods", None),
              ("Predict", "Write down what success looks like.", "The [gel preview](/platform/gel) draws the pattern of the right product. Do the same for the most likely failure, the vector that closed without its insert. If the two look alike, choose another enzyme.", "surface-black", None),
@@ -65,7 +65,7 @@ sol("/solutions/synthetic-biology", "Synthetic biology", "Software for Synthetic
              ("Sketch", "Write the order of the parts in words.", "One line, from left to right, before opening any program. If the line is not clear, the construct will not be either.", "wave-lines", None),
              ("Compose", "Build the sequence part by part.", "Add a part, annotate it and look at the map. It is slower than pasting everything at once and faster than searching for a mistake in the whole.", "molecule", None),
              ("Challenge", "Let somebody else explain it to you.", "Give the project to a colleague who has not seen it and ask them to describe it aloud. Correct the names and not the colleague.", "lightbox", None),
-             ("Freeze", "Mark the version that was built.", "From the moment DNA exists, the file that describes it must not change. Continue with a copy.", "concrete-level", None), tone="stone"),
+             ("Freeze", "Mark the version that was built.", "From the moment DNA exists, the file that describes it must not change. Continue with a copy.", "own-node", None), tone="stone"),
     text("Responsibility grows with ability", """The easier it becomes to design a construct, the more important the question of whether it should be built. Software does not answer it, and we distrust software that claims to.
 
     Our position is public. SPILHENST is intended for legitimate research and teaching. It does not check sequences for hazards, and no result from it should be read as a statement about safety. For work that could cause harm outside the laboratory, we ask for the involvement of a biosafety committee before we provide any help.
@@ -107,7 +107,7 @@ sol("/solutions/teaching", "Teaching", "Software for Teaching Molecular Biology"
           ("Will there be a price for schools?", "There will be separate and simpler terms for education. Nothing has been fixed yet."),
           ("Do you collect data about students?", "No, neither in the application nor on this website. See [privacy](/trust/privacy)."),
           ("May I translate the lesson?", "Yes, for teaching, with a note on the source. See [copyright](/legal/copyright)."), tone="black"),
-    nxt=(("Education", "/company/education", "petri-hand"), ("Enzyme reference", "/reference/enzymes", "own-enzymes")))
+    nxt=(("Education", "/company/education", "own-vessel"), ("Enzyme reference", "/reference/enzymes", "own-enzymes")))
 
 # Technology and reference
 page("/technology/sequence-model", "Sequence model", "The Sequence Model", "How SPILHENST represents a circular molecule: one definition, positions on a circle, features across the origin and a readable file format.",

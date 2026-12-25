@@ -52,10 +52,10 @@ def room(topic=None):
 
 
 page("/newsroom", "Newsroom", "Newsroom", "News from SPILHENST: research on circular DNA and RNA, engineering notes with the numbers behind them, and announcements from the company.",
-     lambda: room(), pair(("Press", "/press", "window-silhouette", "sage"), ("Research", "/research", "petri-hand", "stone")), kind="collection", photo="wave-lines")
+     lambda: room(), pair(("Press", "/press", "window-silhouette", "sage"), ("Research", "/research", "own-vessel", "stone")), kind="collection", photo="wave-lines")
 page("/newsroom/research", "Research articles", "Research Articles", "Articles about circular molecules: measurements on public sequence records, the method behind each result and the limits of what it shows.",
-     lambda: room("Research"), pair(("Scientific standards", "/company/scientific-standards", "glass-sphere", "sage"), ("Research", "/research", "petri-hand", "stone")), kind="collection", photo="helix-dust")
+     lambda: room("Research"), pair(("Scientific standards", "/company/scientific-standards", "glass-sphere", "sage"), ("Research", "/research", "own-vessel", "stone")), kind="collection", photo="helix-dust")
 page("/newsroom/engineering", "Engineering articles", "Engineering Articles", "Articles about how SPILHENST is built: drawing dense maps, sequence models, file formats, speed and the weight of our own website.",
-     lambda: room("Engineering"), pair(("Engineering", "/company/engineering", "gantry", "sage"), ("Technology", "/technology", "wafer-disc", "stone")), kind="collection", photo="gantry")
+     lambda: room("Engineering"), pair(("Engineering", "/company/engineering", "own-campus", "sage"), ("Technology", "/technology", "wafer-disc", "stone")), kind="collection", photo="own-campus")
 page("/newsroom/company", "Company articles", "Company Articles", "Announcements and decisions from SPILHENST: when development starts, what we publish and how the company intends to work.",
-     lambda: room("Company"), pair(("Principles", "/company/principles", "concrete-level", "sage"), ("Roadmap", "/company/roadmap", "tunnel", "stone")), kind="collection", photo="concrete-level")
+     lambda: room("Company"), pair(("Principles", "/company/principles", "own-node", "sage"), ("Roadmap", "/company/roadmap", "own-campus", "stone")), kind="collection", photo="own-node")

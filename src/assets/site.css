@@ -15,7 +15,7 @@
 
 :root{
   --black:#040505; --black-2:#0d0f10; --black-3:#181b1d;
-  --stone:#8d9392; --paper:#f2f0eb; --white:#fff; --gold:#dcae4e; --violet:#9b86ff;
+  --stone:#8d9392; --paper:#f2f0eb; --mist:#efefef; --white:#fff; --gold:#dcae4e; --violet:#9b86ff;
   --bg:var(--black); --fg:var(--white);
   --fg-2:color-mix(in srgb,var(--fg) 68%,var(--bg)); --line:color-mix(in srgb,var(--fg) 20%,var(--bg));
   --margin:2rem; --gap-x:1.125rem; --gap-y:1.25rem; --radius:2px;
@@ -139,7 +139,8 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .cover{position:relative}
 .cover>.hero{position:sticky;top:0;z-index:0} /* the film holds still while the next section rides over it */
 .cover>.hero .hero-media{margin-bottom:0}
-.cover>.tiles{position:relative;z-index:1;background:var(--stone);margin-inline:0;padding:50px var(--margin)} /* the stone edge rides up with it */
+.cover>.tiles{position:relative;z-index:1;background:var(--mist);margin-inline:0;padding:145px var(--margin) 50px} /* the light edge rides up with it */
+.drift>.tile{will-change:translate,opacity} /* the script moves the tiles a little against the scroll */
 .hero-media{position:relative;height:100svh;min-height:30rem;overflow:clip;background:var(--black);display:grid;place-items:center;text-align:center;margin-bottom:var(--gap-y)}
 .hero-media>:is(picture,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--at,50%) 50%;visibility:hidden}
 .hero-media>.on{visibility:visible}
@@ -529,6 +530,7 @@ dialog.panel::backdrop{background:rgb(1 1 1/.12);-webkit-backdrop-filter:blur(30
   .c-3,.c-4{grid-column:span 6}.c-5,.c-6,.c-7,.c-8,.c-6.at-7,.c-8.at-5,.c-7.at-6{grid-column:1/-1}
 }
 @media (max-width:48em){
+  .cover>.tiles{padding-top:98px}
   .hero h1{font-size:clamp(1.35rem,7.9vw,4rem);line-height:.88}
   .opening{min-height:27rem;padding-top:calc(var(--header) + 3.4rem)}
   .bleed{height:72vw}

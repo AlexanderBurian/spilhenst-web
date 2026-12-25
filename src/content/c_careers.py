@@ -26,17 +26,17 @@ co("/careers", "Careers", "Careers", "Work at SPILHENST: engineering, scientific
           ("What you will not find", "Urgency for its own sake", "There is no prize for answering at midnight. Deadlines exist where another person depends on them. The remaining work takes the time that good work takes."),
           ("What we ask", "Write clearly, disagree early", "Most of our decisions are made in writing. You do not have to be a stylist. You do have to be able to say what you mean, and to say no while it is still cheap."),
           ("What we give", "Reasons, credit and quiet", "You will know why something is being built, your name will be on what you made, and your calendar will leave room for thinking."), tone="black"),
-   scene("tunnel", tone="black"),
+   scene("own-quantum", tone="black"),
    opens("Before you write to us",
          ("Are there open roles now?", "Look at [open roles](/careers/open-roles). It is always current. If it says there are none, there are none."),
          ("I do not know any biology. Is that a problem?", "Not for engineering, design or quality. Curiosity is required and the rest can be learned. For scientific software, experience with real sequences is necessary."),
          ("I do not have a degree.", "We ask to see work, not certificates. The exception is any role in which the law requires a qualification."),
          ("How does selection work?", "Every step, including how long it takes and what we look at, is described under [how we hire](/careers/how-we-hire).")),
    index([("How we work", "/careers/how-we-work", "Writing, focus, meetings and the shape of an ordinary week"), ("How we hire", "/careers/how-we-hire", "The four steps from first message to offer"), ("Early careers", "/careers/early-careers", "Internships, theses and first jobs"), ("Open roles", "/careers/open-roles", "Current vacancies"), ("Recruitment fraud", "/careers/recruitment-fraud", "How to recognise a message that is not from us"), ("Candidate privacy", "/legal/candidate-privacy", "What happens to your data when you apply")], "More about working here"),
-   pair(("How we work", "/careers/how-we-work", "hall-dark", "sage"), ("How we hire", "/careers/how-we-hire", "corridor", "stone")))
+   pair(("How we work", "/careers/how-we-work", "own-lobby", "sage"), ("How we hire", "/careers/how-we-hire", "corridor", "stone")))
 
 
-SCENE = {"Engineering": "hall-dark", "Scientific software": "helix", "Design": "droplets-dark", "Quality": "droplets-amber", "Documentation": "hall-light", "Localisation": "concrete-level"}
+SCENE = {"Engineering": "own-lobby", "Scientific software": "helix", "Design": "droplets-dark", "Quality": "droplets-amber", "Documentation": "own-facade", "Localisation": "own-node"}
 
 
 def role(path, name, desc, photo, h, ld, rows, day, look, notfor, nxt):
@@ -109,9 +109,9 @@ role("/careers/quality", "Quality", "Quality roles at SPILHENST: test design, re
       ("Reference data", "A collection worth publishing", "You curate public records and document why each is there. One day other people will test their software with your collection."),
       ("Release", "The last signature", "You decide whether a version goes out. Nobody can overrule a well-founded no with a date.")],
      [("Suspect", "Ask what could be quietly wrong.", "Before running anything you list the ways a result could be false and still look convincing.", "surface-black", None),
-      ("Isolate", "Shrink the case.", "A fault in a large file becomes a fault in twelve characters. By that time the cause is usually visible.", "pipette-tray", None),
+      ("Isolate", "Shrink the case.", "A fault in a large file becomes a fault in twelve characters. By that time the cause is usually visible.", "own-rotor", None),
       ("Grade", "Judge by consequence.", "How many people, how bad, and would they notice? The third question matters most.", "objective", None),
-      ("Close", "Make it impossible to repeat.", "The case becomes a permanent test, and if a class of errors is behind it, you propose the change that removes the class.", "concrete-level", None)],
+      ("Close", "Make it impossible to repeat.", "The case becomes a permanent test, and if a class of errors is behind it, you propose the change that removes the class.", "own-node", None)],
      [("You are polite and relentless", "You can deliver bad news without making enemies, and you will deliver it again if it was not heard."),
       ("You can program", "Well enough to build your own tools, because nobody else is going to build the ones you need."),
       ("You think in consequences", "You care less about the number of faults than about what the worst one could do."),
@@ -119,7 +119,7 @@ role("/careers/quality", "Quality", "Quality roles at SPILHENST: test design, re
      """You think of testing as following a script. There will be scripts. You will be the person who writes them, and mostly the person who asks what they fail to cover.
 
      It is also a poor fit if you dislike being the reason that something is late. It happens, and we consider it part of the service.""",
-     (("How we verify", "/company/quality", "concrete-level", "sage"), ("Engineering", "/careers/engineering", "wafer-grid", "stone")))
+     (("How we verify", "/company/quality", "own-chrom", "sage"), ("Engineering", "/careers/engineering", "wafer-grid", "stone")))
 
 role("/careers/documentation", "Documentation", "Documentation roles at SPILHENST: user guides, method notes, release notes and error messages for scientific software.", "glass-rods",
      "Write the explanation that ends the search.", "People open documentation in the middle of something, slightly annoyed. The best page answers the question, shows the reason and lets them go. Writing it takes longer than anyone expects, and we plan for that.",
@@ -128,7 +128,7 @@ role("/careers/documentation", "Documentation", "Documentation roles at SPILHENS
       ("Release notes", "What could change for you", "You translate a list of changes into consequences and put the uncomfortable one first."),
       ("Messages", "The shortest documents we publish", "An error message should say what happened, what it means and what to do. You own all of them.")],
      [("Ask", "What is the reader trying to do?", "You collect the words that people use when they are stuck. Those words become the headings.", "window-silhouette", None),
-      ("Do", "Perform the task yourself.", "On the real version, with a real file, writing down each hesitation. A hesitation is either a missing sentence or a design fault.", "lab-bench", None),
+      ("Do", "Perform the task yourself.", "On the real version, with a real file, writing down each hesitation. A hesitation is either a missing sentence or a design fault.", "own-sequencer", None),
       ("Cut", "Remove everything that does not help.", "Background moves to its own page. Reassurance goes entirely.", "surface-black", None),
       ("Watch", "Hand it over and say nothing.", "You sit on your hands while somebody follows the page. Wherever they stop, you rewrite.", "glass-rods", None)],
      [("You write plainly about hard things", "Send us a page you are proud of. The subject does not matter."),
@@ -159,8 +159,8 @@ role("/careers/localisation", "Localisation", "Localisation roles at SPILHENST: 
      It is also not the right role if you would like to leave terminology to a machine. We use tools to find candidates. A person who understands the subject makes the choice.""",
      (("Languages", "/company/languages", "rings", "sage"), ("Documentation", "/careers/documentation", "glass-rods", "stone")))
 
-co("/careers/how-we-work", "How we work", "How We Work", "The working habits of SPILHENST: written decisions, protected time, few meetings, honest estimates and credit where it is due.", "hall-dark",
-   opening("An ordinary week, described without decoration.", "black"), bleed("hall-dark"),
+co("/careers/how-we-work", "How we work", "How We Work", "The working habits of SPILHENST: written decisions, protected time, few meetings, honest estimates and credit where it is due.", "own-lobby",
+   opening("An ordinary week, described without decoration.", "black"), bleed("own-lobby"),
    lead("Every company page promises trust and flexibility. We would sooner describe habits, because you can check a habit on your second day. These are the ones we are setting up for the development phase that starts in January 2027.", "black"),
    triple(("Writing before meeting", "The page comes first", "Proposals are written and read before they are discussed. It is slower on Monday and much faster by Thursday. A meeting without a page to discuss is moved."),
           ("Protected time", "Mornings belong to the work", "No internal meetings before noon. If you need somebody, you write, and they answer when they surface."),
@@ -168,7 +168,7 @@ co("/careers/how-we-work", "How we work", "How We Work", "The working habits of 
           ("Mistakes", "Described, not performed", "When something breaks we write down what happened, what made it possible and what we will change. The document contains no names. Apologies are welcome and not required."),
           ("Credit", "Your name stays on it", "Release notes, method notes and articles name the people who did the work. If you leave, your name stays."),
           ("Rest", "Leave is taken", "Unused leave is a planning failure and we treat it as one. Nobody is contacted on holiday unless something is on fire and only they know where the water is."), tone="black"),
-   scene("gantry", tone="black"),
+   scene("own-campus", tone="black"),
    numbers("The week in three figures",
            (0, "", "Meetings before noon", "Mornings are kept for the work. Whoever needs an answer writes, and reads it at lunch."),
            (1, "page", "Before anything is discussed", "The proposal is written and read first. A meeting without one is moved to another day."),
@@ -178,14 +178,14 @@ co("/careers/how-we-work", "How we work", "How We Work", "The working habits of 
             ("Monday", "Decide what would make it a good week.", "Each person writes three sentences: what matters this week, what might block it and who is needed. Reading everyone's takes five minutes.", "corridor", None),
             ("Tuesday", "Work.", "No recurring meetings. The best day of the week by common consent.", "wafer-grid", None),
             ("Wednesday", "Read each other.", "A day with extra room for reviews and proposals. Reading somebody's work properly is counted as work.", "lightbox", None),
-            ("Thursday", "Try it.", "We use our own software on a task from the real world and note everything that irritated us.", "lab-bench", None),
-            ("Friday", "Finish or hand over.", "Loose ends are closed or written down. Nothing is released on a Friday.", "hall-dark", None), tone="stone", intro="This is the rhythm we are setting up for the development phase that begins in January 2027. We expect to adjust it, and we will change this page when we do."),
+            ("Thursday", "Try it.", "We use our own software on a task from the real world and note everything that irritated us.", "own-sequencer", None),
+            ("Friday", "Finish or hand over.", "Loose ends are closed or written down. Nothing is released on a Friday.", "own-facade", None), tone="stone", intro="This is the rhythm we are setting up for the development phase that begins in January 2027. We expect to adjust it, and we will change this page when we do."),
    opens("Practical matters",
          ("Is the work remote?", "Most of it can be. Each role description will state where you can live, which hours need to overlap and how often we meet in person."),
          ("Which language do you work in?", "Czech and English. Everything written for the product is in English."),
          ("What equipment do I get?", "What the work needs. You choose within a sensible budget and we do not hand out leftovers."),
          ("Do you support learning?", "Yes: books, courses and time to use them, agreed with you and written into your plan so that they do not lose to the next deadline."), tone="black"),
-   pair(("How we hire", "/careers/how-we-hire", "corridor", "sage"), ("Open roles", "/careers/open-roles", "tunnel", "stone")))
+   pair(("How we hire", "/careers/how-we-hire", "corridor", "sage"), ("Open roles", "/careers/open-roles", "own-quantum", "stone")))
 
 co("/careers/how-we-hire", "How we hire", "How We Hire", "The SPILHENST hiring process in four steps: application, conversation, paid work sample and decision, with timing and what we look at.", "corridor",
    opening("Four steps, no riddles."), bleed("corridor"),
@@ -193,13 +193,13 @@ co("/careers/how-we-hire", "How we hire", "How We Hire", "The SPILHENST hiring p
    numbered("From first message to offer",
             ("Apply", "Send one page and one example.", "Tell us which role, why it suits you and what you would want to change about our work. Add one thing you made and are willing to discuss. We do not need a cover letter, a photograph, your age or your family situation, and we ask you not to include them.", "glass-rods", None),
             ("Talk", "Forty-five minutes, both directions.", "A conversation about real work. You receive the topics in advance. Half of the time is for your questions, and it counts against us and not against you if there are none.", "window-silhouette", None),
-            ("Work", "A paid sample, up to one day.", "A task close to what you would really do, at a time of your choosing. You are paid for it at a rate agreed beforehand, whatever the outcome. We never use the result in our product.", "lab-bench", None),
+            ("Work", "A paid sample, up to one day.", "A task close to what you would really do, at a time of your choosing. You are paid for it at a rate agreed beforehand, whatever the outcome. We never use the result in our product.", "own-sequencer", None),
             ("Decide", "An answer with reasons.", "You hear from us within ten working days of the last step. An offer comes in writing with the salary, the terms and enough time to think. A refusal comes with a reason if you want one.", "corridor", None), tone="stone"),
    numbers("How much of your time we ask for",
            (45, "minutes", "For the conversation", "With the topics sent in advance and half of the time reserved for your questions."),
            (1, "day", "For the work sample, at the most", "It is paid at a rate agreed beforehand, whatever the outcome."),
            (10, "working days", "Until you hear from us", "Counted from the last step, with a reason if you would like one.")),
-   scene("hall-light", tone="black"),
+   scene("own-facade", tone="black"),
    triple(("What we look at", "Evidence of care", "How you handled something difficult, what you noticed, what you left out and how you talk about the people you worked with."),
           ("What we ignore", "Signals that prove nothing", "The name of your university, gaps in your history, the number of years you have used a tool and whether you do this in your spare time as well."),
           ("Fairness", "Same steps, same questions", "Everyone who applies for a role goes through the same process and is judged by criteria written before the first application is opened."),
@@ -210,13 +210,13 @@ co("/careers/how-we-hire", "How we hire", "How We Hire", "The SPILHENST hiring p
          ("Can I apply again?", "Yes. If we suggested something to work on, six months is a sensible gap."),
          ("What happens to my data?", "It is used for this selection and deleted afterwards, unless you ask us to keep it. The details are in the [candidate privacy notice](/legal/candidate-privacy)."),
          ("I received an offer that looks odd.", "Read [recruitment fraud](/careers/recruitment-fraud). We never ask candidates for money and we never make an offer without a conversation.")),
-   pair(("Open roles", "/careers/open-roles", "tunnel", "sage"), ("How we work", "/careers/how-we-work", "hall-dark", "stone")))
+   pair(("Open roles", "/careers/open-roles", "own-quantum", "sage"), ("How we work", "/careers/how-we-work", "own-lobby", "stone")))
 
-co("/careers/early-careers", "Early careers", "Early Careers", "Internships, student theses and first jobs at SPILHENST: what they involve, who supports you and how to propose a topic.", "lab-bench",
-   opening("Start with a real problem and somebody who will read your answer."), bleed("lab-bench"),
+co("/careers/early-careers", "Early careers", "Early Careers", "Internships, student theses and first jobs at SPILHENST: what they involve, who supports you and how to propose a topic.", "own-sequencer",
+   opening("Start with a real problem and somebody who will read your answer."), bleed("own-sequencer"),
    lead("Early work is usually either busywork or being thrown into deep water. There is a third way: a small, complete problem that matters, and a person who has time for you."),
    numbered("What to expect",
-            ("Ownership", "Something with your name on it.", "Each placement has one question that belongs to you. It is small enough to finish and real enough for the answer to change what we do.", "petri-hand", None),
+            ("Ownership", "Something with your name on it.", "Each placement has one question that belongs to you. It is small enough to finish and real enough for the answer to change what we do.", "own-vessel", None),
             ("Guidance", "One person, every week.", "You have a named supervisor and an hour a week that does not get cancelled. Between those hours you may ask anything in writing.", "window-silhouette", None),
             ("Craft", "Your work is reviewed properly.", "You will receive more comments than you expect. They are about the work. By the end you will be writing them for others.", "lightbox", None),
             ("Record", "You leave with proof.", "A written summary, a reference that describes what you actually did and, where possible, work that you can show in public.", "glass-rods", None), tone="stone"),
@@ -232,19 +232,19 @@ co("/careers/early-careers", "Early careers", "Early Careers", "Internships, stu
    text("How to get in touch", """Placements are announced under [open roles](/careers/open-roles). Thesis proposals can be sent at any time to the address on the [contact page](/contact) with the subject line Thesis. Please include the name of your programme and the dates that you have to respect.
 
    We answer every proposal. If we cannot supervise it well, we will say so, because a neglected student is worse than a declined one.""", "stone"),
-   pair(("Education", "/company/education", "petri-hand", "sage"), ("How we hire", "/careers/how-we-hire", "corridor", "stone")))
+   pair(("Education", "/company/education", "own-chrom", "sage"), ("How we hire", "/careers/how-we-hire", "corridor", "stone")))
 
-co("/careers/open-roles", "Open roles", "Open Roles", "Current vacancies at SPILHENST. The page is kept up to date and says so plainly when nothing is open.", "tunnel",
+co("/careers/open-roles", "Open roles", "Open Roles", "Current vacancies at SPILHENST. The page is kept up to date and says so plainly when nothing is open.", "own-quantum",
    counted("Open roles", 0, "Open roles at the moment"),
    lead("We publish a vacancy when there is a budget, a task and a person ready to work with you. At present there is none. The next phase of development begins on 1 January 2027, and roles that follow from it will appear here first.", "black"),
-   scene("hall-light", tone="black"),
+   scene("own-facade", tone="black"),
    index([(n, h, l) for n, h, l, p in ROLES], "The kinds of work we expect to need"),
    opens("While you wait",
          ("May I send an application anyway?", "You may introduce yourself in one page. We read introductions and keep them for six months if you agree to that in the message. We cannot promise a reply that says more than thank you."),
          ("Will you publish vacancies elsewhere?", "Perhaps, but every genuine vacancy will also be on this page. If you see a SPILHENST vacancy that is not listed here, please read [recruitment fraud](/careers/recruitment-fraud)."),
          ("What will a vacancy contain?", "The task, the salary range, the place and hours, the name of the person you would work with, the closing date and the criteria for the decision."), tone="black"),
    text("Why we show an empty list", """Many companies keep permanent advertisements open in order to collect applications. It makes them look busy and wastes the time of everyone who replies. We think that an empty list is more useful to you than a false one.""", "stone"),
-   pair(("Careers", "/careers", "window-silhouette", "sage"), ("Early careers", "/careers/early-careers", "lab-bench", "stone")))
+   pair(("Careers", "/careers", "window-silhouette", "sage"), ("Early careers", "/careers/early-careers", "own-sequencer", "stone")))
 
 co("/careers/recruitment-fraud", "Recruitment fraud", "Recruitment Fraud", "How to recognise job offers that misuse the name SPILHENST, what we never ask candidates to do and what to do if you were contacted.", "surface-black",
    opening("If someone asks you to pay for a job with us, it is not us.", "black"), bleed("surface-black"),
@@ -260,4 +260,4 @@ co("/careers/recruitment-fraud", "Recruitment fraud", "Recruitment Fraud", "How 
          ("Tell us", "Forward the message to our contact address with the subject line Fraud. We cannot recover money, but we can warn others and report the sender."),
          ("If you have already paid or sent documents", "Contact your bank immediately and report the matter to the police. In the Czech Republic call 158. If you sent an identity document, ask the authority that issued it how to block it."), tone="black"),
    text("What we do about it", """We report false accounts and websites to the services that host them and keep a record of the reports we receive. We cannot prevent somebody from using our name, so the most effective protection is a public page that a careful person can find. If you found it, please pass it on.""", "stone"),
-   pair(("Open roles", "/careers/open-roles", "tunnel", "sage"), ("Contact", "/contact", "corridor", "stone")))
+   pair(("Open roles", "/careers/open-roles", "own-quantum", "sage"), ("Contact", "/contact", "corridor", "stone")))

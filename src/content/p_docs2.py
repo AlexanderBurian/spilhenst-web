@@ -322,7 +322,7 @@ Until it is fixed in the first stage of the [roadmap](/company/roadmap), there i
 - **Methylation is not considered.** A site that is methylated in your strain will not be cut, and the table cannot know that.
 - **Star activity, buffers and temperatures** are not modelled. The table says where the sequence matches, which is the first of several conditions for a cut.
 - **The list cannot be extended.** A larger set, with the isoschizomers and the overhangs, belongs to the construction stage of the roadmap.""",
-   nxt=(("Cloning", "/docs/cloning", "petri-hand"), ("Enzyme reference", "/reference/enzymes", "molecule")), photo="molecule")
+   nxt=(("Cloning", "/docs/cloning", "own-vessel"), ("Enzyme reference", "/reference/enzymes", "molecule")), photo="molecule")
 
 dp("primers", "Primers", "The Primers Workspace", "Designing a pair of oligos in SPILHENST: the three fields, the melting temperature rule used, and the checks the program does not make.",
    "Two oligos and the length between them.",
@@ -371,4 +371,4 @@ Three habits make the output more useful than it looks.
 ## Why primers are in the same program as the map
 
 Because the region you want to amplify is almost always something you have already annotated, and because the product length is only meaningful next to the [expected digest pattern](/docs/gel). A primer designed in a separate program against a sequence pasted from somewhere else is a primer designed against a copy, and copies go out of date. Here the oligo and the construct cannot drift apart, because there is only one sequence.""",
-   nxt=(("Gel", "/docs/gel", "tubes"), ("Enzymes", "/docs/enzymes", "molecule")), photo="pipette-bottle")
+   nxt=(("Gel", "/docs/gel", "own-chrom"), ("Enzymes", "/docs/enzymes", "molecule")), photo="pipette-bottle")

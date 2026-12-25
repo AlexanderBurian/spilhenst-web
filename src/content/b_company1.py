@@ -1,7 +1,7 @@
 from kit import *
 
-co("/company", "Company", "Our Mission", "SPILHENST builds software for reading, editing and constructing circular DNA and RNA. Why we do it, how we work and what we hold ourselves to.", "hall-light",
-   opening("Making the molecule as workable as the document that describes it."), bleed("hall-light"),
+co("/company", "Company", "Our Mission", "SPILHENST builds software for reading, editing and constructing circular DNA and RNA. Why we do it, how we work and what we hold ourselves to.", "own-facade",
+   opening("Making the molecule as workable as the document that describes it."), bleed("own-facade"),
    lead("A construct exists in several places at once: as a drawing, as a string of letters, as a list of steps and as liquid in a tube. SPILHENST is the company building the place where the first three are the same thing."),
    scene("helix"),
    big("Every base accounted for"),
@@ -32,10 +32,10 @@ co("/company", "Company", "Our Mission", "SPILHENST builds software for reading,
          ("Who is it for?", "People who design, check or teach genetic constructs: research groups, core facilities, and the students who will run both one day. It is not a consumer product, it is not a medical device, and it does not interpret anyone's personal genome."),
          ("Who runs the company?", "SPILHENST is independent. How decisions are made, and who is legally responsible for them, is set out under [governance](/company/governance) and in the [legal notice](/legal/notice)."),
          ("Do you work with institutions?", "We want to. Universities, core facilities and suppliers can read how we approach joint work under [partnerships](/company/partnerships) and [education](/company/education).")),
-   pair(("Principles", "/company/principles", "gantry", "sage"), ("Roadmap", "/company/roadmap", "tunnel", "stone")), kind="about")
+   pair(("Principles", "/company/principles", "own-campus", "sage"), ("Roadmap", "/company/roadmap", "own-quantum", "stone")), kind="about")
 
-co("/company/principles", "Principles", "Our Principles", "The ten principles SPILHENST uses to decide what to build, what to refuse and how to behave when the two are hard to tell apart.", "gantry",
-   opening("Ten principles, and what each of them costs us.", "black"), bleed("gantry"),
+co("/company/principles", "Principles", "Our Principles", "The ten principles SPILHENST uses to decide what to build, what to refuse and how to behave when the two are hard to tell apart.", "own-campus",
+   opening("Ten principles, and what each of them costs us.", "black"), bleed("own-campus"),
    lead("A principle that never costs anything is a slogan. Each one below comes with the thing we give up in order to keep it, because that is the part that shows whether we mean it.", "black"),
    triple(("The molecule is the reference", "When a view and the sequence disagree, the view is wrong",
            "All drawings, tables and reports are derived. We never store a picture of a construct as if it were the construct. **What it costs:** some views are slower to build, because we refuse to cache a result that could go stale without anyone noticing."),
@@ -65,10 +65,10 @@ co("/company/principles", "Principles", "Our Principles", "The ten principles SP
    ## When we get it wrong
 
    Principles are applied by people, and people miss things. If you see us acting against something on this page, write to [the address on our contact page](/contact) and name the principle. That is the most useful form a complaint can take.""", "panel"),
-   pair(("Commitments", "/company/commitments", "concrete-level", "stone"), ("Scientific standards", "/company/scientific-standards", "objective", "sage")))
+   pair(("Commitments", "/company/commitments", "own-node", "stone"), ("Scientific standards", "/company/scientific-standards", "objective", "sage")))
 
-co("/company/commitments", "Commitments", "What You Can Expect From Us", "The commitments SPILHENST makes to the people who use its software: ownership of files, notice of changes, corrections, support and an exit.", "concrete-level",
-   opening("What you can expect from us, in terms you can hold us to."), bleed("concrete-level"),
+co("/company/commitments", "Commitments", "What You Can Expect From Us", "The commitments SPILHENST makes to the people who use its software: ownership of files, notice of changes, corrections, support and an exit.", "own-node",
+   opening("What you can expect from us, in terms you can hold us to."), bleed("own-node"),
    lead("Companies are easy to believe at the start and hard to question later. This page is meant for later. It lists what we commit to, how you can tell whether we kept it, and what to do if we did not."),
    triple(("Your files are yours", "We claim no rights in what you make",
            "Sequences, maps, notes and reports created with SPILHENST belong to you or to the institution you work for. The licence says so, and nothing in the [terms](/legal/terms) takes it back. We do not see your projects unless you send one to us."),
@@ -82,7 +82,7 @@ co("/company/commitments", "Commitments", "What You Can Expect From Us", "The co
            "Every kind of data the software can hold can also be exported from it. If we ever end the product, we will say so at least twelve months ahead and leave a final version that keeps opening your files."),
           ("No surprise in the price", "What you were quoted is what you pay",
            "SPILHENST is not on sale yet. When it is, the price will be on the website, including what happens at renewal. You will not have to request a call to find out.")),
-   scene("hall-dark"),
+   scene("own-lobby"),
    numbers("Three figures to hold us to",
            (5, "working days", "For a first answer", "We aim for a first answer within five working days, written by somebody who works on the product. This one already applies."),
            (12, "months", "Of notice before an end", "If we ever end the product, we will say so at least a year ahead and leave a final version that keeps opening your files."),
@@ -93,10 +93,10 @@ co("/company/commitments", "Commitments", "What You Can Expect From Us", "The co
          ("Escalate", "If the answer does not settle it, ask for a review. The steps, and the outside bodies you can turn to, are listed under [complaints](/legal/complaints).")),
    pair(("Release policy", "/company/releases", "wafer-disc", "stone"), ("Contact", "/contact", "corridor", "sage")))
 
-co("/company/roadmap", "Roadmap", "Roadmap", "What SPILHENST is working on, in what order and why. Development of the next version begins on 1 January 2027.", "tunnel",
-   opening("The order of work, and the reasons for the order.", "black"), bleed("tunnel"),
+co("/company/roadmap", "Roadmap", "Roadmap", "What SPILHENST is working on, in what order and why. Development of the next version begins on 1 January 2027.", "own-quantum",
+   opening("The order of work, and the reasons for the order.", "black"), bleed("own-quantum"),
    lead("Development of the next version starts on 1 January 2027. Below is the sequence we intend to follow. It has stages in place of dates wherever a date would be a guess.", "black"),
-   today("What exists today", "hall-dark",
+   today("What exists today", "own-campus",
          ("The current build", "Ten connected workspaces", "May 2026. Not offered for download"),
          ("Its interface", "Five languages", "English, Czech, German, Japanese and Chinese"),
          ("Test records", "Four public sequences", "Their published properties are the answers we must reproduce")),
@@ -105,7 +105,7 @@ co("/company/roadmap", "Roadmap", "Roadmap", "What SPILHENST is working on, in w
 
          - A test collection built on public reference sequences
          - Undo and redo through the whole application
-         - One file format, documented field by field""", "concrete-level"),
+         - One file format, documented field by field""", "own-node"),
          ("After foundation", "Exchange", """**Read what laboratories already have.** A new tool is only useful if existing work can move into it. This stage is about formats.
 
          - Import of annotated sequence files
@@ -152,7 +152,7 @@ co("/company/engineering", "Engineering", "How We Engineer", "How SPILHENST is b
            "A saved workspace is a structured text file. It can be opened in an editor, stored in version control and compared line by line. If the application disappeared tomorrow, the content would still be legible."),
           ("Few dependencies", "Each library has to justify itself",
            "The current application rests on the C++ standard library and three modules of Qt. Every addition brings its own faults, licence and maintenance, so we add slowly. The list is public under [software supply chain](/trust/supply-chain)."), tone="black"),
-   scene("concrete-level", tone="black"),
+   scene("own-node", tone="black"),
    numbered("How a change travels",
             ("Describe", "It begins as a page of prose.", "Before code there is a short document: the problem, the people who have it, the smallest useful solution and the ways it could go wrong. Anything that cannot be explained at this length is not ready to be built.", "surface-black", None),
             ("Prove", "The test is written against a known answer.", "Where a public reference or a hand calculation exists, it becomes the test. The change is finished when the known answer comes out, and when the awkward cases around the origin come out as well.", "microscope-dark", None),
@@ -172,7 +172,7 @@ co("/company/engineering", "Engineering", "How We Engineer", "How SPILHENST is b
    ## What that means for you
 
    Nothing on this website should be read as a claim that the finished product already exists. Where we describe the current build we use the present tense. Where we describe plans we send you to the [roadmap](/company/roadmap).""", "panel"),
-   pair(("Quality", "/company/quality", "objective", "sage"), ("Careers in engineering", "/careers/engineering", "gantry", "stone")))
+   pair(("Quality", "/company/quality", "objective", "sage"), ("Careers in engineering", "/careers/engineering", "own-campus", "stone")))
 
 co("/company/quality", "Quality", "Quality and Verification", "How SPILHENST checks its own results: public reference sequences, hand calculations, boundary cases, regression tests and published corrections.", "objective",
    opening("We check the arithmetic, then we check the checker."), bleed("objective"),

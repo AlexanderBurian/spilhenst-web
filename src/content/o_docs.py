@@ -22,7 +22,7 @@ DOCS = [("First steps", "/docs/first-steps", "Create or open a construct and fin
         ("How this website is built", "/docs/website", "The record of our own work on these pages")]
 
 
-def dp(slug, name, title, desc, h, intro, where, body, *blocks, nxt=(("Known limits", "/trust/known-limits", "surface-black"), ("Roadmap", "/company/roadmap", "tunnel")), photo=None):
+def dp(slug, name, title, desc, h, intro, where, body, *blocks, nxt=(("Known limits", "/trust/known-limits", "surface-black"), ("Roadmap", "/company/roadmap", "own-quantum")), photo=None):
     """One documentation page: opening, a lead, the reading column with its contents list, then the other pages."""
     path = f"/docs/{slug}"
     b = md(body); toc = "".join(f'<a href="#{i}">{t}</a>' for t, i in contents(b))
@@ -60,7 +60,7 @@ page("/docs", "Documentation", "Documentation", "Documentation for the SPILHENST
 
      Tell us through the [contact page](/contact). A documentation error is a real error: somebody acted on it. We correct the page, and if the program was the thing in the wrong, the correction says which of the two we changed.""", "stone"),
      pair(("Platform", "/platform", "microscope-dark", "sage"), ("Known limits", "/trust/known-limits", "surface-black", "stone")),
-     kind="collection", photo="hall-light")
+     kind="collection", photo="own-facade")
 
 dp("first-steps", "First steps", "First Steps", "How to create, open and import a construct in SPILHENST, what the setup dialog asks for, and the first five minutes in the application.",
    "Four ways in. One of them is the right one for you.",
@@ -114,7 +114,7 @@ If all five worked, you have seen the shape of the whole application. The rest o
 ## Where your file is
 
 In the folder you chose in the dialog, or in your Documents folder if you accepted the suggestion. The file has the ending `.dna` and it is readable text, as the page on [files](/docs/files) describes. Nothing is sent anywhere, as [data handling](/trust/data-handling) explains.""",
-   nxt=(("The window", "/docs/interface", "concrete-level"), ("Files", "/docs/files", "racks")), photo="corridor")
+   nxt=(("The window", "/docs/interface", "own-node"), ("Files", "/docs/files", "racks")), photo="corridor")
 
 dp("interface", "The window", "The Application Window", "A tour of the SPILHENST window: the header line, the sidebar with the workspace browser and overlays, the eleven tabs and the status line.",
    "One window. No floating palettes to lose.",
@@ -170,7 +170,7 @@ Two habits are worth forming. Read the left half after every action that has no 
 - The layout cannot be rearranged or saved. Every session starts the same way, which is deliberate while the views are still moving.
 - There is no dark and light choice. The application is dark, because most of its drawings are lines on black.
 - A screen reader cannot work with it at present. This is the most serious gap in the program and it is listed under [accessibility](/trust/accessibility) and [known limits](/trust/known-limits).""",
-   nxt=(("Map", "/docs/map", "own-plasmid"), ("Keyboard and mouse", "/docs/keyboard", "wafer-grid")), photo="concrete-level")
+   nxt=(("Map", "/docs/map", "own-plasmid"), ("Keyboard and mouse", "/docs/keyboard", "wafer-grid")), photo="own-node")
 
 dp("files", "Files", "Project Files and Formats", "What a SPILHENST project file contains field by field, how FASTA import and export behave, and which parts of your work are not saved.",
    "A file you can read without us.",

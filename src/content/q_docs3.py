@@ -48,7 +48,7 @@ When the photograph comes out of the imager, you are no longer asking whether th
 ## Where the fragments come from
 
 From the same calculation as the [enzymes workspace](/docs/enzymes), and it carries the same two faults: a recognition site lying across position one of a circle is not found, and every molecule is cut as though it were circular, so a linear molecule shows one fragment too few. Both are on the [list of limits](/trust/known-limits).""",
-   nxt=(("Cloning", "/docs/cloning", "petri-hand"), ("Enzymes", "/docs/enzymes", "molecule")), photo="tubes")
+   nxt=(("Cloning", "/docs/cloning", "own-vessel"), ("Enzymes", "/docs/enzymes", "molecule")), photo="own-chrom")
 
 dp("cloning", "Cloning", "The Cloning Workspace", "The three cloning tools in SPILHENST: a restriction digest report, a Gibson overlap designer and the Golden Gate page that only explains itself.",
    "Three methods. Two of them calculate something.",
@@ -92,7 +92,7 @@ We have left it in and labelled it honestly rather than hiding it, because an em
 For restriction work the program will tell you where the cuts fall and how long the pieces are, which is most of what a plan needs. For Gibson it will write the junctions for you, which saves real time and real mistakes. For Golden Gate it will keep you company.
 
 Everything that happens after the plan still happens in a tube, and the [solutions page on molecular cloning](/solutions/molecular-cloning) sets out where we think the software should stop.""",
-   nxt=(("Gel", "/docs/gel", "tubes"), ("Molecular cloning", "/solutions/molecular-cloning", "petri-hand")), photo="petri-hand")
+   nxt=(("Gel", "/docs/gel", "own-chrom"), ("Molecular cloning", "/solutions/molecular-cloning", "own-vessel")), photo="own-vessel")
 
 dp("crispr", "CRISPR", "The CRISPR Workspace", "How SPILHENST finds guide candidates, exactly how the score is calculated, what the ranking means and the two things the workspace does not do.",
    "Candidates, ranked by a rule you can read in full.",
@@ -235,7 +235,7 @@ The definition is the simplest one there is. A peak is a local maximum. Noise th
 The import, obviously: a column of numbers from a plate reader or a thermal cycler, pasted or read from a file, and saved with the project. After that, a second series on the same chart so two conditions can be compared, and a scale that says what the numbers are.
 
 Until then, treat this workspace as a preview of a view rather than as a tool. The [roadmap](/company/roadmap) places it in the measurement stage, after the parts of the program that people are waiting for.""",
-   nxt=(("Analysis", "/docs/analysis", "bubbles"), ("Roadmap", "/company/roadmap", "tunnel")), photo="glass-rods")
+   nxt=(("Analysis", "/docs/analysis", "bubbles"), ("Roadmap", "/company/roadmap", "own-quantum")), photo="glass-rods")
 
 dp("keyboard", "Keyboard and mouse", "Keyboard and Mouse Reference", "Every shortcut, menu command and mouse action in SPILHENST, collected in one table you can keep open beside the application.",
    "Everything in one place, because hunting for a shortcut is not work.",
@@ -314,7 +314,7 @@ Only A, T, C, G, U and N are accepted, in either case. Everything else is ignore
 ## What is missing from this list
 
 There is no shortcut for undo, because there is no undo. There is no shortcut for search and replace, for zoom in the sequence lanes, or for moving between tabs. The application cannot be operated from the keyboard alone, and it cannot be used with a screen reader; both are set out under [accessibility](/trust/accessibility).""",
-   nxt=(("The window", "/docs/interface", "concrete-level"), ("Accessibility", "/trust/accessibility", "window-silhouette")), photo="wafer-grid")
+   nxt=(("The window", "/docs/interface", "own-node"), ("Accessibility", "/trust/accessibility", "window-silhouette")), photo="wafer-grid")
 
 dp("languages", "Languages", "Languages in the Application", "SPILHENST runs in five languages. What each one covers, what stays in English on purpose, and how we intend to handle translation when the program grows.",
    "Five languages, and an honest account of what is translated.",
@@ -359,7 +359,7 @@ If a translation in your language is wrong or awkward, that is worth telling us 
 ## The website
 
 These pages are written in English only at present. A Czech version is planned, and when it exists it will be the same content and not a shorter version of it. A translated website that quietly leaves out the limits page would be a lie told in two languages.""",
-   nxt=(("The window", "/docs/interface", "concrete-level"), ("Contact", "/contact", "hall-light")), photo="hall-dark")
+   nxt=(("The window", "/docs/interface", "own-node"), ("Contact", "/contact", "own-facade")), photo="own-lobby")
 
 dp("troubleshooting", "When something goes wrong", "Troubleshooting", "Messages SPILHENST shows, behaviour that surprises people, and what to do about each one, with the faults named as faults.",
    "Most surprises in this program have one of nine causes.",
@@ -420,4 +420,4 @@ Until then: Ctrl and S after every change you would not want to make twice.
 ## Something else
 
 Tell us through the [contact page](/contact). The useful report is short and concrete: what you did, what you expected, what happened. A screenshot of the status line is worth a paragraph. If it involves a construct you cannot share, the shape of the problem is almost always enough, and we would rather have the report without the sequence than not have the report.""",
-   nxt=(("Known limits", "/trust/known-limits", "surface-black"), ("Contact", "/contact", "hall-light")), photo="surface-black")
+   nxt=(("Known limits", "/trust/known-limits", "surface-black"), ("Contact", "/contact", "own-facade")), photo="surface-black")

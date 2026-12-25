@@ -81,7 +81,7 @@ for k, (q, w, t) in FIRST.items():
 more("/careers/early-careers",
    tab("An internship of twelve weeks", ["Weeks", "What happens", "What you will have at the end"],
        [["1", "You use the product, meet the people and read about your question", "A list of everything that confused you"], ["2 and 3", "You describe the question in one page and agree on what an answer would look like", "A plan that you helped to write"], ["4 to 6", "First attempt. It usually fails, and it is planned that way", "A clear idea of why the simple solution is not enough"], ["7 to 9", "Second attempt, with weekly reviews", "Something that works in the ordinary case"], ["10 and 11", "Difficult cases, tests and an explanation", "Something that another person can use"], ["12", "You present it and hand it over", "A written summary, a reference and an honest conversation"]], "The length varies. The order does not.", "paper"),
-   scene("pipette-tray"),
+   scene("own-rotor"),
    text("What we expect from you", """Curiosity that survives the third week. The beginning is interesting for everyone. We look for people who are still interested when it becomes tedious.
 
    Questions. If you have been stuck for longer than an hour, ask. The person who answers was stuck in the same place once, and has probably forgotten how it felt.

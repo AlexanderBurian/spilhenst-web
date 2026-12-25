@@ -10,7 +10,7 @@ more("/company",
    By noon they have changed one region and compared the expected pattern with the one from last year. By the afternoon the plan is ready to show to a supervisor, who can open the same file and ask a better question than *where did this come from*.
 
    None of it is spectacular. It is two hours returned to a person who had better things to do with them.""", "paper"),
-   scene("colonies-dense", "beakers"),
+   scene("colonies-dense", "own-rotor"),
    tab("Where the current tools leave people", ["Moment", "What usually happens", "What we want to happen"],
        [["Receiving a construct", "A file, a slide and an email that disagree", "One file that contains the drawing, the letters and the notes"], ["Making a change", "The sequence is edited and the drawing is forgotten", "The drawing is a view, so it cannot be forgotten"], ["Planning a step", "Sizes are worked out on paper or in a second program", "The expected result appears beside the plan"], ["Handing over", "The recipient asks what the abbreviations mean", "Names, notes and origin travel with the file"], ["Coming back after a year", "Nobody remembers which version was used", "The file says what it is and when it changed"]], "Anyone who has worked with constructs will recognise most of these. They set the order of our [roadmap](/company/roadmap).", "stone"))
 

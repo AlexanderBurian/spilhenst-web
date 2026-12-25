@@ -43,10 +43,15 @@ def md(t):
     return "".join(out)
 
 
+KEEP = {  # what must stay in the frame when a picture is cropped: the name on the machine or the building
+    "own-lobby": "20% 40%", "own-facade": "80% 75%", "own-quantum": "50% 0", "own-chrom": "45% 10%", "own-node": "60% 55%", "own-rotor": "45% 80%", "own-sequencer": "45% 15%", "own-vessel": "42% 65%"}
+
+
 def pic(name, alt="", sizes="100vw", eager=False):
     USED.add(name); c = CREDITS[name]; w = min(c["w"], 1280); h = round(c["h"] * w / c["w"])
     av = ", ".join(f"/assets/img/{name}-{x}.avif {min(x, c['w'])}w" for x in WIDTHS)
-    return f'<picture><source type="image/avif" srcset="{av}" sizes="{sizes}"><img src="/assets/img/{name}-1280.jpg" alt="{esc(alt)}" width="{w}" height="{h}" {"fetchpriority=high" if eager else "loading=lazy decoding=async"}></picture>'
+    keep = f' style="object-position:{KEEP[name]}"' if name in KEEP else ""
+    return f'<picture><source type="image/avif" srcset="{av}" sizes="{sizes}"><img src="/assets/img/{name}-1280.jpg" alt="{esc(alt)}" width="{w}" height="{h}"{keep} {"fetchpriority=high" if eager else "loading=lazy decoding=async"}></picture>'
 
 
 def shot(name, alt, ratio="r-16", cls="", sizes="100vw", cap=None):
@@ -307,14 +312,22 @@ ALT = {
  "own-primers": "Drawing of a short primer paired with a longer strand of DNA, a polymerase at its end",
  "own-plasmid": "Drawing of a complete plasmid, a closed ring of DNA with proteins on it", "own-enzymes": "Drawing of a restriction enzyme whose two halves close around DNA",
  "needles": "Four metal needles filling a rack of sample tubes", "own-platform": "Drawing of a long strand of DNA with ten different proteins on it", "own-strands": "Drawing of a DNA molecule whose two strands have parted, with their bases exposed",
- "hall-dark": "Long, empty industrial hall with steel trusses", "hall-light": "Bright concrete hall with regular columns", "gantry": "Narrow service passage lined with pipes",
- "corridor": "Dark concrete passage under a strip of light", "tunnel": "Concrete tunnel receding into the dark", "concrete-level": "Empty underground hall with concrete columns", "surface-black": "Droplets on a black surface in raking light",
+ "own-lobby": "Drawing of an entrance hall with a glowing glass wall and the SPILHENST name on it",
+ "own-facade": "Drawing of a building clad in metal panels with the SPILHENST name on its front",
+ "own-quantum": "Drawing of an open quantum computer, golden plates hanging from a steel flange engraved SPILHENST",
+ "own-chrom": "Drawing of a chromatography machine with two glass columns and six valves, engraved SPILHENST",
+ "own-node": "Drawing of three stacked computing units in dark metal, engraved SPILHENST",
+ "own-rotor": "Drawing of an ultracentrifuge rotor in black metal, engraved SPILHENST",
+ "own-sequencer": "Drawing of a DNA sequencer in dark metal, engraved SPILHENST",
+ "own-vessel": "Drawing of a steel bioreactor with a round window, engraved SPILHENST",
+
+ "corridor": "Dark concrete passage under a strip of light", "surface-black": "Droplets on a black surface in raking light",
  "racks": "Rows of server racks in a dark room", "racks-panel": "Cabling on the back of a server rack", "wafer": "Close view of the circuits on a silicon wafer", "wafer-grid": "Grid of dies on a silicon wafer", "wafer-disc": "Silicon wafer seen edge to edge",
- "robot-arm": "Robotic arm above a work surface", "microscope-dark": "Microscope stage and objective in low light", "objective": "Microscope objectives seen from below", "lab-bench": "Laboratory bench with instruments",
- "pipette-bottle": "Pipette above a glass bottle", "pipette-tray": "Blue sample slides standing in a tray", "drop": "Drop of liquid leaving a pipette", "tubes": "Rack of labelled sample tubes", "bottles-dark": "Laboratory bottles on a dark shelf",
- "beakers": "Laboratory beakers in low light", "glass-rods": "Small glass vessels catching the light", "glass-sphere": "Glass sphere on a dark background", "bubbles": "Bubbles rising through dark liquid", "molecule": "Molecular model on a dark background",
+ "robot-arm": "Robotic arm above a work surface", "microscope-dark": "Microscope stage and objective in low light", "objective": "Microscope objectives seen from below",
+ "pipette-bottle": "Pipette above a glass bottle", "drop": "Drop of liquid leaving a pipette", "bottles-dark": "Laboratory bottles on a dark shelf",
+ "glass-rods": "Small glass vessels catching the light", "glass-sphere": "Glass sphere on a dark background", "bubbles": "Bubbles rising through dark liquid", "molecule": "Molecular model on a dark background",
  "droplets-amber": "Amber droplets on a dark surface", "droplets-dark": "Dark droplets under a lens", "helix": "Rendering of a DNA double helix", "helix-gold": "Golden rendering of a DNA double helix", "helix-dust": "DNA double helix made of fine particles",
- "wave-lines": "Interwoven white lines forming a wave", "lightbox": "Person at an illuminated work table", "window-silhouette": "Silhouette of a person at a window", "petri-hand": "Gloved hand holding a petri dish",
+ "wave-lines": "Interwoven white lines forming a wave", "lightbox": "Person at an illuminated work table", "window-silhouette": "Silhouette of a person at a window",
  "colonies": "Colonies growing on a petri dish", "colonies-dense": "Dense colonies on an agar plate", "colonies-amber": "Amber agar plate with colonies", "rings": "Two dark spheres in front of a bright light", "cell-texture": "Cells in dark field microscopy",
  "cells-glow": "Fluorescent cells on black", "cells-cyan": "Cells stained in cyan", "cells-red": "Cells stained in red", "cytoskeleton": "Fluorescent cytoskeleton of a cell", "nuclei": "Stained cell nuclei", "chromosomes": "Stained chromosomes",
  "bacteria-sem": "Bacteria under a scanning electron microscope", "virions": "Particles under an electron microscope"}

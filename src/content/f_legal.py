@@ -19,7 +19,7 @@ page("/legal", "Legal", "Legal", "All legal documents of SPILHENST: privacy, coo
      index([("Supplier code", "/legal/supplier-code", "What we expect from those we buy from"), ("Complaints", "/legal/complaints", "How to complain and where to turn next")], "Conduct", "paper"),
      text("How to read these documents", """We try to write law in ordinary sentences. If a summary elsewhere on the site differs from a document in this section, the document applies. Each one shows the date of its last change.
 
-     The documents are written in English. Before anything is sold to consumers in the Czech Republic, a Czech version will be available, and for those consumers it will take precedence.""", "black"), photo="hall-dark", kind="collection")
+     The documents are written in English. Before anything is sold to consumers in the Czech Republic, a Czech version will be available, and for those consumers it will take precedence.""", "black"), photo="own-lobby", kind="collection")
 
 law("/legal/notice", "Legal notice", "Legal Notice", "Identification of the operator of the SPILHENST website, contact details, register entry and supervisory authorities.",
     "Information about the operator, provided under section 435 of the Czech Civil Code and the Act on Certain Information Society Services.",
@@ -399,7 +399,7 @@ page("/legal/photo-credits", "Photo credits", "Photo Credits", "Authors and lice
 
      ## Renderings
 
-     The opening films, except the one of the microscope, and several still pictures were made by us on a computer. The molecules, the cells and the bacteria are drawn from imagination and from general knowledge. They are not micrographs, although some of them imitate the look of one. The building is a design. It has not been built, and it is not our address. The laptops in the opening films are drawings as well, and so is everything on their screens. They show an idea of the work, not a recording of the application.
+     The opening films, except the one of the microscope, and several still pictures were made by us on a computer. The molecules, the cells and the bacteria are drawn from imagination and from general knowledge. They are not micrographs, although some of them imitate the look of one. The buildings are designs. They have not been built, and none of them is our address. The machines that carry our name are designs as well. We do not make them and we do not sell them. The laptops in the opening films are drawings as well, and so is everything on their screens. They show an idea of the work, not a recording of the application.
 
      ## If you are one of the authors
 

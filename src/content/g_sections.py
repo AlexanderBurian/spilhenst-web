@@ -25,9 +25,9 @@ sec("/platform", "Platform", "The SPILHENST Platform", "The SPILHENST desktop ap
           ("Languages", "English, Czech, German, Japanese and Chinese. See [languages](/company/languages)."),
           ("Connection", "None is needed. The application contains no network functions."),
           ("System", "The current build runs on Windows."), tone="black"),
-    pair(("Technology", "/technology", "wafer-grid", "sage"), ("Solutions", "/solutions", "tubes", "stone")), kind="software")
+    pair(("Technology", "/technology", "wafer-grid", "sage"), ("Solutions", "/solutions", "own-chrom", "stone")), kind="software")
 
-sec("/solutions", "Solutions", "Solutions", "How research groups, core facilities, synthetic biology teams and teachers can use SPILHENST to plan and explain genetic constructs.", "tubes",
+sec("/solutions", "Solutions", "Solutions", "How research groups, core facilities, synthetic biology teams and teachers can use SPILHENST to plan and explain genetic constructs.", "own-chrom",
     "The same instrument in four different rooms.", "People who work with constructs have different problems on different floors of the same building. The software does not change. What each group asks of it does.",
     triple(("Molecular cloning", "Know the outcome before you begin", "The plan, the expected product and the expected pattern on a gel are visible together. When the bench disagrees with the screen, you have something precise to compare."),
            ("Synthetic biology", "Parts that remain recognisable", "A design assembled from many parts stays readable when each one keeps its name, its direction and its place. The map shows the arrangement and the sequence shows the detail."),
@@ -35,7 +35,7 @@ sec("/solutions", "Solutions", "Solutions", "How research groups, core facilitie
            ("Teaching", "Show the reasoning", "Students can change a construct and watch what follows. No accounts are needed and nothing is recorded. See [education](/company/education)."), tone="black"),
     numbered("What stays the same everywhere",
              ("One source", "A single definition of the construct.", "The drawing, the letters and the plan come from the same model, so they do not have to be reconciled at the end of the week.", "rings", None),
-             ("Local work", "The project stays in the room.", "Unpublished work remains on the computers that your institution controls.", "concrete-level", None),
+             ("Local work", "The project stays in the room.", "Unpublished work remains on the computers that your institution controls.", "own-node", None),
              ("Readable files", "The next person can open it.", "Projects are text. They can be archived, compared and understood without us.", "racks-panel", None),
              ("Stated limits", "You know when to ask elsewhere.", "Where a result is an estimate, the screen says so, and the [list of limits](/trust/known-limits) says why.", "surface-black", None), tone="stone"),
     text("Tell us about yours", """We are looking for groups whose constructs give existing tools trouble. A description of one difficult case helps us more than a list of wishes. Read how [partnerships](/company/partnerships) work and write to the [contact address](/contact).
@@ -57,7 +57,7 @@ sec("/technology", "Technology", "Technology", "The technology behind SPILHENST:
      The next version separates the scientific core from the interface completely, so that calculations can be tested on their own. That work opens the [roadmap](/company/roadmap) and begins on 1 January 2027.""", "stone"),
     pair(("Engineering", "/company/engineering", "wafer-grid", "sage"), ("Platform", "/platform", "microscope-dark", "stone")))
 
-sec("/research", "Research", "Research", "The questions SPILHENST studies: representing circular molecules, drawing dense maps, communicating uncertainty and keeping files readable.", "petri-hand",
+sec("/research", "Research", "Research", "The questions SPILHENST studies: representing circular molecules, drawing dense maps, communicating uncertainty and keeping files readable.", "own-vessel",
     "Questions that a better drawing could answer.", "Our research is about representation. How should a circular molecule be stored, drawn, compared and explained so that a person makes fewer mistakes with it? These are problems of computing and design with consequences at the bench.",
     triple(("Representing circles", "What is the right description of a closed molecule?", "Most formats describe a line and add a note that its ends meet. We study representations in which closure is part of the definition, and what they make simpler or harder."),
            ("Drawing dense maps", "Where does the label go?", "When forty features compete for the same quarter of a circle, every program makes choices that hide something. We look for arrangements that hide it honestly."),
@@ -71,7 +71,7 @@ sec("/research", "Research", "Research", "The questions SPILHENST studies: repre
      ## Work with us
 
      Students can propose a thesis under [early careers](/careers/early-careers). Research groups will find the conditions under [partnerships](/company/partnerships).""", "stone"),
-    pair(("Scientific standards", "/company/scientific-standards", "glass-sphere", "sage"), ("Early careers", "/careers/early-careers", "lab-bench", "stone")))
+    pair(("Scientific standards", "/company/scientific-standards", "glass-sphere", "sage"), ("Early careers", "/careers/early-careers", "own-sequencer", "stone")))
 
 
 def sites():

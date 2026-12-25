@@ -103,7 +103,7 @@ co("/company/languages", "Languages", "Languages", "The SPILHENST interface is a
          ("Which language will be added next?", "The one for which we find a careful reviewer who works in a laboratory. Demand matters, and accuracy matters more."),
          ("I found a wrong term.", "Please tell us. Give the language, the place where you saw it and the word you would use. Corrections to terminology are among the most valuable messages we get. The address is on the [contact page](/contact)."),
          ("Do results depend on the language?", "No. Calculations, positions and exported files are identical in every language. Only the labels around them change.")),
-   pair(("Careers in localisation", "/careers/localisation", "window-silhouette", "sage"), ("Education", "/company/education", "petri-hand", "stone")))
+   pair(("Careers in localisation", "/careers/localisation", "window-silhouette", "sage"), ("Education", "/company/education", "own-vessel", "stone")))
 
 co("/company/releases", "Release policy", "Release Policy", "How SPILHENST numbers versions, announces changes in results, supports older releases and publishes corrections.", "wafer-disc",
    opening("A version number is a promise about what changed."), bleed("wafer-disc"),
@@ -130,10 +130,10 @@ co("/company/releases", "Release policy", "Release Policy", "How SPILHENST numbe
    text("Where we stand", """No version has been released to the public yet, so there is no number to quote. Work on the next version begins on 1 January 2027 and follows the order on the [roadmap](/company/roadmap).
 
    Vulnerabilities are handled separately, because timing works differently when a fault could be exploited. See [vulnerability disclosure](/trust/vulnerability-disclosure).""", "stone"),
-   pair(("Roadmap", "/company/roadmap", "tunnel", "sage"), ("Commitments", "/company/commitments", "concrete-level", "stone")))
+   pair(("Roadmap", "/company/roadmap", "own-quantum", "sage"), ("Commitments", "/company/commitments", "own-node", "stone")))
 
-co("/company/education", "Education", "Education", "How SPILHENST approaches teaching: public example data, material that explains the reasoning, and fair terms for schools and universities.", "petri-hand",
-   opening("Teach the molecule and the reasoning together.", "black"), bleed("petri-hand"),
+co("/company/education", "Education", "Education", "How SPILHENST approaches teaching: public example data, material that explains the reasoning, and fair terms for schools and universities.", "own-vessel",
+   opening("Teach the molecule and the reasoning together.", "black"), bleed("own-vessel"),
    lead("Students meet genetic constructs as finished drawings. The interesting part, which is how anyone decided to draw them that way, tends to be skipped for lack of time. Software can give that time back.", "black"),
    triple(("See the circle", "A map that answers when you touch it",
            "Move a boundary and watch the letters move with it. Reverse a feature and see which strand it now sits on. Concepts that take a page to describe become obvious in a minute of handling."),
@@ -166,12 +166,12 @@ co("/company/partnerships", "Partnerships", "Partnerships", "How SPILHENST works
               ("stone", "Core facilities", "Many users, repeated questions", "A facility sees the same misunderstanding from twenty groups. That view is rare and valuable.", "We are interested in how work is handed over: what arrives, what is missing and what has to be asked again.", ("Tell us what arrives", "/contact")),
               ("sage", "Suppliers", "Accurate information at the point of choice", "Product data belongs next to the decision it affects.", "We are open to including supplier information if it is correct, current and clearly marked, and if it does not influence what the software recommends.", ("How we work with suppliers", "/company/suppliers")),
               ("paper", "Software makers", "Formats and handover", "We would sooner exchange files well than compete on lock-in.", "If you maintain a tool in a neighbouring field, let us test that our files survive the trip in both directions.", ("Files and formats", "/docs/files"))),
-   scene("hall-light"),
+   scene("own-facade"),
    numbered("How joint work begins",
             ("Talk", "One conversation, no slides.", "We ask what you are trying to do, what you use now and what happened the last time it went wrong. After that we can usually tell whether we are useful to you.", "corridor", None),
-            ("Scope", "One page that both sides sign.", "What will be tried, for how long, who does what and how we will know if it worked. Confidentiality and ownership are settled here and not later.", "concrete-level", None),
-            ("Trial", "A real problem for a limited time.", "Trials use actual work, because invented examples always succeed. They end on the agreed date whatever happens.", "pipette-tray", None),
-            ("Decide", "Continue, change or stop.", "Stopping is a respectable result. We write down what we learned and both sides keep a copy.", "gantry", None), tone="stone"),
+            ("Scope", "One page that both sides sign.", "What will be tried, for how long, who does what and how we will know if it worked. Confidentiality and ownership are settled here and not later.", "own-node", None),
+            ("Trial", "A real problem for a limited time.", "Trials use actual work, because invented examples always succeed. They end on the agreed date whatever happens.", "own-rotor", None),
+            ("Decide", "Continue, change or stop.", "Stopping is a respectable result. We write down what we learned and both sides keep a copy.", "own-campus", None), tone="stone"),
    opens("Conditions we do not negotiate",
          ("Your data stays with you", "Partners do not have to give us their sequences. If a file is needed to understand a fault, we ask for the smallest example that shows it and delete it afterwards."),
          ("No paid recommendations", "A commercial relationship never changes a result, a ranking or a default. If a view contains partner information, it says so."),
@@ -180,17 +180,17 @@ co("/company/partnerships", "Partnerships", "Partnerships", "How SPILHENST works
    text("Start a conversation", """Write to the address on the [contact page](/contact) with the subject line Partnership. Tell us who you are, what you work on in general terms and the problem you would like to see gone. Please leave out anything confidential. Two paragraphs are enough.
 
    Suppliers of goods and services to SPILHENST will find our expectations in the [supplier code](/legal/supplier-code).""", "stone"),
-   pair(("Suppliers", "/company/suppliers", "tubes", "sage"), ("Education", "/company/education", "petri-hand", "stone")))
+   pair(("Suppliers", "/company/suppliers", "own-chrom", "sage"), ("Education", "/company/education", "own-vessel", "stone")))
 
-co("/company/suppliers", "Suppliers", "Suppliers", "What SPILHENST expects from the companies and people it buys from, and what they can expect from us in return.", "tubes",
-   opening("We depend on our suppliers, so we try to be worth supplying."), bleed("tubes"),
+co("/company/suppliers", "Suppliers", "Suppliers", "What SPILHENST expects from the companies and people it buys from, and what they can expect from us in return.", "own-chrom",
+   opening("We depend on our suppliers, so we try to be worth supplying."), bleed("own-chrom"),
    lead("A software company buys services more than goods: hosting, licences, translation, photography, advice. Each one reaches our users eventually. We choose carefully and we aim to be the customer who reads the brief twice and pays on time."),
    triple(("What we look for", "Competence, clarity and continuity", "Can you do the work, will you say when you cannot, and will you still be there when something needs fixing? Price comes after these three."),
           ("Security", "In proportion to what you touch", "A supplier who handles personal data or our code has to meet requirements that a printer does not. We tell you which level applies before you quote. The background is on our [security page](/trust/security)."),
           ("People", "Work done under decent conditions", "Fair pay, safe work, no forced or child labour, and freedom to raise concerns. The full text is the [supplier code](/legal/supplier-code)."),
           ("Payment", "The agreed amount on the agreed day", "Invoices are paid within the agreed term. If something is wrong with one, we say so at once and not on the due date."),
           ("Credit", "Your name on your work", "Photographers, translators and authors are credited unless they ask us not to be.")),
-   scene("hall-dark", "droplets-amber"),
+   scene("own-lobby", "droplets-amber"),
    steps("How we choose",
          ("A written brief", "Everyone who quotes receives the same document, including the budget range where we have one. Guessing games waste more of your time than ours."),
          ("A small first job", "Where it makes sense we begin with something short and paid. We do not ask for free samples made to order."),
@@ -209,10 +209,10 @@ co("/company/governance", "Governance", "Governance", "Who is responsible at SPI
           ("Written decisions", "Reasons are recorded at the time", "Decisions that affect results, data or safety are recorded with the date, the options considered and the reason. A reason written afterwards is a story."),
           ("Conflicts of interest", "Declared first, then avoided", "Anyone who could gain personally from a decision says so and steps back from it. The declaration is kept with the record of the decision."),
           ("Money", "It does not buy a result", "Revenue comes from software and services around it. No payment can change what a calculation says or how an option is ranked."), tone="black"),
-   scene("tunnel", tone="black"),
+   scene("own-quantum", tone="black"),
    numbered("How a difficult decision is made",
             ("State it", "Write the question so that both answers are possible.", "A question phrased to have one reasonable answer has already been decided. We write it neutrally or we write it twice.", "surface-black", None),
-            ("Check it", "Compare it with the principles.", "The [principles](/company/principles) are in order for a reason. We note which of them the decision strains.", "concrete-level", None),
+            ("Check it", "Compare it with the principles.", "The [principles](/company/principles) are in order for a reason. We note which of them the decision strains.", "own-node", None),
             ("Test it", "Ask who would object.", "The strongest objection is written down in terms its owner would accept. If we cannot state it fairly we do not understand it yet.", "glass-rods", None),
             ("Own it", "One name, one date.", "Someone signs. The decision takes effect, and a date is set on which to check whether it was right.", "corridor", None), tone="stone"),
    opens("Raising a concern",
@@ -220,7 +220,7 @@ co("/company/governance", "Governance", "Governance", "Who is responsible at SPI
          ("Will it be confidential?", "Your identity is shared only with those who need it to look into the matter, or where the law requires it. We do not tolerate retaliation against a person who reports something in good faith."),
          ("Where do I send it?", "Use the [contact page](/contact) with the subject line Concern. Security faults have their own route under [vulnerability disclosure](/trust/vulnerability-disclosure)."),
          ("What if it concerns the operator?", "You are always free to go directly to a public authority. The relevant ones are listed under [complaints](/legal/complaints)."), tone="black"),
-   pair(("Legal notice", "/legal/notice", "hall-dark", "sage"), ("Trust", "/trust", "racks", "stone")))
+   pair(("Legal notice", "/legal/notice", "own-lobby", "sage"), ("Trust", "/trust", "racks", "stone")))
 
 co("/company/environment", "Environment", "Environment", "The environmental footprint of a software company, what SPILHENST does about it and what it will not claim.", "bubbles",
    opening("The cleanest computation is the one that never leaves the desk.", "black"), bleed("bubbles"),
@@ -245,7 +245,7 @@ co("/company/environment", "Environment", "Environment", "The environmental foot
    text("What we will do next", """After the first year of operation we will publish a short inventory: electricity, equipment, hosting and travel, with the method and the gaps. A second year makes a comparison possible, and only then does a target mean anything.
 
    When we choose a hosting provider for this website, the source of its electricity will be one of the criteria, and the choice will be named here.""", "stone"),
-   pair(("Suppliers", "/company/suppliers", "tubes", "sage"), ("Principles", "/company/principles", "gantry", "stone")))
+   pair(("Suppliers", "/company/suppliers", "own-chrom", "sage"), ("Principles", "/company/principles", "own-campus", "stone")))
 
 co("/company/open-source", "Open source", "Open Source", "The open source software SPILHENST depends on, how it follows the licences and what it intends to give back.", "molecule",
    opening("We stand on other people's work, and we say whose.", "black"), bleed("molecule"),
@@ -273,7 +273,7 @@ co("/company/at-a-glance", "At a glance", "SPILHENST at a Glance", "The essentia
           ("What it is not", "Not a medical device", "It does not diagnose, it does not interpret a person's genome, it does not control laboratory equipment and it has not been validated for regulated use."),
           ("Whom it serves", "Professionals and students", "Research groups, core facilities, teachers and students working in molecular biology."),
           ("How it treats data", "Files remain on your computer", "The application contains no network code, no telemetry and no advertising. Details are under [data handling](/trust/data-handling).")),
-   scene("hall-light"),
+   scene("own-facade"),
    text("Use of this page", """Journalists, teachers and purchasing departments may quote from this page freely. A longer description, approved for reprinting, is available as [company text](/press/company-text).
 
    If a figure you need is missing, please ask. We will either give it or tell you that we do not have it. We do not estimate numbers about ourselves for publication.""", "black"),
@@ -292,7 +292,7 @@ co("/company/questions", "Questions", "Questions and Answers", "Direct answers t
          ("Do you use artificial intelligence?", "The application contains no built-in machine learning model. The details, including one optional connection that a user can configure, are explained under [artificial intelligence](/trust/artificial-intelligence)."),
          ("Is it validated for regulated work?", "No. A laboratory that works under a quality system has to carry out its own validation. We intend to publish our tests to make that easier."),
          ("Can I use it for medical decisions?", "No. It is not a medical device and must not be used as one."), tone="stone"),
-   scene("gantry", tone="stone"),
+   scene("own-campus", tone="stone"),
    opens("The company",
          ("Who owns SPILHENST?", "It is an independent project. The responsible operator is named in the [legal notice](/legal/notice)."),
          ("Are you hiring?", "Current openings, if there are any, are on the [open roles](/careers/open-roles) page. The kinds of work we expect to need are described under [careers](/careers)."),

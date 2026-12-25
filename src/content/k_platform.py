@@ -35,7 +35,7 @@ view("/platform/plasmid-map", "Plasmid map", "Plasmid Map", "The SPILHENST plasm
      tab("How to read the drawing", ["You see", "It means", "It does not mean"],
          [["A long arc", "The feature covers many bases", "The feature is important"], ["Two labels close together", "Two sites with a small distance between them", "An error in the drawing. The crowd is real"], ["An arrow against the clock", "The feature lies on the other strand", "The feature is inactive"], ["A gap without labels", "Nobody has annotated this part", "There is nothing there"], ["A site without a partner", "The enzyme cuts once and opens the circle", "The enzyme will cut under your conditions"]], "Maps are persuasive. These are the five misunderstandings that we meet most often.", "paper"),
      numbered("Four moments when a map earns its place",
-              ("Arrival", "A construct comes from somebody else.", "Open the letters and look at the picture they produce. Compare it with the one you were sent. The differences are the first questions to ask.", "tunnel", None),
+              ("Arrival", "A construct comes from somebody else.", "Open the letters and look at the picture they produce. Compare it with the one you were sent. The differences are the first questions to ask.", "own-quantum", None),
               ("Design", "A part has to go in.", "The map shows what surrounds the place you have in mind, and whether it is as empty as you remember.", "wave-lines", None),
               ("Review", "Somebody else has to agree.", "A supervisor can judge the arrangement of six features in ten seconds. Nobody can do that with five thousand letters.", "lightbox", None),
               ("Archive", "A year has passed.", "The map is drawn from the archived file. If the file opens, the picture is there.", "corridor", None), tone="stone"),
@@ -73,7 +73,7 @@ view("/platform/sequence", "Sequence", "Sequence Editor", "The SPILHENST sequenc
               ("Open", "FASTA in, without surprises.", "The header becomes the name and the letters become the molecule. You decide whether it is a circle, because the format does not say so.", "racks-panel", None),
               ("Mark", "Say what you know.", "Add the features you are sure about. Two honest annotations are worth more than twenty copied ones.", "wafer-grid", None),
               ("Change", "One edit at a time.", "Make the change and look at the map. If something moved that should not have moved, you will see it immediately.", "drop", None),
-              ("Hand over", "Save the project, export the letters.", "The project keeps the annotations. The FASTA export is for programs that need nothing but the sequence.", "tunnel", None), tone="stone"),
+              ("Hand over", "Save the project, export the letters.", "The project keeps the annotations. The FASTA export is for programs that need nothing but the sequence.", "own-quantum", None), tone="stone"),
      opens("Questions about the editor",
            ("Which letters are accepted?", "The bases of DNA and RNA. How other characters in a file are treated will be described precisely when the next version is released."),
            ("How long may a sequence be?", "The program is designed for plasmids and constructs of up to tens of thousands of bases. It is not a genome browser."),
@@ -165,7 +165,7 @@ view("/platform/cloning", "Cloning", "Cloning Planner", "The SPILHENST cloning w
 
      Or it can be flawless and still fail, because an enzyme was old, a concentration was wrong or a piece was lost during cleaning. No program knows about these things. A clear plan helps here as well, because it tells you what is no longer worth suspecting.""", "black"),
      numbered("How a plan is built",
-              ("Parts", "Begin with what you really have.", "Open the sequences of the actual samples and not of the ideal ones. If a colleague changed something three years ago, this is the moment to find out.", "tubes", None),
+              ("Parts", "Begin with what you really have.", "Open the sequences of the actual samples and not of the ideal ones. If a colleague changed something three years ago, this is the moment to find out.", "own-chrom", None),
               ("Joints", "Decide where they meet.", "Every joint is a place where a base can be lost or a frame can shift. The workspace shows the letters on both sides.", "glass-rods", None),
               ("Product", "Look at the result.", "Direction, length and frame. Read the joints aloud to somebody if you can. It feels silly and it works.", "rings", None),
               ("Evidence", "Plan how you will know.", "Choose the check before you start. The [gel preview](/platform/gel) shows whether it can tell success from failure.", "surface-black", None), tone="stone"),
@@ -181,7 +181,7 @@ view("/platform/cloning", "Cloning", "Cloning Planner", "The SPILHENST cloning w
            ("Are annotations kept?", "That is the plan for the next version. Whatever a program does, check the features that touch a joint, because only you know whether they still make sense."),
            ("Can I export the product?", "The construct that is open can be exported as FASTA or saved as a project. A direct export from the plan comes with the next version."),
            ("Does it order materials?", "No. The application does not communicate with anyone, and that includes suppliers."), tone="black"),
-     nxt=(("Molecular cloning", "/solutions/molecular-cloning", "tubes"), ("Known limits", "/trust/known-limits", "concrete-level")))
+     nxt=(("Molecular cloning", "/solutions/molecular-cloning", "own-vessel"), ("Known limits", "/trust/known-limits", "own-node")))
 
 
 def wallace():

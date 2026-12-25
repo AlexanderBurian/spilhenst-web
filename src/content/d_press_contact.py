@@ -19,17 +19,17 @@ co("/contact", "Contact", "Contact", "How to reach SPILHENST: questions about th
    text("Before you attach a file", """Please do not send confidential sequences, patient information or anything you are not allowed to share. If a file is needed to understand a problem, we will ask for the smallest example that shows it.
 
    Email is not a secure channel by default. If your message needs protection, write first without the details and we will agree on a safer way.""", "black"),
-   pair(("Support", "/contact/support", "lab-bench", "sage"), ("Questions", "/company/questions", "glass-rods", "stone")), kind="contact")
+   pair(("Support", "/contact/support", "own-sequencer", "sage"), ("Questions", "/company/questions", "glass-rods", "stone")), kind="contact")
 
-co("/contact/support", "Support", "Support", "How to report a fault in SPILHENST so that it can be reproduced and fixed, what happens next and how priorities are set.", "lab-bench",
-   opening("A good report is half of the repair."), bleed("lab-bench"),
+co("/contact/support", "Support", "Support", "How to report a fault in SPILHENST so that it can be reproduced and fixed, what happens next and how priorities are set.", "own-sequencer",
+   opening("A good report is half of the repair."), bleed("own-sequencer"),
    lead("We can fix what we can see. The five details below take two minutes to collect and often save a week of correspondence."),
    numbered("What to include",
             ("Version", "Which version were you using?", "Copy the full version text from the application and add the name of your operating system.", "wafer-disc", None),
-            ("Steps", "What did you do, in order?", "Number the steps, starting with opening the program. If you cannot repeat the fault, say so. It is still worth reporting.", "pipette-tray", None),
+            ("Steps", "What did you do, in order?", "Number the steps, starting with opening the program. If you cannot repeat the fault, say so. It is still worth reporting.", "own-rotor", None),
             ("Expectation", "What did you expect to see?", "One sentence. Sometimes the software is right and the design is misleading, and this sentence is how we find out.", "lightbox", None),
             ("Result", "What happened?", "The exact message, the wrong value or a picture of the screen. Remove anything confidential from the picture first.", "objective", None),
-            ("Consequence", "What is it stopping you from doing?", "This decides the order in which we work. A wrong result that somebody is relying on goes first.", "gantry", None), tone="stone"),
+            ("Consequence", "What is it stopping you from doing?", "This decides the order in which we work. A wrong result that somebody is relying on goes first.", "own-campus", None), tone="stone"),
    block("How we set priorities", table(["Level", "Meaning", "What we aim to do"],
          [["Critical", "A result is wrong and looks right, or data is lost", "Start work on the next working day and warn other users if needed"], ["High", "A main function cannot be used and there is no workaround", "Fix in the next correction release"], ["Normal", "Something is inconvenient or unclear", "Plan it into a regular release"], ["Suggestion", "Something could be better", "Read it, record it and consider it at the next planning"]], "These levels apply from the first public release."), "paper"),
    scene("racks"),
@@ -48,7 +48,7 @@ co("/press", "Press", "Press", "Press information about SPILHENST: approved comp
           ("What we make", "Software for circular DNA and RNA", "Please avoid describing it as genetic testing, diagnostics or artificial intelligence. It is none of the three."),
           ("Status", "In development", "There is no public release and there are no customers. The next development phase starts on 1 January 2027. If you have read something else, we would like to know where."),
           ("Images", "Illustrations, not evidence", "The photographs on this website and one of the films come from independent authors. The other films and the drawings are our own computer renderings. None of them shows our premises, our staff or our results. Please do not caption them as if they did.")),
-   scene("hall-dark"),
+   scene("own-lobby"),
    opens("Interviews and requests",
          ("How do I arrange an interview?", "Send the subject, the outlet, the format, the length and the deadline to the address on the [contact page](/contact) with the subject line Press."),
          ("Can you explain a scientific topic?", "We can explain how software handles genetic sequences. For questions about medicine, safety or ethics we will gladly suggest that you speak to someone who is qualified, and we will not pretend to be."),
@@ -88,7 +88,7 @@ co("/press/company-text", "Company text", "Company Text", "Approved descriptions
    - What the software cannot do is under [known limits](/trust/known-limits).
    - The operator is named in the [legal notice](/legal/notice)."""),
    scene("helix", "wafer-grid"),
-   pair(("At a glance", "/company/at-a-glance", "wafer", "sage"), ("Media policy", "/press/media-policy", "hall-light", "stone")))
+   pair(("At a glance", "/company/at-a-glance", "wafer", "sage"), ("Media policy", "/press/media-policy", "own-facade", "stone")))
 
 co("/press/brand", "Brand", "Brand", "The SPILHENST logo, name and colours, with files to download and the few rules that apply to their use.", "surface-black",
    opening("One name, one mark, very few rules.", "black"),
@@ -103,9 +103,9 @@ co("/press/brand", "Brand", "Brand", "The SPILHENST logo, name and colours, with
          ("Without asking", "Use the wordmark to refer to SPILHENST in an article, a talk, a course or a list of tools. Show screenshots of the software in teaching and research, with the version stated."),
          ("Only with written permission", "Use the name or the mark in the title of a product, company, domain or event, on goods for sale, or in any way that suggests partnership or endorsement."),
          ("Never", "Redraw, stretch, recolour or animate the mark, or combine it with another logo into a new one."), intro="The legal side is under [trademarks](/legal/trademarks).", tone="black"),
-   pair(("Trademarks", "/legal/trademarks", "hall-dark", "sage"), ("Design", "/company/design", "wave-lines", "stone")))
+   pair(("Trademarks", "/legal/trademarks", "own-lobby", "sage"), ("Design", "/company/design", "wave-lines", "stone")))
 
-co("/press/media-policy", "Media policy", "Media Policy", "How SPILHENST deals with journalists: what we comment on, how we correct mistakes and what our terms mean.", "hall-light",
+co("/press/media-policy", "Media policy", "Media Policy", "How SPILHENST deals with journalists: what we comment on, how we correct mistakes and what our terms mean.", "own-facade",
    opening("How we deal with the press, in writing."),
    doc("""## Who speaks for us
 

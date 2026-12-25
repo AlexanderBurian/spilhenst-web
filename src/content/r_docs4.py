@@ -49,7 +49,7 @@ Our side of that is to say what we changed. If the page was wrong, we correct th
 Because the people who most need documentation are the ones with the least context: the student in the second week, the colleague covering for somebody on leave, the person who inherited a construct and a file they did not make.
 
 Jargon is efficient between equals and a wall for everybody else. Where a technical term is the only honest word, we use it and explain it once. Where a simpler word will do, the simpler word is better writing anyway.""",
-   nxt=(("Known limits", "/trust/known-limits", "surface-black"), ("How this website is built", "/docs/website", "wafer")), photo="lab-bench")
+   nxt=(("Known limits", "/trust/known-limits", "surface-black"), ("How this website is built", "/docs/website", "wafer")), photo="own-sequencer")
 
 dp("website", "How this website is built", "How This Website Is Built", "The record of our own work on these pages: one stylesheet, a small generator, photographs with their credits, and the checks that run before anything is published.",
    "A hundred pages, one stylesheet, no tracking.",
@@ -63,7 +63,7 @@ Static files. Every page is HTML written to disk before anybody asks for it, so 
 | The stylesheet | One file, about 53 kB |
 | The script | One file, about 18 kB |
 | Typefaces | Three files, about 157 kB in total, served from this site |
-| Pictures | 40 photographs and ten drawings of our own, rendered into every size and format the page needs |
+| Pictures | 30 photographs and 18 drawings of our own, rendered into every size and format the page needs |
 | Films | Ten, without sound, each in two sizes |
 
 There is no framework, no component library and no build step that downloads a thousand packages. The whole generator is about 540 lines of Python in three files, and the pages themselves are another four and a half thousand lines of text and structure.
@@ -84,7 +84,7 @@ Every one of them has a plain version behind it. With scripting switched off the
 
 ## Pictures
 
-The 40 photographs are from Unsplash, used under a licence that allows commercial use. Every one of them is credited by name on the [picture credits page](/legal/photo-credits). One film is from Pexels. The other films and ten of the pictures are computer renderings we made ourselves, and the same page says what they are and what they are not.
+The 30 photographs are from Unsplash, used under a licence that allows commercial use. Every one of them is credited by name on the [picture credits page](/legal/photo-credits). One film is from Pexels. The other films and 18 of the pictures are computer renderings we made ourselves, and the same page says what they are and what they are not.
 
 Each picture is rendered to several widths and served in a modern format, so a phone fetches a small file and a large screen fetches a large one. The pages that do not need a photograph do not have one.
 
@@ -114,7 +114,7 @@ Two reasons.
 A claim about privacy that cannot be checked is a slogan. Ours can be checked: open the network panel of your browser and count the hosts.
 
 And a site that holds a company's promises should be made the way the company says it works. If we ask you to believe that our application calculates everything from the sequence rather than keeping a convenient copy, it would be strange to build the website that says so out of borrowed scripts and other people's trackers.""",
-   nxt=(("Documentation", "/docs", "hall-light"), ("Picture credits", "/legal/photo-credits", "lightbox")), photo="wafer")
+   nxt=(("Documentation", "/docs", "own-facade"), ("Picture credits", "/legal/photo-credits", "lightbox")), photo="wafer")
 
 
 # ── The documentation is linked from the pages it describes ──────────────────
