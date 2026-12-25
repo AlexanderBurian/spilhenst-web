@@ -80,7 +80,7 @@ co("/company/sources", "Sources", "Sources and Reference Data", "The public sequ
 
    ## Photographs
 
-   The photographs on this website are illustrations, and so are the films and drawings we made ourselves. They do not show our premises, our products or our results. The ring-shaped building is a design that has not been built. Every author is named on the [photo credits](/legal/photo-credits) page.""", "panel"),
+   The photographs on this website are illustrations, and so are the films and drawings, most of which we made ourselves. They do not show our premises, our products or our results. The ring-shaped building is a design that has not been built. Every author is named on the [photo credits](/legal/photo-credits) page.""", "panel"),
    pair(("Scientific standards", "/company/scientific-standards", "glass-sphere", "stone"), ("Known limits", "/trust/known-limits", "surface-black", "sage")))
 
 co("/company/languages", "Languages", "Languages", "The SPILHENST interface is available in English, Czech, German, Japanese and Chinese. How we translate scientific software and keep it accurate.", "rings",

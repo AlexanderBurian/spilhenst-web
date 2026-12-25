@@ -60,11 +60,11 @@ dp("website", "How this website is built", "How This Website Is Built", "The rec
 Static files. Every page is HTML written to disk before anybody asks for it, so there is nothing to execute when you arrive, nothing to query, and nothing that can be slow because somebody else is also reading.
 
 | Part | Size |
-| The stylesheet | One file, about 51 kB |
-| The script | One file, about 17 kB |
+| The stylesheet | One file, about 53 kB |
+| The script | One file, about 18 kB |
 | Typefaces | Three files, about 157 kB in total, served from this site |
-| Pictures | 39 photographs and five drawings of our own, rendered into every size and format the page needs |
-| Films | Two, without sound, each in two sizes |
+| Pictures | 39 photographs and seven drawings of our own, rendered into every size and format the page needs |
+| Films | Four, without sound, each in two sizes |
 
 There is no framework, no component library and no build step that downloads a thousand packages. The whole generator is about 540 lines of Python in three files, and the pages themselves are another four and a half thousand lines of text and structure.
 
@@ -84,7 +84,7 @@ Every one of them has a plain version behind it. With scripting switched off the
 
 ## Pictures
 
-The 39 photographs are from Unsplash, used under a licence that allows commercial use. Every one of them is credited by name on the [picture credits page](/legal/photo-credits). The two films and five of the pictures are computer renderings we made ourselves, and the same page says what they are and what they are not.
+The 39 photographs are from Unsplash, used under a licence that allows commercial use. Every one of them is credited by name on the [picture credits page](/legal/photo-credits). One film is from Pexels. The other films and seven of the pictures are computer renderings we made ourselves, and the same page says what they are and what they are not.
 
 Each picture is rendered to several widths and served in a modern format, so a phone fetches a small file and a large screen fetches a large one. The pages that do not need a photograph do not have one.
 

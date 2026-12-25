@@ -2,79 +2,79 @@
  "pages": {
   "Homepage": {
    "desktop": {
-    "first": 3688,
-    "whole": 3921,
-    "requests": 23,
+    "first": 3568,
+    "whole": 7712,
+    "requests": 19,
     "by": {
-     "Page text": 63,
-     "Styles": 51,
-     "Pictures": 715,
-     "Films": 3008,
+     "Page text": 71,
+     "Styles": 52,
+     "Pictures": 545,
+     "Films": 6960,
      "Script": 17,
      "Fonts": 66
     }
    },
    "phone": {
-    "first": 1271,
-    "whole": 1529,
-    "requests": 22,
+    "first": 1225,
+    "whole": 2895,
+    "requests": 25,
     "by": {
-     "Page text": 63,
-     "Styles": 51,
-     "Pictures": 641,
-     "Films": 690,
-     "Fonts": 66,
-     "Script": 17
+     "Page text": 71,
+     "Styles": 52,
+     "Pictures": 815,
+     "Script": 17,
+     "Films": 1873,
+     "Fonts": 66
     }
    }
   },
   "Company": {
    "desktop": {
-    "first": 479,
-    "whole": 665,
-    "requests": 13,
+    "first": 475,
+    "whole": 475,
+    "requests": 9,
     "by": {
-     "Page text": 34,
-     "Styles": 51,
-     "Pictures": 519,
+     "Page text": 40,
+     "Styles": 52,
+     "Pictures": 322,
      "Fonts": 44,
      "Script": 17
     }
    },
    "phone": {
-    "first": 297,
-    "whole": 489,
-    "requests": 13,
+    "first": 293,
+    "whole": 454,
+    "requests": 12,
     "by": {
-     "Page text": 34,
-     "Styles": 51,
-     "Pictures": 343,
+     "Page text": 40,
+     "Styles": 52,
+     "Script": 17,
      "Fonts": 44,
-     "Script": 17
+     "Pictures": 301
     }
    }
   },
   "Plasmid map": {
    "desktop": {
-    "first": 313,
-    "whole": 367,
-    "requests": 11,
+    "first": 309,
+    "whole": 362,
+    "requests": 12,
     "by": {
-     "Page text": 62,
-     "Styles": 51,
-     "Pictures": 169,
-     "Fonts": 66,
-     "Script": 17
+     "Page text": 69,
+     "Styles": 52,
+     "Pictures": 158,
+     "Script": 17,
+     "Fonts": 66
     }
    },
    "phone": {
-    "first": 266,
-    "whole": 333,
-    "requests": 11,
+    "first": 262,
+    "whole": 328,
+    "requests": 12,
     "by": {
-     "Page text": 62,
-     "Styles": 51,
-     "Pictures": 136,
+     "Page text": 69,
+     "Styles": 52,
+     "Pictures": 124,
      "Script": 17,
      "Fonts": 66
     }
@@ -82,27 +82,27 @@
   },
   "Privacy policy": {
    "desktop": {
-    "first": 249,
-    "whole": 249,
-    "requests": 7,
+    "first": 244,
+    "whole": 244,
+    "requests": 8,
     "by": {
-     "Page text": 29,
-     "Styles": 51,
-     "Pictures": 19,
+     "Page text": 36,
+     "Styles": 52,
      "Script": 17,
-     "Fonts": 132
+     "Fonts": 132,
+     "Pictures": 8
     }
    },
    "phone": {
-    "first": 249,
-    "whole": 249,
-    "requests": 7,
+    "first": 244,
+    "whole": 244,
+    "requests": 8,
     "by": {
-     "Page text": 29,
-     "Styles": 51,
-     "Pictures": 19,
+     "Page text": 36,
+     "Styles": 52,
+     "Script": 17,
      "Fonts": 132,
-     "Script": 17
+     "Pictures": 8
     }
    }
   }

@@ -2,13 +2,14 @@
   var d=document,root=d.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   root.classList.replace('no-js','js');
 
-  /* Bar: hides on the way down, returns on the first move up */
-  var bar=d.querySelector('.bar'),drop=bar.querySelector('.drop'),veil=d.querySelector('.veil'),fine=matchMedia('(hover:hover) and (pointer:fine)').matches,last=scrollY,now=null,timer=0;
+  /* Bar: hides on the way down, returns on the first move up. On the homepage it stays, in black, until the film is covered */
+  var bar=d.querySelector('.bar'),drop=bar.querySelector('.drop'),veil=d.querySelector('.veil'),fine=matchMedia('(hover:hover) and (pointer:fine)').matches,last=scrollY,now=null,timer=0,film=root.dataset.bar==='clear'&&d.querySelector('.hero');
   function onScroll(){
     var y=Math.max(0,scrollY);
+    bar.classList.toggle('moved',y>2);
     if(y<8){bar.classList.remove('off-top','away')}
     else if(Math.abs(y-last)>5){
-      if(y>last&&y>60&&!now)bar.classList.add('away');
+      if(y>last&&y>(film?film.offsetHeight-bar.offsetHeight:60)&&!now)bar.classList.add('away');
       if(y<last){bar.classList.remove('away');bar.classList.add('off-top')}
       last=y;
     }
@@ -68,20 +69,22 @@
   if(reel&&!still){
     var shots=[].slice.call(reel.querySelectorAll(':scope>picture,:scope>video')),at=0;
     addEventListener('load',function(){
-      /* fetch a shot only when it is one of the next two */
+      /* fetch a shot only when it is the next one */
       var want=function(k){var p=shots[k%shots.length];if(p.had||k%shots.length===0)return;p.had=1;if(p.play){p.poster=p.dataset.poster;p.preload='auto';p.load();return}p.querySelectorAll('[data-srcset]').forEach(function(x){x.srcset=x.dataset.srcset});var im=p.querySelector('img');im.src=im.dataset.src};
-      want(1);setTimeout(want,3000,2);
+      setTimeout(want,1200,1);
       var hold=reel.querySelector('.hold'),held=false;hold.hidden=false;hold.addEventListener('click',function(){held=!held;if(shots[at].play)held?shots[at].pause():shots[at].play();hold.setAttribute('aria-pressed',held);hold.textContent=held?'Play':'Pause'});
       var since=performance.now(),ready=function(s){if(s.play)return s.readyState>2;var im=s.querySelector('img');return im.currentSrc.indexOf('data:')&&im.complete&&im.naturalWidth};
       /* a moving shot is cut when it ends, a photograph after 2.6 seconds */
+      var under=false; /* once the next section covers the films they stop, and nothing more is fetched */
       setInterval(function(){
-        if(d.hidden||held){since+=100;return}
+        var u=scrollY>=reel.offsetHeight;if(u!==under){under=u;if(shots[at].play&&!held){if(u)shots[at].pause();else shots[at].play().catch(function(){})}}
+        if(d.hidden||held||under){since+=100;return}
         var now=shots[at],t=performance.now()-since;
         if(now.play?!now.ended&&t<9000:t<2600)return;
         var n=(at+1)%shots.length;
         if(!ready(shots[n])){if(t<12000)return;n=0;if(at===0||!ready(shots[0]))return}
         if(shots[n].play){shots[n].currentTime=0;shots[n].play().catch(function(){})}
-        now.classList.remove('on');shots[n].classList.add('on');at=n;since=performance.now();want(at+1);want(at+2);
+        now.classList.remove('on');shots[n].classList.add('on');at=n;since=performance.now();want(at+1);
       },100);
       if(shots[0].play)shots[0].play().catch(function(){});
     });

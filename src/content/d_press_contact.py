@@ -47,7 +47,7 @@ co("/press", "Press", "Press", "Press information about SPILHENST: approved comp
    triple(("Name", "SPILHENST, in capitals", "It is a name and not an abbreviation, so there is nothing to spell out. In running text it takes no article."),
           ("What we make", "Software for circular DNA and RNA", "Please avoid describing it as genetic testing, diagnostics or artificial intelligence. It is none of the three."),
           ("Status", "In development", "There is no public release and there are no customers. The next development phase starts on 1 January 2027. If you have read something else, we would like to know where."),
-          ("Images", "Illustrations, not evidence", "The photographs on this website come from independent photographers, and the films and drawings are our own computer renderings. None of them shows our premises, our staff or our results. Please do not caption them as if they did.")),
+          ("Images", "Illustrations, not evidence", "The photographs on this website and one of the films come from independent authors. The other films and the drawings are our own computer renderings. None of them shows our premises, our staff or our results. Please do not caption them as if they did.")),
    scene("hall-dark"),
    opens("Interviews and requests",
          ("How do I arrange an interview?", "Send the subject, the outlet, the format, the length and the deadline to the address on the [contact page](/contact) with the subject line Press."),
@@ -137,7 +137,7 @@ co("/press/media-policy", "Media policy", "Media Policy", "How SPILHENST deals w
 
    ## Images and recordings
 
-   Screenshots and brand files may be used under the rules on the [brand page](/press/brand). Photographs on this website belong to their authors. The films and drawings are ours. Recording a conversation requires the consent of everyone taking part.
+   Screenshots and brand files may be used under the rules on the [brand page](/press/brand). Photographs on this website and the film of a microscope belong to their authors. The other films and the drawings are ours. Recording a conversation requires the consent of everyone taking part.
 
    ## Contact
 

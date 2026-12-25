@@ -336,7 +336,7 @@ The files are counted as they are stored, without the compression that a web ser
 
 %%bars%%
 
-It is moving pictures, and after them still ones. Two short films and six stills form the opening sequence. They make up most of the weight, and they are the reason why the homepage weighs {HOME['desktop']['whole'] / max(v['desktop']['whole'] for n, v in P.items() if n != 'Homepage'):.1f} times as much as the next heaviest page in the table.
+It is moving pictures, and after them still ones. Short films form the opening sequence. They make up most of the weight, and they are the reason why the homepage weighs {HOME['desktop']['whole'] / max(v['desktop']['whole'] for n, v in P.items() if n != 'Homepage'):.1f} times as much as the next heaviest page in the table.
 
 ## What we decided
 
@@ -352,7 +352,7 @@ It is moving pictures, and after them still ones. Two short films and six stills
 
 ## What we are not happy with
 
-The homepage is still the heaviest page we have. We changed one thing about it: the opening sequence now fetches each shot only when it is one of the next two, so a visitor who scrolls on after a few seconds does not pay for the rest. The films remain large. Grain is what makes them look the way they do, and grain is the hardest thing to compress.
+The homepage is still the heaviest page we have. We changed one thing about it: the opening sequence now fetches each film only when it is the next one, so a visitor who scrolls on after a few seconds does not pay for the rest. The films remain large. Grain is what makes them look the way they do, and grain is the hardest thing to compress.
 
 On the other end, the [privacy policy](/legal/privacy) weighs {MB(PR["desktop"]["whole"])}, of which {PR["desktop"]["by"]["Fonts"]} KB are fonts. The names of Czech laws need letters that live in a second file, and that file is twice as large as the first. For a page of text this is acceptable and not admirable.
 

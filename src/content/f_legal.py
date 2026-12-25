@@ -386,18 +386,20 @@ def credits():
 
 
 page("/legal/photo-credits", "Photo credits", "Photo Credits", "Authors and licences of the photographs used on the SPILHENST website, with links to the originals.",
-     '<section class="plain-open on-paper"><h1>Photo Credits</h1><p>The photographs on this website were made by independent authors who published them on Unsplash. We thank each of them. The films and the drawn pictures are our own.</p></section>', credits,
+     '<section class="plain-open on-paper"><h1>Photo Credits</h1><p>The photographs on this website were made by independent authors who published them on Unsplash. We thank each of them. One film comes from Pexels. The other films and the drawn pictures are our own.</p></section>', credits,
      text("Licence and editing", """The photographs are used under the [Unsplash License](https://unsplash.com/license), which permits commercial use without charge and does not require attribution. We name the authors because it is the right thing to do.
+
+     The film of a microscope in the opening sequence was made by [Edward Jenner](https://www.pexels.com/video/laboratory-medical-medicine-virus-4114797/) and published on Pexels under the [Pexels License](https://www.pexels.com/license/), which also permits commercial use without charge. We shortened it, cropped it and made it darker and colder.
 
      We have cropped the photographs, reduced their size and toned down their colour and brightness so that they fit together. The originals look different and usually better.
 
      ## What the photographs do not show
 
-     They are illustrations. None of them shows our premises, our employees, our products or our results. No author is connected with SPILHENST, and none of them endorses us.
+     They are illustrations. None of them shows our premises, our employees, our products or our results. The same is true of the filmed microscope, which is not ours. No author is connected with SPILHENST, and none of them endorses us.
 
      ## Renderings
 
-     The opening film and several still pictures were made by us on a computer. The molecules, the cells and the bacteria are drawn from imagination and from general knowledge. They are not micrographs, although some of them imitate the look of one. The building is a design. It has not been built, and it is not our address.
+     The opening films, except the one of the microscope, and several still pictures were made by us on a computer. The molecules, the cells and the bacteria are drawn from imagination and from general knowledge. They are not micrographs, although some of them imitate the look of one. The building is a design. It has not been built, and it is not our address.
 
      ## If you are one of the authors
 

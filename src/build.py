@@ -120,7 +120,7 @@ def shell(pg):
     first = next((b for b in pg["blocks"] if b.strip()), "")
     tone = re.search(r"on-(black|panel|stone|paper|sage)", first[:300])
     top = "light" if tone and tone.group(1) in ("stone", "paper") else "dark"
-    solid = "black" if pg["path"] in BLACK_BAR or pg["path"].split("/")[1] in ("platform", "solutions", "technology", "research", "reference") else "glass"
+    solid = "clear" if pg["path"] == "/" else "black" if pg["path"] in BLACK_BAR or pg["path"].split("/")[1] in ("platform", "solutions", "technology", "research", "reference") else "glass"
     trail = "" if pg["path"] == "/" or pg["bare"] else '<nav class="trail" aria-label="Breadcrumb"><ol>' + "".join(f'<li>{f"<a href={chr(34)}{p}{chr(34)}>{esc(n)}</a>" if p != pg["path"] else f"<span aria-current=page>{esc(n)}</span>"}</li>' for n, p in crumbs(pg)) + "</ol></nav>"
     body = "".join(pg["blocks"]).replace("<!--crumbs-->", "")
     og = f'<meta property="og:image" content="{SITE["url"]}/assets/img/{pg["photo"]}-1280.jpg">' if pg["photo"] else ""

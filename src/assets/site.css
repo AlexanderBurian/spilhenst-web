@@ -81,11 +81,16 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:var(--space-3)}
 
 /* Bar: leaves while reading down, returns on the first move up.
-   Home and product sections use solid black. Every other page starts clear and turns to frosted glass. */
+   The homepage starts clear over the film and turns black at the first move down. Product sections use solid black.
+   Every other page starts clear and turns to frosted glass. */
 .bar{position:fixed;inset:0 0 auto;z-index:50;color:var(--white);transition:color var(--base) var(--ease)}
 .bar-in{position:relative;transition:transform var(--base) var(--ease-panel)}
 .bar.away:not(:has(:focus-visible)) .bar-in{transform:translateY(-101%)}
 .glass{position:absolute;inset:0;z-index:-1;background:var(--black)}
+.js[data-bar=clear] .glass{opacity:0;transition:opacity .15s var(--ease)}
+.js[data-bar=clear] .bar:is(.moved,.open) .glass{opacity:1}
+[data-bar=clear] .bar-in::before{content:"";position:absolute;inset:0 0 auto;z-index:-2;height:calc(var(--header)*2);pointer-events:none;background:linear-gradient(rgb(4 5 5/.62),rgb(4 5 5/.44) 34%,rgb(4 5 5/.16) 68%,transparent);transition:opacity .15s var(--ease)}
+[data-bar=clear] .bar.moved .bar-in::before{opacity:0}
 [data-bar=glass] .glass{background:rgb(255 255 255/.5);-webkit-backdrop-filter:blur(66px);backdrop-filter:blur(66px);opacity:0;transition:opacity var(--base) var(--ease)}
 [data-bar=glass] .bar.off-top .glass,[data-bar=glass] .bar.open .glass{opacity:1}
 [data-bar=glass][data-top=light] .bar,[data-bar=glass] .bar.off-top,[data-bar=glass] .bar.open{color:var(--black)}
@@ -130,13 +135,12 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .veil.on{opacity:1;visibility:visible;transition:opacity .6s var(--ease-panel)}
 
 /* Hero */
-.hero{padding-top:var(--header)}
 /* The section below rides up over the opening, which stays where it is */
 .cover{position:relative}
-.cover>.hero{position:sticky;top:calc(-1 * var(--header));z-index:0} /* the bar's own space scrolls away first, then the photograph holds */
+.cover>.hero{position:sticky;top:0;z-index:0} /* the film holds still while the next section rides over it */
 .cover>.hero .hero-media{margin-bottom:0}
 .cover>.tiles{position:relative;z-index:1;background:var(--stone);margin-inline:0;padding:50px var(--margin)} /* the stone edge rides up with it */
-.hero-media{position:relative;height:calc(100svh - var(--header) - 2.1rem);min-height:30rem;max-height:75rem;overflow:clip;background:var(--black);display:grid;place-items:center;text-align:center;margin-bottom:var(--gap-y)}
+.hero-media{position:relative;height:100svh;min-height:30rem;overflow:clip;background:var(--black);display:grid;place-items:center;text-align:center;margin-bottom:var(--gap-y)}
 .hero-media>:is(picture,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
 .hero-media>.on{visibility:visible}
 .hero-media>video{filter:brightness(.6)}
@@ -715,3 +719,4 @@ blockquote p+p{margin-top:.8em}
   .pcard,.pcard>*{animation:none}
 }
 @media (max-width:22em){.top .logo img{height:.64rem}}
+@media (max-height:34em){.hero-media{min-height:0}.hero h1{font-size:min(4.75vw,11.5svh)}.strap{margin-top:1rem;font-size:.9rem}.strap img{height:2.6rem}} /* a phone on its side */
