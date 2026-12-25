@@ -17,6 +17,35 @@
   }
   addEventListener('scroll',onScroll,{passive:true});onScroll();
 
+  /* The tiles under the film lag behind the scroll by up to 100 px and settle softly, on the way down and on the way up. Tiles that share a row move together */
+  var field=d.querySelector('.cover>.tiles');
+  if(field&&!still){
+    var tiles=[].slice.call(field.querySelectorAll('.tile')),rows=[],then=0,busy=false;
+    field.classList.add('drift');
+    function gather(){
+      var top=field.getBoundingClientRect().top+scrollY,end=-1;rows=[];
+      tiles.forEach(function(t){
+        var y=t.offsetTop,b=y+t.offsetHeight;
+        if(y>=end-1){rows.push({at:top+y,put:null,all:[]});end=b}else end=Math.max(end,b);
+        rows[rows.length-1].all.push(t);
+      });
+      rows.forEach(function(r,i){r.far=i===rows.length-1&&r.all.length===1?66:100}); /* a single last tile stays inside the section */
+    }
+    function drift(t){
+      var h=innerHeight,k=then?1-Math.exp((then-t)/300):1,more=false;then=t;
+      rows.forEach(function(r){
+        var to=r.far*Math.min(1,Math.max(0,((r.at-scrollY)/h-.05)/.83));
+        if(r.put===null)r.put=to;else r.put+=(to-r.put)*k;
+        if(Math.abs(to-r.put)<.05)r.put=to;else more=true;
+        if(r.shown!==r.put){r.shown=r.put;r.all.forEach(function(e){e.style.translate='0 '+r.put.toFixed(2)+'px';e.style.opacity=(1-r.put*.003).toFixed(3)})}
+      });
+      if(more)requestAnimationFrame(drift);else{busy=false;then=0}
+    }
+    function wake(){if(!busy){busy=true;then=performance.now()-16;requestAnimationFrame(drift)}}
+    gather();wake();addEventListener('scroll',wake,{passive:true});
+    new ResizeObserver(function(){gather();wake()}).observe(field);
+  }
+
   /* Panels inside the bar */
   var opens=[].slice.call(bar.querySelectorAll('[data-pane]'));
   function pane(id){
