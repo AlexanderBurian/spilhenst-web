@@ -1,0 +1,186 @@
+{
+ "rotation": {
+  "puc19": {
+   "starts": 2686,
+   "line_wrong": 44,
+   "share": 1.64,
+   "circle_wrong": 0,
+   "sites": 9,
+   "per_enzyme": {
+    "EcoRI": 5,
+    "SacI": 5,
+    "KpnI": 5,
+    "SmaI": 5,
+    "BamHI": 5,
+    "XbaI": 5,
+    "SalI": 5,
+    "PstI": 5,
+    "HindIII": 5
+   }
+  },
+  "pbr322": {
+   "starts": 4361,
+   "line_wrong": 30,
+   "share": 0.69,
+   "circle_wrong": 0,
+   "sites": 6,
+   "per_enzyme": {
+    "EcoRI": 5,
+    "HindIII": 5,
+    "NheI": 5,
+    "BamHI": 5,
+    "SalI": 5,
+    "PstI": 5
+   }
+  },
+  "phix174": {
+   "starts": 5386,
+   "line_wrong": 10,
+   "share": 0.19,
+   "circle_wrong": 0,
+   "sites": 2,
+   "per_enzyme": {
+    "PstI": 5,
+    "XhoI": 5
+   }
+  }
+ },
+ "fingerprint": {
+  "molecules": 1500,
+  "recognised": 1500,
+  "distinct": 1500,
+  "single_change_detected": 300,
+  "single_changes": 300,
+  "ms_each": 1.9,
+  "records": {
+   "puc19": {
+    "first": "AAAAAAACCACCGCTACCAGCGGT",
+    "hash": "4a9da025ff81f65a",
+    "strand": "partner",
+    "start": null
+   },
+   "pbr322": {
+    "first": "AAAAAAACCACCGCTACCAGCGGT",
+    "hash": "d1b8f4ab10751a96",
+    "strand": "partner",
+    "start": null
+   },
+   "phix174": {
+    "first": "AAAAAAAGTTTGAATTATGGCGAG",
+    "hash": "c6586797d295f25b",
+    "strand": "partner",
+    "start": null
+   }
+  }
+ },
+ "labels": {
+  "even": {
+   "maps": 5000,
+   "before": 4856,
+   "after": 0,
+   "push_mean": 4.1,
+   "share_mean": 3.1,
+   "push_worst": 18.8,
+   "share_worst": 10.2,
+   "push_off_sheet": 0
+  },
+  "crowded": {
+   "maps": 5000,
+   "before": 5000,
+   "after": 0,
+   "push_mean": 40.8,
+   "share_mean": 23.7,
+   "push_worst": 83.0,
+   "share_worst": 44.9,
+   "push_off_sheet": 27
+  },
+  "maps": 10000,
+  "labels": 10,
+  "gap": 18,
+  "example": [
+   [
+    -135.8,
+    -108.8,
+    -106.2,
+    -104.8,
+    -104.3,
+    -83.2,
+    -75.1,
+    -71.0,
+    -46.3,
+    -42.7
+   ],
+   [
+    -168.8,
+    -150.8,
+    -132.8,
+    -114.8,
+    -96.8,
+    -78.8,
+    -60.8,
+    -42.8,
+    -24.8,
+    -6.8
+   ]
+  ]
+ },
+ "crowd": {
+  "puc19": {
+   "sites": 9,
+   "cutters": 9,
+   "once": 9,
+   "per_kb": 3.35,
+   "first": 396,
+   "last": 447,
+   "length": 2686
+  },
+  "pbr322": {
+   "sites": 6,
+   "cutters": 6,
+   "once": 6,
+   "per_kb": 1.38,
+   "first": 29,
+   "last": 4359,
+   "length": 4361
+  },
+  "phix174": {
+   "sites": 2,
+   "cutters": 2,
+   "once": 2,
+   "per_kb": 0.37,
+   "first": 162,
+   "last": 5382,
+   "length": 5386
+  },
+  "lambda": {
+   "sites": 63,
+   "cutters": 13,
+   "once": 4,
+   "per_kb": 1.3,
+   "first": 415,
+   "last": 44972,
+   "length": 48502
+  }
+ },
+ "shared": {
+  "forward": 734,
+  "backward": 528,
+  "total": 1262,
+  "differences": 1,
+  "at": 106,
+  "where": {
+   "puc19": {
+    "position": 1308,
+    "given": "A",
+    "partner": "T"
+   },
+   "pbr322": {
+    "position": 2975,
+    "given": "G",
+    "partner": "C"
+   }
+  },
+  "puc19": "CTTCAGCAGAGCGCAGATACCAAATACTGTTCTTCTAGTGTAGCCGTAGTTAGGCCACCA",
+  "pbr322": "CTTCAGCAGAGCGCAGATACCAAATACTGTCCTTCTAGTGTAGCCGTAGTTAGGCCACCA"
+ }
+}

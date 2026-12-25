@@ -1,0 +1,5 @@
+.claude/
+d/
+__pycache__/
+*.pyc
+site/

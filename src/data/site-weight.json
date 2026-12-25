@@ -1,0 +1,113 @@
+{
+ "pages": {
+  "Homepage": {
+   "desktop": {
+    "first": 3688,
+    "whole": 3921,
+    "requests": 23,
+    "by": {
+     "Page text": 63,
+     "Styles": 51,
+     "Pictures": 715,
+     "Films": 3008,
+     "Script": 17,
+     "Fonts": 66
+    }
+   },
+   "phone": {
+    "first": 1271,
+    "whole": 1529,
+    "requests": 22,
+    "by": {
+     "Page text": 63,
+     "Styles": 51,
+     "Pictures": 641,
+     "Films": 690,
+     "Fonts": 66,
+     "Script": 17
+    }
+   }
+  },
+  "Company": {
+   "desktop": {
+    "first": 479,
+    "whole": 665,
+    "requests": 13,
+    "by": {
+     "Page text": 34,
+     "Styles": 51,
+     "Pictures": 519,
+     "Fonts": 44,
+     "Script": 17
+    }
+   },
+   "phone": {
+    "first": 297,
+    "whole": 489,
+    "requests": 13,
+    "by": {
+     "Page text": 34,
+     "Styles": 51,
+     "Pictures": 343,
+     "Fonts": 44,
+     "Script": 17
+    }
+   }
+  },
+  "Plasmid map": {
+   "desktop": {
+    "first": 313,
+    "whole": 367,
+    "requests": 11,
+    "by": {
+     "Page text": 62,
+     "Styles": 51,
+     "Pictures": 169,
+     "Fonts": 66,
+     "Script": 17
+    }
+   },
+   "phone": {
+    "first": 266,
+    "whole": 333,
+    "requests": 11,
+    "by": {
+     "Page text": 62,
+     "Styles": 51,
+     "Pictures": 136,
+     "Script": 17,
+     "Fonts": 66
+    }
+   }
+  },
+  "Privacy policy": {
+   "desktop": {
+    "first": 249,
+    "whole": 249,
+    "requests": 7,
+    "by": {
+     "Page text": 29,
+     "Styles": 51,
+     "Pictures": 19,
+     "Script": 17,
+     "Fonts": 132
+    }
+   },
+   "phone": {
+    "first": 249,
+    "whole": 249,
+    "requests": 7,
+    "by": {
+     "Page text": 29,
+     "Styles": 51,
+     "Pictures": 19,
+     "Fonts": 132,
+     "Script": 17
+    }
+   }
+  }
+ },
+ "hosts": 1,
+ "cookies": 0,
+ "stored": 0
+}
