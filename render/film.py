@@ -197,8 +197,9 @@ def film_campus():
     v=dust((90,40,1.9),(0,-8,.75),((0,.15),(LAST,.15)),.47,.68,.085,.45,(-.30,.05,0),.12,(.90,.96,1),glowing=0)
     camera((13.5,-31,12.6),(.5,-.4,-.9),35); key(sc.camera,"location",((0,(14.4,-31.6,13.0)),(LAST,(11.4,-30.2,11.9))))
 exec(open(__file__.replace("film.py","acts.py"),encoding="utf-8").read())
+if "film_"+SCENE not in globals(): exec(open(__file__.replace("film.py","views.py"),encoding="utf-8").read())
 t0=time.time(); globals()["film_"+SCENE](); print("TIME build",round(time.time()-t0,1),flush=True)
-sc.render.engine="BLENDER_EEVEE"; e=sc.eevee; e.taa_render_samples=SM; e.use_shadows=True; e.use_raytracing=SCENE not in ("dust","haze","fork","orbit","splice","unwind","divide")
+sc.render.engine="BLENDER_EEVEE"; e=sc.eevee; e.taa_render_samples=SM; e.use_shadows=True; e.use_raytracing=SCENE not in ("dust","haze","fork","orbit","recombine","crossing","uptake","tree","guide","insert")
 for q,v in (("volumetric_tile_size","4"),("volumetric_samples",96),("volumetric_sample_distribution",.75),("use_volumetric_shadows",True),("volumetric_shadow_samples",24),("use_volume_custom_range",True),("volumetric_start",2.0),("volumetric_end",130.0 if SCENE=="campus" else 78.0 if SCENE=="orbit" else 42.0),("volumetric_light_clamp",0),("shadow_pool_size","1024")):
     try: setattr(e,q,v)
     except Exception as x: print("skip",q,x)

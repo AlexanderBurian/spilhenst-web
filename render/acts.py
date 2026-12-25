@@ -44,7 +44,7 @@ class Live:
     """A tube or a crowd of beads whose points are worked out again for every frame."""
     def __init__(s,m,rad,beads=0): s.m,s.r,s.b,s.o=m,rad,beads,None
     def tubes(s,lines,radii=None):
-        if not s.o: s.c=bpy.data.curves.new("l","CURVE"); s.c.dimensions="3D"; s.c.bevel_depth=s.r; s.c.bevel_resolution=4; s.c.use_fill_caps=True; s.c.materials.append(s.m); s.o=bpy.data.objects.new("l",s.c); link(s.o)
+        if not s.o: s.c=bpy.data.curves.new("l","CURVE"); s.c.dimensions="3D"; s.c.bevel_depth=s.r; s.c.bevel_resolution=6; s.c.use_fill_caps=True; s.c.materials.append(s.m); s.o=bpy.data.objects.new("l",s.c); link(s.o)
         s.c.splines.clear()
         for k,P in enumerate(lines):
             if len(P)<2: continue
@@ -63,6 +63,16 @@ def clump(lobes,n,r,m,keep=lambda p:True,skin=.07,sub=2,box=4):
 def drifting(n,box,rad,m,frm,to,turn=.08):
     """Specks carried by the water."""
     w=empty(made(lambda:swarm([Vector([random.uniform(*b) for b in box]) for _ in range(n)],rad,m,2))); key(w,"location",((0,frm),(LAST,to))); key(w,"rotation_euler",((0,0),(LAST,turn)),1); straight(w)
+def debris(n,box,rad,m,frm,to,turn=.10):
+    """Scraps of protein in the current: no two of them round."""
+    for q in range(4):
+        def one(q=q):
+            P=[Vector([random.uniform(*b) for b in box]) for _ in range(n//4)]; me=bpy.data.meshes.new("p"); me.from_pydata([tuple(p) for p in P],[],[]); o=bpy.data.objects.new("p",me); link(o); z=rad*(.55,.8,1.0,1.5)[q]
+            b=ball(m,z,3,(0,0,0),lambda v:Vector((v.x*(1.5,1.0,1.25,.8)[q],v.y,v.z*(.7,1.2,.9,1.1)[q]))*(1+.75*noise.noise(v*1.5/z+Vector((q*5,0,0))))); b.parent=o; o.instance_type="VERTS"; o.show_instancer_for_render=False
+        w=empty(made(one)); k_=1+.25*q; key(w,"location",((0,tuple(c*k_ for c in frm)),(LAST,tuple(c*k_ for c in to)))); key(w,"rotation_euler",((0,0),(LAST,turn*k_)),1); straight(w)
+def puffs(w,p,sun,vals,seed=2.0,scale=.30,lo=.45,hi=.68):
+    """Curls of dust hanging in the light. Gives their density, and how much each side of a curl is lit."""
+    a=w.noise(p,scale,7,.60,.8,seed,.55); d=(Vector(sun)).normalized()*1.7; b=w.noise(w.v("ADD",p,tuple(d)),scale,7,.60,.8,seed,.55); q=w.f("MULTIPLY",w.span(a,lo,hi,0,1),w.level(vals)); return q,w.f("MULTIPLY",q,w.span(w.f("SUBTRACT",a,b),-.13,.15,.04,1.25))
 def soft(a,b,x): t=min(1,max(0,(x-a)/(b-a))); return t*t*(3-2*t)
 def frame_of(d): a=d.cross(Vector((0,1,0))).normalized(); return a,d.cross(a)
 def film_fork():
@@ -155,15 +165,22 @@ def film_orbit():
         P,d=sph(la,lo,.05); o.location=P; o.scale=(q,q,q); o.rotation_mode="QUATERNION"; o.rotation_quaternion=d.to_track_quat("Z","Y")@Matrix.Rotation(ro,3,"Z").to_quaternion()
     # messages: threads that climb out of some of the gates
     main=len(G)-1; out=[(main,1.0,0.0,7.2)]+[(i,r_.uniform(.6,.95),r_.uniform(0,9),r_.uniform(3,6.5)) for i in range(len(G)-1) if -2<G[i][0]*RR<42 and abs(G[i][1]*RR)<20 and r_.random()<.26]
-    line,dot,cap=Live(th,.052),Live(th,.098),Live(th,.21,3)
+    line,base=Live(th,.052),Live(th,.032); UP=.145; TURN=2*math.pi/1.45
     def each(f):
-        t=f/FPS; L=[];D=[];K=[]
+        t=f/FPS; L,Q,B,G_=[],[],[],[]
         for i,q,ph,ln in out:
-            la,lo,sc_,_=G[i]; P,d=sph(la,lo); a,b_=frame_of(d); n_=int((ln+.42*t*2.2)/.12); pts=[]
-            for e in range(n_):
-                s=e*.12; top=s-.5; g_=soft(.6,5,s); bend=Vector((1.0,.25,0))*(.055*s*s)*(1 if (i%2 or i==main) else -1); wob=g_*(.62*math.sin(s*1.15-t*1.1+ph)*a+.62*math.cos(s*.93-t*.9+ph*1.7)*b_)+.12*g_*(math.sin(s*3.7+ph)*a+math.cos(s*3.1-t)*b_); pts.append(P+d*(top*.86)+bend*q+wob)
-            if len(pts)>2: L.append(pts); D+=pts[int((t*2.2*.42/.12)%2)::2]; K.append(pts[-1])
-        line.tubes(L); dot.beads(D); cap.beads(K)
+            la,lo,sc_,_=G[i]; P,d=sph(la,lo); a,b_=frame_of(d); full=ln+.42*t*2.2; side=1 if (i%2 or i==main) else -1; axis=[]
+            for e in range(int(full/.03)+1):
+                s=e*.03; g_=soft(.6,5,s); axis.append(P+d*((s-.5)*.86)+Vector((1.0,.25,0))*(.055*s*s*side*q)+g_*(.62*math.sin(s*1.15-t*1.1+ph)*a+.62*math.cos(s*.93-t*.9+ph*1.7)*b_)+g_*(.30*nz(s*.55+t*.12,i)*a+.30*nz(s*.5-t*.1,i+.4)*b_))
+            if len(axis)<20: continue
+            F=transport(axis,a); m0=-full  # the strand is pushed out from below, so a base keeps its place on it
+            def at(k_): s=k_*.03; m=m0+s; tw,r,_g=loose(m*3,i); h=TURN*m+.8*tw; r=.285*r*(1-.55*soft(full-.9,full,s)); u,v=F[k_]; return axis[k_]+r*(math.cos(h)*u+math.sin(h)*v)
+            L.append([at(k_) for k_ in range(len(axis))]); Q.append([swell((m0+k_*.03)/UP*.36,i,1,.36)*(1-.35*soft(full-.5,full,k_*.03)) for k_ in range(len(axis))])
+            for j in range(math.ceil(m0/UP)+1,-1):
+                k_=int((j*UP-m0)/.03)
+                if not 0<k_<len(axis)-1: continue
+                x=L[-1][k_]; far_=x.lerp(axis[k_],1.30+.35*nz(j*.7,i+2))+(axis[k_+1]-axis[k_-1]).normalized()*(.09*nz(j*.9,i+3)); B.append([x.lerp(far_,z_) for z_ in (0,.18,.42,.7,1)]); g=1+.3*nz(j*.8,i+6); G_.append([1.8,1.1*g,1.0*g,1.35*g,1.05*g])
+        line.tubes(L,Q); base.tubes(B,G_)
     EACH.append(each)
     # the sun comes up behind the edge
     l=bpy.data.lights.new("sun","SUN"); l.angle=.012; l.color=(1,.965,.91); so=bpy.data.objects.new("sun",l); link(so); disc=ball(glow("disc",(1,.95,.86),60),1.35,4)
@@ -177,127 +194,113 @@ def film_orbit():
     volume("air",(90,80,18),(0,27,-3),air)
     sn=glow("sn",(.85,.92,1),.85); drifting(700,((-9,9),(-11,-3),(-1,8)),.0045,sn,(.3,0,0),(-.3,0,.15),.03); drifting(900,((-45,45),(20,48),(-6,30)),.030,sn,(0,0,0),(-.4,0,0),.004)
     camera((-1.2,-13.0,6.6),(.55,2.4,-.4),30,2.2,(.4,-1.2,.6)); key(sc.camera,"location",((0,(-2.2,-13.8,7.4)),(LAST,(-.2,-12.0,5.9))))
-def haze(name,size,loc,sun,reach,dens,power,stops,scale=.15,floor=.03,tilt=(0,0,1),span=(-7,8),g=.4,rays=0):
-    """Air lit from one point behind the subject and dark away from it."""
-    def f(w):
-        p=w.pos(); near=w.f("POWER",w.span(w.v("DISTANCE",p,sun),0,reach,1,0),1.8); bank=w.span(w.noise(p,scale,6,.55,.4,5,.5),.36,.68,.18,1.25); d=w.f("MULTIPLY",bank,dens); lit=w.f("MULTIPLY",near,w.span(w.noise(w.v("ADD",p,(1.2,.8,1.7)),scale,6,.55,.4,5,.5),.34,.70,1.5,.35))
-        if rays: lit=w.f("MULTIPLY",lit,w.f("MULTIPLY_ADD",w.span(w.noise(w.v("NORMALIZE",w.v("SUBTRACT",p,sun)),8,3,.5,.4,2),.46,.70,0,1),rays,.45))
-        return d,w.f("MULTIPLY",w.f("MULTIPLY",w.f("MULTIPLY_ADD",lit,power,floor),w.span(w.v("DOT_PRODUCT",p,tilt),*span,.06,1)),d),w.ramp(lit,*stops),g
-    return volume(name,size,loc,f)
-def twin(line,radius,ms,mr,per=.34,thick=.30,twist=2.05,rung=.13,bead=.42,skip=(0,0,0,0)):
-    """Two strands, their beads and their pairs along a list of points. radius(u) may grow; skip shortens each strand at each end."""
-    n=len(line); acc=[0]
-    for i in range(1,n): acc.append(acc[-1]+(line[i]-line[i-1]).length)
-    ref=Vector((0,1,0)); F=[]; prev=None
-    for i in range(n):
-        d=(line[min(i+1,n-1)]-line[max(i-1,0)]).normalized(); a=(prev-d*prev.dot(d)).normalized() if prev else d.cross(ref).normalized(); prev=a; F.append((a,d.cross(a)))
-    ph=0; A,B,RA=[],[],[]
-    for i in range(n):
-        u=acc[i]/acc[-1]; r=radius(u); ph+=0 if i==0 else (acc[i]-acc[i-1])/(r*twist)*1.0; a,b=F[i]; A.append(line[i]+r*(math.cos(ph)*a+math.sin(ph)*b)); B.append(line[i]+r*(math.cos(ph+2.45)*a+math.sin(ph+2.45)*b)); RA.append(r)
-    cut=lambda P,x,y:P[int(x):n-int(y)]; ga,gb,ha,hb=skip
-    tube(cut(A,ga,ha),1,ms,res=5,radii=[thick*q*.5 for q in cut(RA,ga,ha)]); tube(cut(B,gb,hb),1,ms,res=5,radii=[thick*q*.5 for q in cut(RA,gb,hb)])
-    R=[];D=[];last=-9;k=[]
-    for i in range(n):
-        if acc[i]-last<per*RA[i]: continue
-        last=acc[i]; ina,inb=ga<=i<n-ha,gb<=i<n-hb
-        if ina: D.append((A[i],RA[i]))
-        if inb: D.append((B[i],RA[i]))
-        if ina and inb: R.append(([A[i],B[i]],RA[i]))
-        elif ina or inb: p,q=(A[i],B[i]) if ina else (B[i],A[i]); R.append(([p,p.lerp(q,.42)],RA[i]))
-    for P,r in R: k.append((P,r))
-    c=bpy.data.curves.new("r","CURVE"); c.dimensions="3D"; c.bevel_depth=1; c.bevel_resolution=3; c.use_fill_caps=True; c.materials.append(mr)
-    for P,r in k:
-        s=c.splines.new("POLY"); s.points.add(1)
-        for p,q in zip(s.points,P): p.co=(*q,1); p.radius=rung*r*.5
-    link(bpy.data.objects.new("r",c)); by={}
-    for p,r in D: by.setdefault(round(r*bead*25)/50,[]).append(p)
-    for r,P in by.items(): swarm(P,max(r,.004),ms,3)
-def film_splice():
-    """An opened ring of DNA and the piece that is about to close it, with a protein waiting at the joint."""
-    world((.0010,.0010,.0011)); st=hide("st",(.055,.058,.062),.3,.55,.35,.22,4.5,(.22,.50)); rg=hide("rg",(.040,.042,.045),.35,.5,.2,.2); gd=hide("gd",(1.0,.52,.12),.3,.80,.35,.16,4.5,(.22,.42)); gr=hide("gr",(.85,.42,.09),.35,.75,.2,.2); pk=hide("pk",(.030,.032,.035),.35,.3,.35,.35)
-    RR=8.8; tip=math.radians(9.5); e1=Vector((1,0,0)); e2=Vector((0,math.cos(tip),math.sin(tip))); C=Vector((-.1,0,-.42))+RR*e2; at=lambda a,off=Vector((0,0,0)):C+RR*(math.cos(a)*e1+math.sin(a)*e2)+off
-    A0,A1=math.radians(-90-17.5),math.radians(-90+17.5); N=4200; line=[at(A1+(2*math.pi-(A1-A0))*i/N)+Vector((0,0,.20*math.sin(i/N*math.pi*6))) for i in range(N+1)]
-    twin(line,lambda u:.60,st,rg,per=.50,twist=1.10,thick=.34,rung=.15,skip=(0,64,64,0))
-    M=460; ins=[at(A0+.035+(A1-A0-.07)*i/M,Vector((.05,-1.0,.62+.42*(i/M-.5)))) for i in range(M+1)]
-    twin(ins,lambda u:.60,gd,gr,per=.50,twist=1.10,thick=.34,rung=.15,skip=(0,50,50,0))
-    lob=((.95,.1,.3,.70),(-.25,1.0,.1,.72),(-.95,-.05,-.2,.64),(.1,-.85,.45,.48),(.55,.75,-.6,.56))
-    pr=empty(made(lambda:(clump(lob,5200,.072,pk,lambda p:math.hypot(p.x,p.y)>.80,box=2.2,skin=.045),clump(lob,900,.104,pk,lambda p:math.hypot(p.x,p.y)>.86,box=2.2,sub=3)))); q=A1+.215; d=(at(q+.02)-at(q-.02)).normalized(); pr.location=at(q); pr.rotation_mode="QUATERNION"; pr.rotation_quaternion=d.to_track_quat("Z","Y")@Matrix.Rotation(.6,3,"Z").to_quaternion()
-    for o in (area((-7,8,9),(0,0,0),8200,3,4,(1,.93,.82)),area((9,7,7),(1,0,0),4600,1.2,5,(1,.86,.66)),area((1,-9,7),(0,0,.4),420,5,1.6,(1,.90,.78)),area((-9,-6,-2),(-2,0,0),360,2,4,(.72,.86,1))): o.data.volume_factor=0
-    haze("air",(56,40,28),(0,13,0),(1.2,17,6.2),25,.040,2.3,((0,(.045,.050,.056)),(.30,(.32,.21,.105)),(1,(1,.66,.32))),floor=.010,rays=.22,span=(-8,4))
-    sn=glow("sn",(1,.90,.74),.7); drifting(1500,((-9,9),(-9,-2),(-5,5)),.0050,sn,(0,0,0),(0,0,0),0); drifting(900,((-12,12),(-1,10),(-7,7)),.012,sn,(0,0,0),(0,0,0),0)
-    camera((.1,-12.4,1.25),(.1,0,.12),34,1.8,(.1,-1.0,.5))
-def film_unwind():
-    """From a whole chromosome down to the double helix, drawn as one unbroken thread."""
-    world((.0016,.0004,.0004)); ch=hide("ch",(.050,.030,.028),.36,.15,.35,.30,5); fb=hide("fb",(.030,.018,.017),.45,.1,.2,.3); dn=hide("dn",(.085,.070,.066),.3,.35,.4,.2,5); rn=hide("rn",(.060,.045,.042),.35,.3,.2,.2); hs=hide("hs",(.075,.030,.026),.36,.1,.35,.35,5)
-    O=Vector((4.9,4.6,.34)); Z=.53; r_=random.Random(3); beads=[];fibres=[]
-    for sd in (-1,1):
-        P=[]; T_=78; n=5200
-        for i in range(n+1):
-            u=i/n; v=2*u-1; w_=abs(v+.12); ax=Vector((sd*(.50+1.18*w_**1.15),-.35*sd*v+.18*math.sin(v*3+sd),3.7*v)); lean=.16*v; ax.x+=lean; rr=(.86-.34*math.exp(-(w_/.20)**2))*min(1,math.sqrt(max(0,1-abs(v)**7))+.02); q=2*math.pi*T_*u; wob=1+.20*noise.noise(Vector((u*60,sd*4,0)))+.13*math.sin(q*6.5); P.append(O+Z*(ax+Vector((rr*wob*math.cos(q),rr*wob*math.sin(q),.05*math.sin(q*3.3)))))
-        fibres.append(P)
-        for i in range(0,n,1):
-            if r_.random()<.92: p=P[i]; beads.append(p+Z*Vector((r_.gauss(0,.045),r_.gauss(0,.045),r_.gauss(0,.045))))
-    many(fibres,.085*Z,fb,2); swarm(beads[::2],.112*Z,ch,2); swarm(beads[1::4],.135*Z,ch,3); swarm(beads[3::4],.088*Z,ch,2)
-    # the thread leaves the lower arm, carries its spools and comes to the viewer as plain DNA
-    foot=fibres[0][0]; way=[foot+Vector((.25,.4,.4)),foot,foot+Vector((-.75,-.6,.05)),Vector((2.0,3.2,.55)),Vector((.4,2.0,.55)),Vector((-1.3,.5,-.25)),Vector((-2.9,-1.5,-.30)),Vector((-4.0,-3.2,-.02)),Vector((-5.3,-4.8,.45)),Vector((-7.0,-6.4,.30))]
-    def cr(P,t): k=min(int(t),len(P)-2); f=t-k; a,b,c,d=P[max(k-1,0)],P[k],P[k+1],P[min(k+2,len(P)-1)]; return .5*((2*b)+(c-a)*f+(2*a-5*b+4*c-d)*f*f+(3*b-a-3*c+d)*f**3)
-    path=[cr(way,i/2400*(len(way)-1)) for i in range(2401)]; acc=[0]
-    for i in range(1,len(path)): acc.append(acc[-1]+(path[i]-path[i-1]).length)
-    L=acc[-1]; pos=lambda s:path[min(range(len(path)),key=lambda i:abs(acc[i]-s))]; line=[]; s=0; spots=[.75,1.95,3.2,4.5,5.85]; big=[.40,.46,.52,.57,.60]; j=0; spool=[]
-    while s<L-.05:
-        if j<len(spots) and s>=spots[j]:
-            c=pos(s+.35); d=(pos(s+.6)-pos(s+.1)).normalized(); a,b=frame_of(d); tl=Matrix.Rotation(r_.uniform(-.7,.7),3,d); ax=(tl@a).normalized(); e=ax.cross(d).normalized(); R=big[j]; c=c+e*R*.75
-            for i in range(150): q=-math.pi*.5+i/149*2*math.pi*1.72; line.append(c+R*(math.cos(q)*-e*-1*-1+math.sin(q)*d)+ax*(i/149-.5)*R*.78)
-            spool.append((c,ax,R)); s+=.72; j+=1
-        else: line.append(pos(s)); s+=.018
-    for _ in range(9): line=[line[0]]+[(line[i-1]+line[i]*2+line[i+1])/4 for i in range(1,len(line)-1)]+[line[-1]]
-    twin(line,lambda u:.055+.47*soft(.58,.88,u),dn,rn,per=.52,twist=1.12,thick=.34,rung=.15)
-    for c,ax,R in spool:
-        def core(R=R):
-            P=[]
-            while len(P)<520: p=Vector((r_.uniform(-1,1),r_.uniform(-1,1),r_.uniform(-1,1))); q=max(math.hypot(p.x,p.y)-.80,abs(p.z)-.44)+.10*noise.noise(p*3); (abs(q)<.05) and P.append(p*R)
-            swarm(P,R*.145,hs,3)
-        o=empty(made(core)); o.location=c; o.rotation_mode="QUATERNION"; o.rotation_quaternion=ax.to_track_quat("Z","Y")
-    [setattr(o.data,"volume_factor",0) for o in (area((7,14,8),(4,4,0),8000,5,4,(1,.22,.14)),area((-9,6,6),(-3,-1,0),3000,2,5,(1,.30,.20)),area((-5,-13,6),(-2,-3,0),520,4,3,(1,.72,.62)),area((9,-6,3),(4,3,0),420,2,5,(1,.42,.32)))]
-    haze("air",(52,42,30),(0,14,0),(4.4,18,6.4),27,.045,2.0,((0,(.14,.004,.005)),(.45,(.58,.024,.018)),(1,(1,.17,.09))),floor=.012,rays=.22,span=(-8,4))
-    sn=glow("sn",(1,.42,.32),.8); drifting(1500,((-9,9),(-10,-3),(-6,6)),.0050,sn,(0,0,0),(0,0,0),0); drifting(1000,((-13,13),(-1,11),(-8,8)),.013,sn,(0,0,0),(0,0,0),0)
-    camera((.2,-13.4,.6),(.2,0,.18),32,2.0,(-1.6,-.2,.1))
-def film_divide():
-    """A cell pulls its chromosomes apart: every pair is torn into halves that are dragged to opposite sides."""
-    import numpy as np
-    world((.0014,.0002,.0002)); ch=hide("ch",(.050,.026,.024),.36,.15,.40,.30,5); kt=hide("kt",(.16,.05,.035),.35,.3,.3,.2); sp=hide("sp",(.075,.030,.026),.45,.2,.2,.15); r_=random.Random(12); rn=np.random.default_rng(12)
-    POLE=[Vector((-12.5,2.5,.4)),Vector((12.5,2.5,-.2))]
-    def rod(n,seed):
-        """Beads on the skin of a coiled rod, pinched in the middle. Returns their places and how far along the rod they are."""
-        v=rn.uniform(-1,1,n); q=v*2*math.pi*19+rn.normal(0,.55,n); w=np.abs(v+.06); r=(.41-.17*np.exp(-(w/.15)**2))*np.sqrt(np.clip(1-np.abs(v)**9,0,1)); r=r*(1+.10*np.sin(q*5.3)+rn.normal(0,.055,n)); x=np.stack([r*np.cos(q),r*np.sin(q)+.16*np.sin(v*3.1+seed),1.62*v],1); return x.astype(np.float32),v.astype(np.float32)
-    seats=[(-.05,-3.1,.35),(.15,-1.7,2.75),(-.1,-1.5,-2.55),(.1,.7,1.15),(-.15,1.1,-.95),(.05,2.9,3.7),(-.1,3.3,-3.5),(.1,4.6,.3),(-.05,5.6,2.2),(.1,6.0,-1.9)]
-    H=[]
-    for k_,(x,y,z) in enumerate(seats):
-        x+=r_.uniform(-.24,.24); ax=Vector((r_.uniform(-.26,.26),r_.uniform(-.70,.70),1)).normalized(); e=ax.cross(Vector((1,0,0))).normalized(); B=np.array([ax.cross(e)*-1,e,ax]).T.astype(np.float32); size=r_.uniform(.80,1.02)
-        for sd in (-1,1):
-            near=y<0; n1,n2=(3000,900) if near else (1900,500); o=[]
-            for n,rad in ((n1,.078),(n2,.112)):
-                P,v=rod(n,k_+sd); me=bpy.data.meshes.new("h"); me.from_pydata([(0,0,0)]*n,[],[]); ob=bpy.data.objects.new("h",me); link(ob); b=ball(ch,rad*size,2 if near else 1); b.parent=ob; ob.instance_type="VERTS"; ob.show_instancer_for_render=False; o.append((me,P*size,v))
-            H.append(dict(o=o,B=B,c=Vector((x,y,z)),sd=sd,lag=r_.uniform(-.05,.05),ph=r_.uniform(0,6.28),size=size,tw=r_.uniform(-.25,.25)))
-    pull,still_,knob=Live(sp,.030),Live(sp,.016),Live(kt,.105,3)
-    free=[(Vector((0,r_.uniform(-3.5,9),r_.uniform(-4.6,4.6))),r_.uniform(.6,1.25),r_.uniform(0,6.28)) for _ in range(70)]
-    bow=lambda a,b,sag,n=18:[a.lerp(b,i/n)+sag*math.sin(math.pi*i/n) for i in range(n+1)]
+def transport(P,a):
+    """Side vectors that follow a bent line without twisting. a is the first one."""
+    F=[]
+    for i in range(len(P)):
+        d=(P[min(i+1,len(P)-1)]-P[max(i-1,0)]).normalized(); a=(a-d*a.dot(d)).normalized(); F.append((a,d.cross(a)))
+    return F
+def hermite(p,dp,q,dq,n): return [(2*t**3-3*t*t+1)*p+(t**3-2*t*t+t)*dp+(-2*t**3+3*t*t)*q+(t**3-t*t)*dq for t in (i/n for i in range(1,n))]
+# DNA as it is in water: turns wound tighter and looser, pairs that lean and buckle, a thread that swells instead of beads on a stick
+def nz(x,q=0): return noise.noise(Vector((x,q*3.7+.5,q*1.3+.2)))
+def loose(m,q): return 1.25*nz(m*.21,q)+.30*nz(m*.8,q+1),1+.26*nz(m*.31,q+2),2.45+.75*nz(m*.27,q+3)
+def lean(j,q): return .06+.30*nz(j*.47,q+4)
+def swell(m,q,side,rise):
+    j=round(m/rise); return 1+.62*max(math.exp(-((m-i*rise-side*lean(i,q)*rise)/.115)**2)*(1+.45*nz(i*1.7,q+5+side)) for i in (j-1,j,j+1))
+def pair(a,b,j,q,axis):
+    bow=axis*(.42*nz(j*.61,q+7))+(b-a).cross(axis).normalized()*(.24*nz(j*.53,q+8)); return [a.lerp(b,x)+bow*(4*x*(1-x)) for x in (0,.12,.28,.42,.5,.58,.72,.88,1)]
+def girth(j,q): g=1+.30*nz(j*.9,q+9); return [1.9,1.25*g,1.0*g,1.12*g,.74,1.12*g,1.0*g,1.25*g,1.9]
+def film_crossing(): film_recombine(True)
+def film_recombine(flat=False):
+    """Midnight. Two DNA molecules meet, cross and trade strands: a Holliday junction, held by a protein with four lobes."""
+    world((.0003,.0006,.0014)); k=hide("k",(.016,.019,.026),.28,.25,.5,.12); kk=hide("kk",(.010,.012,.017),coat=.25,bump=.3)
+    R,RISE,PITCH,STEP,C0,LEN=.92,.36,3.8,.045,1.15,21 if flat else 14; W=2*math.pi/PITCH; N=int(LEN/STEP); n=Vector((0,-1,0)); st,rg=Live(k,.148),Live(k,.080)
+    arm=((36,.55,-.30),(144,-.62,-.34),(216,.50,-.26),(324,-.70,-.36))  # angle at the crossing, drift in depth, how fast it levels out
+    four=empty(made(lambda:(clump([(1.75*math.cos(math.radians(q)),.35*(-1)**i,1.45*math.sin(math.radians(q)),1.15) for i,q in enumerate((0,90,180,270))]+[(0,.55,0,1.0)],5200,.125,kk,box=3.4,skin=.06),clump([(1.75*math.cos(math.radians(q)),.35*(-1)**i,1.45*math.sin(math.radians(q)),1.15) for i,q in enumerate((0,90,180,270))]+[(0,.55,0,1.0)],1100,.175,kk,box=3.4,sub=3)))); four.location=(0,4.3 if flat else 2.65,0)
     def each(f):
-        t=f/FPS; L=[];K=[]
-        for h in H:
-            u=soft(30,132,f+h["lag"]*90); go=.40+5.1*u**1.15; shake=.030*(1-u)*math.sin(t*9+h["ph"]); aim=(POLE[(h["sd"]+1)//2]-h["c"]).normalized(); c=h["c"]+aim*(go+shake)+Vector((0,.05*math.sin(t*1.1+h["ph"]),.06*math.sin(t*1.4+h["ph"])))
-            bend=(.10+1.15*soft(.02,.55,u))*h["size"]; back=np.array(-aim,np.float32)
-            for me,P,v in h["o"]:
-                a=np.abs(v+.06); g=P@h["B"].T; g=g+back[None]*(bend*a**1.35)[:,None]; g=g-np.outer(np.sign(v)*a**2*.45*soft(.05,.6,u)*h["size"],h["B"][:,2]); me.vertices.foreach_set("co",(g+np.array(c,np.float32)).ravel()); me.update()
-            k=c+aim*.30*h["size"]; K+=[k+Vector((0,q*.10,w*.13)) for q,w in ((0,1),(0,-1),(1,0))]; p=POLE[(h["sd"]+1)//2]
-            for i in range(7): q=2*math.pi*i/7+h["ph"]; s_=Vector((0,math.cos(q),math.sin(q))); L.append(bow(k+s_*.13,p+s_*.35,s_*(.42+.05*math.sin(t*2+i))+Vector((0,0,.05*(h["c"].z)))))
-        pull.tubes(L); knob.beads(K); still_.tubes([bow(POLE[0],POLE[1],(q*s_)*1.02+Vector((0,.06*math.sin(t+ph),.06*math.cos(t*.9+ph))),40) for q,s_,ph in free])
+        t=f/FPS; T=t*.30; A,B=[],[]; way=lambda i:T if i%2==0 else -T
+        for i,(q,dep,lev) in enumerate(arm):
+            q=math.radians(q); d0=Vector((math.cos(q),0,math.sin(q))); u0=n.cross(d0); p=d0*C0; P=[]
+            for j in range(N):
+                s=j*STEP; w=1-math.exp(-s*(.95 if flat else .42)); z=math.sin(q)*(1-w)+math.copysign(.03 if flat else .10,math.sin(q))*w+((.62 if flat else 1.05)*nz(s*(.16 if flat else .22)+t*.05,i+20)+.16*nz(s*.5+t*.1,i+30))*soft(.3,4,s); d=Vector((math.copysign(math.sqrt(max(.05,1-z*z)),math.cos(q)),dep*w+(.70 if flat else 1.0)*nz(s*(.14 if flat else .19)-t*.04,i+40)*soft(.3,4,s),z)).normalized(); P.append(p.copy()); p=p+d*STEP
+            F=transport(P,u0); a,b=[],[]
+            for j,(c,(u,v)) in enumerate(zip(P,F)):
+                s=j*STEP; e=soft(0,2.6,s); tw,r,gr=loose(s-way(i),i*11); h=W*s+tw*e; r=R*(1+(r-1)*e); g=math.pi+(gr-math.pi)*soft(.4,4,s); a.append(c+r*(math.cos(h)*u+math.sin(h)*v)); b.append(c+r*(math.cos(h+g)*u+math.sin(h+g)*v))
+            A.append((a,P)); B.append((b,P))
+        lines,fat,rungs,thick=[],[],[],[]; at=lambda L,s:L[int(s/STEP)].lerp(L[int(s/STEP)+1],s/STEP%1)
+        for i in range(4):
+            o=(i+1)%4; a,b=A[i][0],B[o][0]; g=(b[0]-a[0]).length*1.15+.35; mid=hermite(a[0],(a[0]-a[1]).normalized()*g,b[0],(b[1]-b[0]).normalized()*g,30); lines.append(a[::-1]+mid+b)
+            ra=[swell(j*STEP-way(i),i*11,1,RISE) for j in range(N)]; rb=[swell(j*STEP-way(o),o*11,-1,RISE) for j in range(N)]; fat.append(ra[::-1]+[ra[0]+(rb[0]-ra[0])*k/30+.45*math.exp(-((k/30-.5)/.13)**2) for k in range(1,30)]+rb)
+            for j in range(math.ceil((.25-way(i))/RISE),int((LEN-1-way(i))/RISE)):
+                m=j*RISE+way(i); l=lean(j,i*11)*RISE*min(1,m/1.5); x,y=at(A[i][0],max(0,m+l)),at(B[i][0],max(0,m-l)); ax=(at(A[i][1],m+.2)-at(A[i][1],m)).normalized(); rungs.append(pair(x,y,j,i*11,ax)); thick.append(girth(j,i*11))
+        st.tubes(lines,fat); rg.tubes(rungs,thick); four.rotation_euler=(.05*math.sin(t*.8),t*.05,0)
     EACH.append(each)
-    for o in (area((1.5,16,8),(0,2,0),9500,4,4,(1,.17,.12)),area((-10,7,7),(-1,0,0),3000,2,5,(1,.26,.16)),area((10,6,-5),(1,0,0),1500,2,5,(1,.18,.12)),area((-3,-12,6),(0,-2,0),520,4,3,(1,.62,.50))): o.data.volume_factor=0
-    sun=(.6,17,3.2)
-    def air(w):
-        p=w.pos(); near=w.f("POWER",w.span(w.v("DISTANCE",p,sun),0,25,1,0),1.7); n1=w.noise(p,.15,6,.55,.7,5,.5); n2=w.noise(w.v("ADD",p,(1.2,.8,1.7)),.15,6,.55,.7,5,.5); d=w.f("MULTIPLY",w.span(n1,.36,.68,.18,1.25),w.level(((0,.085),(40,.058),(LAST,.048)))); lit=w.f("MULTIPLY",near,w.span(w.f("SUBTRACT",n1,n2),-.13,.15,.28,1.6)); lit=w.f("MULTIPLY",lit,w.f("MULTIPLY_ADD",w.span(w.noise(w.v("NORMALIZE",w.v("SUBTRACT",p,sun)),7,3,.5,.5,2),.46,.70,0,1),.55,.62))
-        return d,w.f("MULTIPLY",w.f("MULTIPLY_ADD",lit,w.level(((0,1.2),(40,1.5),(LAST,2.7))),.010),d),w.ramp(lit,(0,(.12,.003,.006)),(.42,(.56,.012,.016)),(1,(1,.095,.070))),.45
-    volume("air",(60,44,32),(0,14,0),air)
-    sn=glow("sn",(1,.36,.26),.8); drifting(2200,((-9,9),(-10,-4),(-6,6)),.0046,sn,(.25,0,-.3),(-.25,0,.3)); drifting(1700,((-10,10),(-5,3),(-7,7)),.0085,sn,(.2,0,-.2),(-.2,0,.2)); drifting(800,((-13,13),(2,11),(-8,8)),.016,sn,(.1,0,-.1),(-.1,0,.1))
-    camera((-.6,-12.6,-.7),(.05,0,.05),29,1.8,(0,-2.9,.2)); key(sc.camera,"location",((0,(-1.1,-13.4,-1.1)),(LAST,(.2,-11.9,-.3))))
+    area((5,15,13),(0,0,.5),16000,7,5,(.34,.58,1)); area((-14,3,6),(0,0,0),1700,1.2,6,(.42,.66,1)); area((7,-8,7),(1,0,0),260,3,4,(.62,.78,1))
+    def sky(w):
+        p=w.pos(); sun=(4.2,16,8.5); near=w.f("POWER",w.span(w.v("DISTANCE",p,sun),2,30,1,0),1.8); bank=w.span(w.noise(p,.15,6,.58,.5,9.0,.5),.36,.68,.22,1.3); wide=w.span(w.noise(w.v("NORMALIZE",w.v("SUBTRACT",p,sun)),4.5,3,.5,.3,2.0),.36,.70,.35,1.25); q=w.f("MULTIPLY",bank,w.level(((0,.095),(40,.066),(LAST,.052)))); lit=w.f("MULTIPLY",near,wide)
+        cu,cl=puffs(w,p,sun,((0,.24),(26,.12),(60,.050),(LAST,.036)))
+        return w.f("ADD",q,cu),w.f("MULTIPLY",w.f("MULTIPLY_ADD",lit,1.9,.012),w.f("MULTIPLY_ADD",cl,.55,q)),w.ramp(lit,(0,(.004,.010,.030)),(.35,(.016,.080,.26)),(1,(.30,.60,1))),.5
+    volume("sky",(60,42,32),(0,14,0),sky); sn=glow("sn",(.55,.76,1),.8); drifting(4200,((-9,9),(-10,-3),(-6,6)),.0055,sn,(.3,0,.3),(-.4,0,-.3)); drifting(3000,((-12,12),(-4,6),(-8,8)),.0095,sn,(.1,0,.2),(-.2,0,-.2)); drifting(1500,((-14,14),(2,11),(-9,9)),.017,sn,(.1,0,.1),(-.1,0,-.1)); drifting(46,((-3,3),(-11.4,-9.2),(-2,2)),.0055,sn,(.2,0,.2),(-.3,0,-.2))
+    debris(150,((-9,9),(-7,4),(-6,6)),.050,kk,(.3,0,.25),(-.35,0,-.25)); camera((-.6,-13.2,.6),(0,0,0),22 if flat else 33,1.6,(0,-1.2,0)); key(sc.camera,"location",((0,(-1.1,-14.0,1.0)),(LAST,(.1,-12.4,.2))))
+def film_uptake():
+    """Natural transformation. A bacterium pulls foreign DNA in through a ring of protein in its outer membrane; the light comes from inside the cell."""
+    world((.0010,.0003,.0002)); k=hide("k",(.024,.014,.012),.28,.25,.5,.12); sk=hide("sk",(.075,.030,.025),.40,.0,0,.30,4.2,(.36,.60)); pr=hide("pr",(.050,.022,.018),.36,.05,0,.07,1.6,(.28,.44))
+    c=Vector((2.75,1.2,0)); n=Vector((-.80,-.60,.02)).normalized(); e=n.cross(Vector((0,0,1))).normalized(); g=e.cross(n); HOLE=2.02; r_=random.Random(12)
+    mouth=lambda q:HOLE*(1+.17*noise.noise(Vector((1.25*math.cos(q),1.25*math.sin(q),4.2)))+.075*noise.noise(Vector((3.1*math.cos(q),3.1*math.sin(q),9.1))))
+    # the wall of the cell: curved, swollen around the mouth, uneven at every scale
+    M=420; rows=[]
+    for a in range(22): u=a/22; rows.append((None,u))
+    r=0
+    while r<34: rows.append((r,1)); r+=.055+.022*r
+    V=[]
+    for r,u in rows:
+        for j in range(M):
+            q=2*math.pi*j/M; w=mouth(q); x=math.cos(q); y=math.sin(q)
+            if r is None: rr=w*(1+.30*(1-u)**2+.05*math.sin(u*9+q*3)); h=-2.3+2.35*u+.10*noise.noise(Vector((x*2,y*2,u*3)))
+            else:
+                rr=w+r; X,Y=rr*x,rr*y; v=Vector((X,Y,1.7)); near=math.exp(-(r/2.6)**2); lip=(.70+.60*noise.noise(Vector((1.7*x,1.7*y,2.2))))*math.exp(-((r-.95)/.80)**2)
+                fold=1-abs(noise.noise(v*.62+Vector((0,0,5)))*2); h=.05+lip*.85-(X*X/46+Y*Y/92)+.95*noise.noise(v*.20)*(1-near)+.34*fold**2*(1-.5*near)+.17*noise.noise(v*1.35)+.075*noise.noise(v*3.1)+.035*noise.noise(v*6.7)
+            V.append(tuple(c+rr*(x*e+y*g)+n*h))
+    me=bpy.data.meshes.new("cell"); me.from_pydata(V,[],[(i*M+j,i*M+(j+1)%M,(i+1)*M+(j+1)%M,(i+1)*M+j) for i in range(len(rows)-1) for j in range(M)]); me.materials.append(sk)
+    for q in me.polygons: q.use_smooth=True
+    link(bpy.data.objects.new("cell",me))
+    # the ring of protein: thirteen parts, no two alike
+    parts=[]
+    for i in range(13):
+        q=2*math.pi*i/13+r_.uniform(-.11,.11); z=r_.uniform(.46,.70); w=mouth(q)+z*.72; long=r_.uniform(1.05,1.55); tall=r_.uniform(.85,1.25)
+        def lump(v,i=i,z=z): d=v.normalized(); return v*(1+.34*noise.noise(d*1.25+Vector((i*3.1,0,0)))+.05*noise.noise(d*3.0+Vector((0,i*2.3,0))))
+        o=ball(pr,z,5,(w*math.cos(q),w*math.sin(q),.42+r_.uniform(-.16,.26)),lump); o.scale=(long,r_.uniform(.95,1.2),tall); o.rotation_euler=(r_.uniform(-.3,.3),r_.uniform(-.35,.15),q); parts.append(o)
+    ring=empty(parts); ring.matrix_world=Matrix.Translation(c)@Matrix((e,g,n)).transposed().to_4x4()
+    R,RISE,PITCH,STEP=1.02,.39,4.1,.045; W=2*math.pi/PITCH; st,rg=Live(k,.156),Live(k,.085)
+    def each(f):
+        t=f/FPS; move=-.62*t; way=Vector((-1,-.42,.02)).normalized()
+        def head(s):  # which way the thread points: straight at the mouth, in long loose curves away from it
+            o=soft(.2,2.4,s); base=n.lerp(way,soft(3,9,s)); return (base+o*((-.92*math.cos(.56*(s-1.1)+t*.05)+.38*nz(s*.34-t*.06,50))*g+(.34*math.sin(.50*s+.6+t*.08)+.34*nz(s*.30-t*.05,52))*e)+(1-o)*(.25*nz(s*.2-t*.05,54)*g+.25*nz(s*.2,55)*e)).normalized()
+        half=int(13/STEP); near,deep=[c.copy()],[]; q=c.copy()
+        for i in range(1,int(28/STEP)-half): q=q+head(i*STEP)*STEP; near.append(q.copy())
+        q=c.copy()
+        for i in range(1,half+1): q=q-head(-i*STEP)*STEP; deep.append(q.copy())
+        P=deep[::-1]+near
+        F=transport(P,e)
+        def spot(m): x=min(max(0,(m+move+13)/STEP),len(P)-1.001); i=int(x); return P[i].lerp(P[i+1],x-i),F[i]
+        def at(m,side): o,(u,v)=spot(m); tw,r,gr=loose(m,3); q=W*m+tw+(0 if side>0 else gr); return o+R*r*(math.cos(q)*u+math.sin(q)*v)
+        lo,hi=-13-move+.1,14.4-move; M_=[lo+j*STEP for j in range(int((hi-lo)/STEP))]; st.tubes([[at(m,q) for m in M_] for q in (1,-1)],[[swell(m,3,q,RISE) for m in M_] for q in (1,-1)]); rungs,thick=[],[]
+        for j in range(math.ceil(lo/RISE)+1,int(hi/RISE)-1): m=j*RISE; l=lean(j,3)*RISE; rungs.append(pair(at(m+l,1),at(m-l,-1),j,3,(spot(m+.2)[0]-spot(m)[0]).normalized())); thick.append(girth(j,3))
+        rg.tubes(rungs,thick)
+    EACH.append(each); L=8.5; sun=c-n*L
+    area(tuple(sun-n*2),tuple(c),12000,5,5,(1,.100,.042)).data.volume_factor=0; dry=[area(tuple(c+n*2.6),tuple(c),260,3,3,(1,.12,.05)),area(tuple(c-n*3.0),tuple(c+n),1200,3.4,3.4,(1,.16,.07)),area(tuple(c+n*3.2+g*10-e*5),tuple(c-g*1.0+e),3400,6,1.2,(1,.26,.17)),area((-13,-6,7),(-2,-1,0),620,1.0,8,(1,.40,.28))]
+    for o in dry: o.data.volume_factor=0
+    dry[0].data.use_shadow=False  # it hangs inside the helix: a passing rung would switch it off
+    area((-6,-12,-4),(0,0,0),60,3,4,(1,.50,.40)).data.volume_factor=0
+    def beam(w):
+        p=w.pos(); d=w.v("SUBTRACT",p,tuple(c)); h=w.v("DOT_PRODUCT",d,tuple(n)); rad=w.v("LENGTH",w.v("SUBTRACT",d,w.v("SCALE",tuple(n),scale=h))); rho=w.f("MULTIPLY",rad,w.f("DIVIDE",L,w.f("MAXIMUM",w.f("ADD",h,L),.5)))
+        ray=w.span(w.noise(w.v("NORMALIZE",w.v("SUBTRACT",p,tuple(sun))),16,3,.5,.5,2.0),.38,.68,.45,1.2); front=w.f("MULTIPLY",w.f("MULTIPLY",w.span(rho,HOLE*.55,HOLE*1.06,1,0),w.span(h,-1,17,1,.05)),ray); lit=front
+        bank=w.span(w.noise(p,.22,6,.58,.6,9.0,.4),.34,.68,.45,1.25); out_=w.span(h,-.7,-.1,0,1); q=w.f("MULTIPLY",w.f("MULTIPLY",bank,out_),.050); cu,cl=puffs(w,p,tuple(-n),((0,.20),(26,.090),(60,.032),(LAST,.024)),5.0); cu,cl=w.f("MULTIPLY",cu,out_),w.f("MULTIPLY",cl,out_)
+        return w.f("ADD",q,cu),w.f("MULTIPLY",w.f("MULTIPLY_ADD",lit,3.4,.012),w.f("MULTIPLY_ADD",cl,.45,q)),w.ramp(lit,(0,(.05,.003,.002)),(.4,(.62,.030,.012)),(1,(1,.17,.06))),.4
+    volume("beam",(60,42,32),(4,10,0),beam)
+    # the fire behind the opening is a surface, so that it burns evenly from frame to frame
+    w=Net("fire"); p=w.pos(); o=c-n*5; r=w.v("DISTANCE",p,tuple(o+e*1.2+g*.6)); z=w.span(w.noise(p,.30,5,.56,.7,4.0,.5),.30,.70,.55,1.25); m=w.n("Emission"); w.put(m,"Color",w.ramp(w.f("MULTIPLY",w.span(r,0,6.5,1,.30),z),(0,(.10,.006,.003)),(.45,(.55,.036,.011)),(1,(1,.150,.048)))); w.put(m,"Strength",1.15)
+    me=bpy.data.meshes.new("fire"); V=[o+9*(math.cos(q*math.pi/32)*e+math.sin(q*math.pi/32)*g) for q in range(64)]; me.from_pydata([tuple(v) for v in V],[],[tuple(range(64))]); me.materials.append(w.done(m.outputs[0])); fire=bpy.data.objects.new("fire",me); link(fire); fire.visible_shadow=False
+    sn=glow("sn",(1,.36,.22),.9); drifting(4000,((-9,9),(-10,-2),(-6,6)),.0055,sn,(.5,.2,.1),(-.5,-.2,-.1)); drifting(2600,((-10,7),(-4,3),(-6,6)),.0095,sn,(.4,.2,.1),(-.4,-.2,-.1)); drifting(900,((-14,2),(0,9),(-8,8)),.016,sn,(.3,.1,.1),(-.3,-.1,-.1)); drifting(46,((-5.5,-.5),(-11.2,-9),(-1.6,2.6)),.0055,sn,(.3,.1,.1),(-.3,-.1,-.1))
+    debris(140,((-9,3),(-7,1),(-5,5)),.050,pr,(.5,.2,.1),(-.5,-.2,-.1))
+    camera((-3.0,-13.0,.8),(-.3,0,.05),29,1.8,tuple(c+n*3.4)); key(sc.camera,"location",((0,(-3.6,-13.6,1.1)),(LAST,(-2.5,-12.3,.5))))

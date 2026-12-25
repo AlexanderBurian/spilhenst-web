@@ -297,7 +297,7 @@ todo = lambda what: f'<span class="todo">to be completed: {what}</span>'
 ALT = {
  "own-campus": "Drawing of a ring-shaped building beside dark water at dusk", "own-cell": "Drawing of a cell surface with red bacteria, in the manner of an electron micrograph", "own-inject": "Drawing of a needle entering a single cell",
  "own-ringtop": "Drawing of a ring of DNA held in a round instrument, seen from above", "own-deep": "Drawing of a DNA strand hanging below a cell membrane",
- "own-splice": "Drawing of a golden piece of DNA about to close an open ring of DNA", "own-unwind": "Drawing of a chromosome unwinding into spools and then into a double helix",
+ "own-crossing": "Drawing of two DNA molecules crossing and exchanging strands", "own-uptake": "Drawing of a bacterium pulling a DNA molecule in through an opening in its surface",
  "hall-dark": "Long, empty industrial hall with steel trusses", "hall-light": "Bright concrete hall with regular columns", "gantry": "Narrow service passage lined with pipes",
  "corridor": "Dark concrete passage under a strip of light", "tunnel": "Concrete tunnel receding into the dark", "concrete-level": "Empty underground hall with concrete columns", "surface-black": "Droplets on a black surface in raking light",
  "racks": "Rows of server racks in a dark room", "racks-panel": "Cabling on the back of a server rack", "wafer": "Close view of the circuits on a silicon wafer", "wafer-grid": "Grid of dies on a silicon wafer", "wafer-disc": "Silicon wafer seen edge to edge",
