@@ -170,7 +170,7 @@ Two habits are worth forming. Read the left half after every action that has no 
 - The layout cannot be rearranged or saved. Every session starts the same way, which is deliberate while the views are still moving.
 - There is no dark and light choice. The application is dark, because most of its drawings are lines on black.
 - A screen reader cannot work with it at present. This is the most serious gap in the program and it is listed under [accessibility](/trust/accessibility) and [known limits](/trust/known-limits).""",
-   nxt=(("Map", "/docs/map", "helix-dust"), ("Keyboard and mouse", "/docs/keyboard", "wafer-grid")), photo="concrete-level")
+   nxt=(("Map", "/docs/map", "own-plasmid"), ("Keyboard and mouse", "/docs/keyboard", "wafer-grid")), photo="concrete-level")
 
 dp("files", "Files", "Project Files and Formats", "What a SPILHENST project file contains field by field, how FASTA import and export behave, and which parts of your work are not saved.",
    "A file you can read without us.",

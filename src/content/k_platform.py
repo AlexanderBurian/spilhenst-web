@@ -15,7 +15,7 @@ def fig(h, inner, intro="", tone="black", cap=""): return block(h, inner + (f'<p
 
 L, P3, PX, PU = REF["lambda"], REF["pbr322"], REF["phix174"], REF["puc19"]
 
-view("/platform/plasmid-map", "Plasmid map", "Plasmid Map", "The SPILHENST plasmid map draws a construct as a circle or a line with features, positions and restriction sites, directly from the sequence.", "helix-dust",
+view("/platform/plasmid-map", "Plasmid map", "Plasmid Map", "The SPILHENST plasmid map draws a construct as a circle or a line with features, positions and restriction sites, directly from the sequence.", "own-plasmid",
      "The whole construct, in one look.", "A good map answers three questions before you have finished reading it. What is in this molecule, where is it, and which way does it point? Ours is drawn from the sequence itself, so the answer cannot be older than the data.",
      fig("pUC19, drawn from its public record", pmap(), "Every tick, name and position below was calculated from 2,686 letters. Nobody placed a label by hand.", "black", "Record L09137.2 from the National Center for Biotechnology Information. The crowded region was built that way on purpose, so that many enzymes would have one site each. See [sources](/company/sources)."),
      triple(("Two forms", "Circle or line", "The same molecule can be shown closed or opened. The circle shows how the parts relate to each other. The line gives long names more room. Changing the form does not change the selection or the data."),
@@ -80,13 +80,13 @@ view("/platform/sequence", "Sequence", "Sequence Editor", "The SPILHENST sequenc
            ("Can I search for a short sequence?", "Restriction sites can be found in the [enzymes workspace](/platform/enzymes). A general search with mismatches is not part of the current build."),
            ("Does it translate into protein?", "Yes, in the transcription workspace, which shows the transcript and the translation of a construct or a feature."),
            ("Can several people edit together?", "No. One person works on one file. We explain why under [data handling](/trust/data-handling)."), tone="black"),
-     nxt=(("Plasmid map", "/platform/plasmid-map", "helix-dust"), ("Engineering", "/company/engineering", "wafer-grid")))
+     nxt=(("Plasmid map", "/platform/plasmid-map", "own-plasmid"), ("Engineering", "/company/engineering", "wafer-grid")))
 
 
 def ring2(): return pmap("pbr322", feats=[])
 
 
-view("/platform/enzymes", "Enzymes", "Restriction Enzymes", "The SPILHENST enzymes workspace finds the sites of fourteen common restriction enzymes, filters single cutters and previews fragment sizes.", "colonies",
+view("/platform/enzymes", "Enzymes", "Restriction Enzymes", "The SPILHENST enzymes workspace finds the sites of fourteen common restriction enzymes, filters single cutters and previews fragment sizes.", "own-enzymes",
      "Fourteen enzymes. Every site, counted.", "A restriction enzyme recognises a short word and cuts there. Finding that word in a sequence looks like the simplest task in molecular biology. On a circle it has a trap, and this page explains it.",
      fig("pBR322 and its sites", ring2(), "One of the classic plasmids, with every site of the fourteen enzymes marked at its true position.", "black", f"Calculated from record {P3['accession']}. Look at the top of the circle. EcoRI starts at position 4,359 of 4,361, so its six letters continue across the origin."),
      triple(("Positions", "The number, not only the mark", "Each enzyme is listed with its recognition word, the number of its sites and all their positions."),
@@ -145,9 +145,9 @@ view("/platform/gel", "Gel", "Gel Preview", "The SPILHENST gel preview draws the
            ("Can it read a photograph of my gel?", "No. It draws an expectation and does not analyse images."),
            ("Can I print it?", "Not in the current build. A printable summary of a complete plan belongs to the construction stage of the [roadmap](/company/roadmap).")
            , tone="black"),
-     nxt=(("Enzymes", "/platform/enzymes", "colonies"), ("Cloning", "/platform/cloning", "glass-rods")))
+     nxt=(("Enzymes", "/platform/enzymes", "own-enzymes"), ("Cloning", "/platform/cloning", "own-cloning")))
 
-view("/platform/cloning", "Cloning", "Cloning Planner", "The SPILHENST cloning workspace shows which construct an assembly should produce and draws the expected product before work at the bench begins.", "glass-rods",
+view("/platform/cloning", "Cloning", "Cloning Planner", "The SPILHENST cloning workspace shows which construct an assembly should produce and draws the expected product before work at the bench begins.", "own-cloning",
      "See the product before you make it.", "Joining two pieces of DNA is routine. Joining the right two, in the right direction, with nothing lost in between, still goes wrong every day. Most of these mistakes can be found on paper, if the paper can count.",
      triple(("Restriction", "Pieces that share an end", "You choose the vector, the insert and the enzymes. The workspace shows the pieces and judges whether their ends fit together."),
             ("Overlap", "Pieces that share a sequence", "For assembly by overlap the workspace looks at the shared stretches and shows the order in which the parts would join."),
@@ -190,7 +190,7 @@ def wallace():
 
 
 W = wallace()
-view("/platform/primers", "Primers", "Primer Design", "The SPILHENST primers workspace turns a selected region into a pair of primers with length, composition and an estimated melting temperature.", "drop",
+view("/platform/primers", "Primers", "Primer Design", "The SPILHENST primers workspace turns a selected region into a pair of primers with length, composition and an estimated melting temperature.", "own-primers",
      "Two short sequences. No room for error.", "A primer is about twenty letters long. It is ordered in a minute, arrives in a day or two, and if one letter is wrong the week is gone. The workspace exists so that nobody has to copy those letters by hand.",
      triple(("From a selection", "Mark a region, get a pair", "Choose where the product begins and ends and how long the primers should be. Both sequences are taken from the construct itself."),
             ("The second primer", "Reversed and complemented for you", "The primer for the other end has to be read backwards from the partner strand. People get this wrong when they are tired. The program does not get tired."),

@@ -42,7 +42,7 @@ sol("/solutions/molecular-cloning", "Molecular cloning", "Software for Molecular
           ("Can it replace our present software?", "We do not know your present software. If it reads annotated files from several programs and you depend on that, the answer today is no. This belongs to the exchange stage."),
           ("Does our data leave the building?", "No. The application contains no network functions. See [data handling](/trust/data-handling)."),
           ("Is there a price for academic groups?", "There will be separate terms for schools and universities. No price has been set. The principles are under [software licence](/legal/software-licence)."), tone="stone"),
-    nxt=(("Cloning workspace", "/platform/cloning", "glass-rods"), ("Synthetic biology", "/solutions/synthetic-biology", "molecule")))
+    nxt=(("Cloning workspace", "/platform/cloning", "own-cloning"), ("Synthetic biology", "/solutions/synthetic-biology", "molecule")))
 
 sol("/solutions/synthetic-biology", "Synthetic biology", "Software for Synthetic Biology", "How teams that design constructs from many parts can keep them readable: naming, direction, versions and an honest view of what software can know.", "cell-texture",
     "Many parts. One thing that has to make sense.", "Synthetic biology borrows its language from engineering: parts, devices, circuits. The comparison is useful as long as one remembers that these parts are alive to their surroundings. Our contribution is modest and practical. We keep the design readable.",
@@ -76,7 +76,7 @@ sol("/solutions/synthetic-biology", "Synthetic biology", "Software for Synthetic
           ("Can we keep a library of parts?", "Not as a separate function in the current build. A folder with one project for each part is a simple substitute that works well."),
           ("Can it combine parts automatically in all variants?", "No. This is a different kind of tool."),
           ("Does it work with circular RNA?", "A molecule can be set as RNA and as circular, so it can be drawn, read and annotated. Views that only make sense for DNA do not apply."), tone="black"),
-    nxt=(("Plasmid map", "/platform/plasmid-map", "helix-dust"), ("Responsible use", "/trust/responsible-use", "bubbles")))
+    nxt=(("Plasmid map", "/platform/plasmid-map", "own-plasmid"), ("Responsible use", "/trust/responsible-use", "bubbles")))
 
 sol("/solutions/teaching", "Teaching", "Software for Teaching Molecular Biology", "How teachers can use SPILHENST to show circular DNA, restriction sites and expected gels: a complete lesson with a public plasmid and checked answers.", "lightbox",
     "Let them be wrong on the screen.", "A student who has cut a plasmid in the wrong place on a computer has learned something and broken nothing. The best teaching tool is one in which a mistake is cheap, visible and interesting.",
@@ -107,7 +107,7 @@ sol("/solutions/teaching", "Teaching", "Software for Teaching Molecular Biology"
           ("Will there be a price for schools?", "There will be separate and simpler terms for education. Nothing has been fixed yet."),
           ("Do you collect data about students?", "No, neither in the application nor on this website. See [privacy](/trust/privacy)."),
           ("May I translate the lesson?", "Yes, for teaching, with a note on the source. See [copyright](/legal/copyright)."), tone="black"),
-    nxt=(("Education", "/company/education", "petri-hand"), ("Enzyme reference", "/reference/enzymes", "colonies")))
+    nxt=(("Education", "/company/education", "petri-hand"), ("Enzyme reference", "/reference/enzymes", "own-enzymes")))
 
 # Technology and reference
 page("/technology/sequence-model", "Sequence model", "The Sequence Model", "How SPILHENST represents a circular molecule: one definition, positions on a circle, features across the origin and a readable file format.",
@@ -149,7 +149,7 @@ page("/technology/sequence-model", "Sequence model", "The Sequence Model", "How 
            ("Which position should be number one?", "The one that your group agreed on. For published plasmids, use the position in the public record, so that others can follow you."),
            ("What about molecules with a single strand?", "They can be described. A virus such as phiX174 carries a single circular strand. Views that depend on a second strand have to know this."),
            ("Can the model represent modified bases?", "Not at present. A note can record them, but calculations do not take them into account."), tone="black"),
-     pair(("Engineering", "/company/engineering", "wafer-grid", "sage"), ("Plasmid map", "/platform/plasmid-map", "helix-dust", "stone")), photo="rings", kind="page")
+     pair(("Engineering", "/company/engineering", "wafer-grid", "sage"), ("Plasmid map", "/platform/plasmid-map", "own-plasmid", "stone")), photo="rings", kind="page")
 
 CUT = {"EcoRI": 1, "BamHI": 1, "HindIII": 1, "NotI": 2, "XhoI": 1, "XbaI": 1, "PstI": 5, "SacI": 5, "NheI": 1, "SalI": 1, "KpnI": 5, "BglII": 1, "ApaI": 5, "SmaI": 3}
 ORDER = sorted(MOTIF)
@@ -196,7 +196,7 @@ page("/reference/enzymes", "Restriction enzymes", "Restriction Enzyme Reference"
 
      Send us the enzyme, the record and your result through the [contact page](/contact). A correction will be noted here with its date.""", "stone"),
      index([("Enzymes workspace", "/platform/enzymes", "How the application shows restriction sites"), ("Gel preview", "/platform/gel", "The same sizes, drawn as bands"), ("Teaching", "/solutions/teaching", "A lesson built on one of these tables")], "Continue"),
-     pair(("Enzymes", "/platform/enzymes", "colonies", "sage"), ("Sources", "/company/sources", "racks-panel", "stone")), photo="wafer-disc", kind="page")
+     pair(("Enzymes", "/platform/enzymes", "own-enzymes", "sage"), ("Sources", "/company/sources", "racks-panel", "stone")), photo="wafer-disc", kind="page")
 
 more("/platform", index(VIEWS, "Look inside"))
 more("/solutions", index([("Molecular cloning", "/solutions/molecular-cloning", "One construct from the first idea to the archive"), ("Synthetic biology", "/solutions/synthetic-biology", "Designs with many parts that stay readable"), ("Teaching", "/solutions/teaching", "A complete lesson with checked answers")], "In detail"))

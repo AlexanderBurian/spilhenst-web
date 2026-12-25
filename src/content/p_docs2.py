@@ -136,7 +136,7 @@ Two numbers in that panel are worth understanding. The GC content is calculated 
 It is not stored. Only the upper strand exists in the file, and the lower one is calculated from it every time it is drawn.
 
 That removes a whole class of error. In a program where both strands are kept, the two can disagree, and the disagreement can survive a save. Here the question cannot arise: if the drawn partner is wrong, the upper strand is wrong, and that is the only place to fix it.""",
-   nxt=(("Map", "/docs/map", "helix-dust"), ("Sequence model", "/technology/sequence-model", "rings")), photo="wave-lines")
+   nxt=(("Map", "/docs/map", "own-plasmid"), ("Sequence model", "/technology/sequence-model", "rings")), photo="wave-lines")
 
 dp("annotations", "Annotations", "Annotations and Features", "How to add, edit, find and check annotations in SPILHENST, what the warnings in the dialog mean, and what automatic detection looks for.",
    "A note on a molecule is only worth what the person who wrote it knew.",

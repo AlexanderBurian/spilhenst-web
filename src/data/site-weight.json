@@ -2,53 +2,53 @@
  "pages": {
   "Homepage": {
    "desktop": {
-    "first": 3570,
-    "whole": 7823,
-    "requests": 22,
+    "first": 3579,
+    "whole": 8023,
+    "requests": 25,
     "by": {
-     "Page text": 73,
-     "Pictures": 654,
+     "Page text": 71,
      "Styles": 52,
+     "Pictures": 856,
+     "Script": 18,
      "Films": 6960,
-     "Fonts": 66,
-     "Script": 18
+     "Fonts": 66
     }
    },
    "phone": {
-    "first": 1226,
-    "whole": 2675,
-    "requests": 20,
+    "first": 1265,
+    "whole": 3025,
+    "requests": 25,
     "by": {
-     "Page text": 73,
+     "Page text": 71,
      "Styles": 52,
-     "Pictures": 593,
-     "Films": 1873,
+     "Pictures": 946,
+     "Fonts": 66,
      "Script": 18,
-     "Fonts": 66
+     "Films": 1873
     }
    }
   },
   "Company": {
    "desktop": {
     "first": 475,
-    "whole": 475,
-    "requests": 9,
+    "whole": 661,
+    "requests": 14,
     "by": {
      "Page text": 40,
-     "Pictures": 322,
      "Styles": 52,
-     "Fonts": 44,
-     "Script": 18
+     "Pictures": 508,
+     "Script": 18,
+     "Fonts": 44
     }
    },
    "phone": {
-    "first": 263,
-    "whole": 293,
-    "requests": 9,
+    "first": 293,
+    "whole": 484,
+    "requests": 14,
     "by": {
      "Page text": 40,
-     "Pictures": 140,
      "Styles": 52,
+     "Pictures": 331,
      "Script": 18,
      "Fonts": 44
     }
@@ -56,52 +56,52 @@
   },
   "Plasmid map": {
    "desktop": {
-    "first": 309,
-    "whole": 354,
-    "requests": 11,
+    "first": 345,
+    "whole": 399,
+    "requests": 12,
     "by": {
      "Page text": 69,
-     "Pictures": 149,
      "Styles": 52,
-     "Script": 18,
-     "Fonts": 66
+     "Pictures": 195,
+     "Fonts": 66,
+     "Script": 18
     }
    },
    "phone": {
     "first": 262,
-    "whole": 307,
-    "requests": 11,
+    "whole": 328,
+    "requests": 12,
     "by": {
      "Page text": 69,
-     "Pictures": 103,
      "Styles": 52,
-     "Script": 18,
-     "Fonts": 66
+     "Pictures": 124,
+     "Fonts": 66,
+     "Script": 18
     }
    }
   },
   "Privacy policy": {
    "desktop": {
-    "first": 245,
-    "whole": 245,
+    "first": 244,
+    "whole": 244,
     "requests": 8,
     "by": {
      "Page text": 36,
      "Styles": 52,
-     "Script": 18,
      "Fonts": 132,
+     "Script": 18,
      "Pictures": 8
     }
    },
    "phone": {
-    "first": 245,
-    "whole": 245,
+    "first": 244,
+    "whole": 244,
     "requests": 8,
     "by": {
      "Page text": 36,
      "Styles": 52,
-     "Fonts": 132,
      "Script": 18,
+     "Fonts": 132,
      "Pictures": 8
     }
    }

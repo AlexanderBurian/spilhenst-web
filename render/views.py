@@ -10,6 +10,7 @@ def rope(o,d,a,b,q,t,amp=.6,steer=None):
     return back[::-1]+fwd,-len(back)*STEP
 class Duplex:
     """DNA on a middle line, with the same loose turns, leaning pairs and swelling strands as in the films."""
+    END=.95  # how far a sticky end reaches
     def __init__(s,P,a,q,up,slide=0,R=.92,RISE=.36,PITCH=3.8,gap=None): s.P,s.a,s.q,s.slide,s.R,s.RISE,s.gap=P,a,q,slide,R,RISE,gap; s.W=2*math.pi/PITCH; s.F=transport(P,up)
     def mid(s,x): u=min(max(0,(x-s.a)/STEP),len(s.P)-1.001); i=int(u); return s.P[i].lerp(s.P[i+1],u-i),s.F[i]
     def raw(s,x,side): c,(u,v)=s.mid(x); m=x-s.slide; tw,r,gr=loose(m,s.q); h=s.W*m+tw+(0 if side>0 else gr); return c+s.R*r*(math.cos(h)*u+math.sin(h)*v)
@@ -28,6 +29,14 @@ class Duplex:
         for j in range(math.ceil((x0-s.slide)/s.RISE),int((x1-s.slide)//s.RISE)+1):
             x=j*s.RISE+s.slide; p=s.at(x,side); d=((to(x) if to else s.mid(x)[0])-p).normalized(); d=(d+.45*Vector((nz(j*.7,s.q+11),nz(j*.8,s.q+12),nz(j*.9,s.q+13)))).normalized(); g=1+.3*nz(j*.9,s.q+9); L.append([p+d*(k*s.R*z) for z in (0,.2,.45,.75,1)]); G.append([1.9,1.2*g,1.05*g,1.45*g,1.05*g])
         return L,G
+    def piece(s,u0,u1,h0,h1):
+        """A stretch with one strand longer at each end; h>0 lets the first strand run on, h<0 the second. Returns strands and rungs, each with its thickness."""
+        S,B=[],[]
+        for side in (1,-1):
+            e0=u0-(s.END if h0 and (h0>0)==(side>0) else 0); e1=u1+(s.END if h1 and (h1>0)==(side>0) else 0); S.append(s.strand(e0,e1,side))
+            for z0,z1,on in ((e0,u0-.1,e0<u0),(u1+.1,e1,e1>u1)):
+                if on: B+=zip(*s.stubs(z0+.05,z1,side))
+        return S,B+list(zip(*s.pairs(u0+.05,u1-.05)))
 def rna(P,q,push,up,r0=.36,UP=.27,PITCH=2.7,grow=1.0):
     """One strand on its own: a loose coil with its bases turned inwards. push slides it along the line."""
     F=transport(P,up); W=2*math.pi/PITCH; n=len(P)
@@ -89,20 +98,14 @@ def film_guide():
     water(sun,((0,(.006,.009,.012)),(.35,(.060,.090,.115)),(1,(.50,.72,.90))),power=1.25); specks((.80,.90,1),kk); camera((.5,-13.6,.7),(.05,0,.15),31,1.7,(0,-.9,0)); key(sc.camera,"location",((0,(1.1,-14.4,1.1)),(LAST,(-.3,-12.8,.3)))); straight(sc.camera)
 def film_insert():
     """Cloning. The DNA has been cut open and a new piece settles into the gap, short loose ends first."""
-    world((.0003,.0011,.0012)); k=hide("k",(.013,.021,.022),.28,.25,.5,.12); kk=hide("kk",(.010,.015,.016),coat=.25,bump=.3); st,rg=Live(k,.148),Live(k,.080); E,H=3.0,.95
+    world((.0003,.0011,.0012)); k=hide("k",(.013,.021,.022),.28,.25,.5,.12); kk=hide("kk",(.010,.015,.016),coat=.25,bump=.3); st,rg=Live(k,.148),Live(k,.080); E=3.0
     lig=[empty(made(lambda:(clump(HAND,2700,.080,kk,lambda p:math.hypot(p.x,p.y)>.92,box=2,skin=.05),clump(HAND,540,.110,kk,lambda p:math.hypot(p.x,p.y)>.96,box=2,sub=3)))) for _ in (0,1)]
     d=Vector((.95,.18,-.10)).normalized(); o=Vector((0,.8,-1.55)); up=Vector((0,-.25,1)).normalized()
     def each(f):
         t=f/FPS; bow=lambda s:Vector((0,.05*s*.5,.085*s)); P,a=rope(o,d,-14,14,24,t,.55,bow); x=Duplex(P,a,9,up); L,T,R_,G=[],[],[],[]
-        def piece(y,u0,u1,h0,h1):  # a stretch with one strand longer at each end; h>0 lets the first strand run on, h<0 the second
-            for side in (1,-1):
-                e0=u0-(H if (h0>0)==(side>0) and h0 else 0); e1=u1+(H if (h1>0)==(side>0) and h1 else 0); l,w=y.strand(e0,e1,side); L.append(l); T.append(w)
-                for z0,z1,on in ((e0,u0-.1,e0<u0),(u1+.1,e1,e1>u1)):
-                    if on: r,g=y.stubs(z0+.05,z1,side); R_.extend(r); G.extend(g)
-            r,g=y.pairs(u0+.05,u1-.05); R_.extend(r); G.extend(g)
-        piece(x,-13.6,-E,0,1); piece(x,E,13.6,-1,0)
+        put=lambda q:[A.append(v) for A,v in [(L,l) for l,_ in q[0]]+[(T,w) for _,w in q[0]]+[(R_,r) for r,_ in q[1]]+[(G,g) for _,g in q[1]]]; put(x.piece(-13.6,-E,0,1)); put(x.piece(E,13.6,-1,0))
         z=1-.62*soft(0,1,t/5.2); turn=Matrix.Rotation(-.34*z,3,"Y")@Matrix.Rotation(.30*z,3,"Z"); sway=Vector((.45*z+.12*math.sin(t*.7),-1.7*z,3.9*z+.10*math.sin(t*.9))); C=x.mid(0)[0]; n0=int((-E-a)/STEP); n1=int((E-a)/STEP)+1; pad=int(1.4/STEP)
-        Q=[C+turn@(p-C)+sway for p in P[n0-pad:n1+pad]]; y=Duplex(Q,a+(n0-pad)*STEP,9,turn@up); piece(y,-E+H+.12,E-H-.12,-1,1)
+        Q=[C+turn@(p-C)+sway for p in P[n0-pad:n1+pad]]; y=Duplex(Q,a+(n0-pad)*STEP,9,turn@up); put(y.piece(-E+Duplex.END+.12,E-Duplex.END-.12,-1,1))
         st.tubes(L,T); rg.tubes(R_,G)
         for i,s in enumerate((-E-1.5,E+1.5)):
             c=x.mid(s)[0]; n=(x.mid(s+.1)[0]-x.mid(s-.1)[0]).normalized(); lig[i].location=c; lig[i].scale=(1.12,)*3; lig[i].rotation_mode="QUATERNION"; lig[i].rotation_quaternion=n.to_track_quat("Z","Y")@Matrix.Rotation(1.1+i*2.2+.12*math.sin(t+i),3,"Z").to_quaternion()
