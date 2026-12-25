@@ -19,5 +19,7 @@ with sync_playwright() as p:
             r[label] = dict(first=round(first / 1024), whole=round(size() / 1024), requests=len(R), by={k: round(v / 1024) for k, v in by.items()})
             hosts |= {urlparse(x).hostname for x in R}; out["cookies"] += len(c.cookies()); out["stored"] += g.evaluate("localStorage.length+sessionStorage.length"); c.close()
         out["pages"][n] = r
+    missing = [(n, k) for n, r in out["pages"].items() for k, v in r.items() if not {"Page text", "Styles", "Script", "Fonts"} <= v["by"].keys()]
+    if missing: print("incomplete, nothing saved:", missing, flush=True); os._exit(1)  # a busy computer can lose a response
     out["hosts"] = len(hosts); (Path(__file__).parent / "site-weight.json").write_text(json.dumps(out, indent=1), encoding="utf-8"); print(json.dumps(out), flush=True)
     os._exit(0)  # closing Edge can hang; the numbers are already saved
