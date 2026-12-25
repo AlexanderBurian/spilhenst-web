@@ -2,26 +2,25 @@
  "pages": {
   "Homepage": {
    "desktop": {
-    "first": 3490,
-    "whole": 7980,
-    "requests": 25,
+    "first": 3335,
+    "whole": 3606,
+    "requests": 17,
     "by": {
-     "Page text": 67,
+     "Page text": 68,
+     "Fonts": 66,
      "Styles": 52,
-     "Pictures": 815,
-     "Films": 6960,
-     "Script": 19,
-     "Fonts": 66
+     "Films": 3008,
+     "Pictures": 412
     }
    },
    "phone": {
-    "first": 1182,
-    "whole": 2966,
+    "first": 1183,
+    "whole": 2955,
     "requests": 25,
     "by": {
-     "Page text": 67,
+     "Page text": 68,
      "Styles": 52,
-     "Pictures": 889,
+     "Pictures": 877,
      "Script": 19,
      "Fonts": 66,
      "Films": 1873
@@ -34,23 +33,23 @@
     "whole": 500,
     "requests": 14,
     "by": {
-     "Page text": 40,
-     "Styles": 52,
+     "Page text": 41,
      "Pictures": 345,
+     "Styles": 52,
      "Fonts": 44,
      "Script": 19
     }
    },
    "phone": {
-    "first": 236,
-    "whole": 401,
+    "first": 237,
+    "whole": 402,
     "requests": 14,
     "by": {
-     "Page text": 40,
+     "Page text": 41,
      "Pictures": 246,
      "Styles": 52,
-     "Script": 19,
-     "Fonts": 44
+     "Fonts": 44,
+     "Script": 19
     }
    }
   },
@@ -63,8 +62,8 @@
      "Page text": 69,
      "Styles": 52,
      "Pictures": 200,
-     "Script": 19,
-     "Fonts": 66
+     "Fonts": 66,
+     "Script": 19
     }
    },
    "phone": {
@@ -73,8 +72,8 @@
     "requests": 12,
     "by": {
      "Page text": 69,
-     "Pictures": 140,
      "Styles": 52,
+     "Pictures": 140,
      "Script": 19,
      "Fonts": 66
     }
