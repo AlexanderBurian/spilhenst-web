@@ -280,7 +280,7 @@ def clip(name, first=False):
     return f'<video{" class=on" if first else ""}{at} muted playsinline preload="{"auto" if first else "none"}" {a}poster="{v}.jpg" width="1600" height="900" aria-hidden="true" tabindex="-1"><source media="(max-width:48em)" src="{v}-s.mp4" type="video/mp4"><source src="{v}.mp4" type="video/mp4"></video>'
 
 
-def reel(lines, strap, *names):
+def reel(lines, *names):
     """Opening film: moving shots (names that end in .mp4) and photographs, cut like footage."""
     out = []
     for i, n in enumerate(names):
@@ -288,8 +288,8 @@ def reel(lines, strap, *names):
         x = pic(n, "", "100vw", True)
         if i: x = x.replace("srcset=", "data-srcset=").replace("<img src=", '<img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src=').replace("fetchpriority=high", "")
         out.append(x.replace("<picture>", '<picture class="on">' if i == 0 else "<picture>", 1))
-    h = "".join(f'<span data-settle>{esc(l)}</span>' for l in lines); (a, b), (c, d) = strap
-    return f'<section class="hero on-black"><div class="hero-media">{"".join(out)}<div class="copy"><h1 aria-label="{esc(" ".join(lines).replace("© ", ""))}">{h}</h1><div class="strap"><div><span>{a}</span><span>{b}</span></div><img src="/assets/img/mark.svg" alt="" width="64" height="200"><div><span data-settle>{c}</span><span data-settle>{d}</span></div></div></div><button type="button" class="hold" aria-pressed="false" hidden>Pause</button></div></section>'
+    h = "".join(f'<span data-settle>{esc(l)}</span>' for l in lines)
+    return f'<section class="hero on-black"><div class="hero-media">{"".join(out)}<div class="copy"><h1 aria-label="{esc(" ".join(lines))}">{h}</h1></div><button type="button" class="hold" aria-pressed="false" hidden>Pause</button></div></section>'
 
 
 UPDATED = "24 December 2026"
