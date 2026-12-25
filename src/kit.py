@@ -289,7 +289,7 @@ def reel(lines, *names):
         if i: x = x.replace("srcset=", "data-srcset=").replace("<img src=", '<img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src=').replace("fetchpriority=high", "")
         out.append(x.replace("<picture>", '<picture class="on">' if i == 0 else "<picture>", 1))
     h = "".join(f'<span data-settle>{esc(l)}</span>' for l in lines)
-    return f'<section class="hero on-black"><div class="hero-media">{"".join(out)}<div class="copy"><h1 aria-label="{esc(" ".join(lines))}">{h}</h1></div><button type="button" class="hold" aria-pressed="false" hidden>Pause</button></div></section>'
+    return f'<section class="hero on-black"><div class="hero-media">{"".join(out)}<div class="copy"><h1 aria-label="{esc(" ".join(lines).replace("© ", ""))}">{h}</h1></div><button type="button" class="hold" aria-pressed="false" hidden>Pause</button></div></section>'
 
 
 UPDATED = "24 December 2026"

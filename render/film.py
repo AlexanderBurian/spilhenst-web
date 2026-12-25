@@ -2,7 +2,7 @@
 import sys, os
 L=__file__.replace("film.py","lab.py"); src=open(L,encoding="utf-8").read(); src=src[:src.index("t0=time.time()")]; me=__file__; __file__=L
 FR=sys.argv[-1]; sys.argv=sys.argv[:-1]; exec(src); __file__=me
-FPS,LAST=24,120
+FPS,LAST=24,int(os.environ.get("LAST",120))  # how many frames the whole movement takes
 def key(o,path,vals,idx=-1):
     for f,v in vals:
         if idx<0: setattr(o,path,v)

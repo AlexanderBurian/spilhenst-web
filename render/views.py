@@ -86,7 +86,7 @@ def film_guide():
         Q,_=rope(A[-1].copy(),(h*.6+Vector((.35,-.55,-.75))).normalized(),0,10.5,90,t,.85,lambda y:Vector((.9*math.sin(y*.62),-.10,.85*math.cos(y*.62+.5)-.35))); a_,w_,b_,g2=rna(Q,31,0,up,.46,.30,3.3,grow=1.8); ln.tubes([A+a_[1:]],[W_+w_[1:]]); bs.tubes(R4+b_,[[z*.95 for z in q] for q in G4]+g2); body.rotation_euler=(.05*math.sin(t*.8),t*.04,0)
     EACH.append(each); sun=(-4.6,16,8.5)
     area((-5,15,13),(0,0,.5),9500,7,5,(.62,.80,1)); area((14,3,6),(0,0,0),1700,1.2,6,(.78,.90,1)); area((-6,-8,7),(0,0,0),420,3,4,(1,.92,.82))
-    water(sun,((0,(.006,.009,.012)),(.35,(.060,.090,.115)),(1,(.50,.72,.90))),power=1.25); specks((.80,.90,1),kk); camera((.5,-13.6,.7),(.05,0,.15),31,1.7,(0,-.9,0)); key(sc.camera,"location",((0,(1.1,-14.4,1.1)),(LAST,(-.3,-12.8,.3))))
+    water(sun,((0,(.006,.009,.012)),(.35,(.060,.090,.115)),(1,(.50,.72,.90))),power=1.25); specks((.80,.90,1),kk); camera((.5,-13.6,.7),(.05,0,.15),31,1.7,(0,-.9,0)); key(sc.camera,"location",((0,(1.1,-14.4,1.1)),(LAST,(-.3,-12.8,.3)))); straight(sc.camera)
 def film_insert():
     """Cloning. The DNA has been cut open and a new piece settles into the gap, short loose ends first."""
     world((.0003,.0011,.0012)); k=hide("k",(.013,.021,.022),.28,.25,.5,.12); kk=hide("kk",(.010,.015,.016),coat=.25,bump=.3); st,rg=Live(k,.148),Live(k,.080); E,H=3.0,.95
@@ -108,4 +108,4 @@ def film_insert():
             c=x.mid(s)[0]; n=(x.mid(s+.1)[0]-x.mid(s-.1)[0]).normalized(); lig[i].location=c; lig[i].scale=(1.12,)*3; lig[i].rotation_mode="QUATERNION"; lig[i].rotation_quaternion=n.to_track_quat("Z","Y")@Matrix.Rotation(1.1+i*2.2+.12*math.sin(t+i),3,"Z").to_quaternion()
     EACH.append(each); sun=(1.8,17,10.5)
     area((2.5,14,15),(0,0,.5),10500,7,5,(.20,.80,.90)); area((-14,3,5),(0,0,0),1500,1.2,6,(.20,.72,.80)); area((8,-8,6),(1,0,0),260,3,4,(.48,.86,.90))
-    water(sun,((0,(.003,.016,.018)),(.35,(.018,.150,.165)),(1,(.22,.80,.90))),power=1.35); specks((.55,.95,1),kk); camera((-.3,-15.2,.5),(0,0,.30),31,1.8,(0,-.6,.4)); key(sc.camera,"location",((0,(-1.0,-16.0,1.0)),(LAST,(.5,-14.4,.1))))
+    water(sun,((0,(.003,.016,.018)),(.35,(.018,.150,.165)),(1,(.22,.80,.90))),power=1.35); specks((.55,.95,1),kk); camera((-.3,-15.2,.5),(0,0,.30),31,1.8,(0,-.6,.4)); key(sc.camera,"location",((0,(-1.0,-16.0,1.0)),(LAST,(.5,-14.4,.1)))); straight(sc.camera)

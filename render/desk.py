@@ -59,11 +59,11 @@ def studio(m,side,tint):
 def film_console():
     """The laptop fills the right side of the picture, the left is night. Seen from a little above the keys, the left side running away."""
     global TRACE; TRACE=True; desk_room((.0020,.0042,.0076),-7); m=laptop(os.environ.get("SHOW","guide"),104); m.rotation_euler.z=math.radians(-35.8); studio(m,-1,(.76,.87,1))
-    camera((1.778,-7.632,1.041),(.877,-3.734,1.016),85,1.5,(-.6,1.3,.95)); key(sc.camera,"location",((0,(1.42,-7.72,1.14)),(LAST,(2.14,-7.54,.94))))
+    camera((1.778,-7.632,1.041),(.877,-3.734,1.016),85,1.5,(-.6,1.3,.95)); key(sc.camera,"location",((0,(1.492,-7.702,1.120)),(LAST,(2.068,-7.558,0.960)))); straight(sc.camera)
 def film_bench():
     """The same machine from the other side, from the height of its keys: the right side runs away into the dark."""
     global TRACE; TRACE=True; desk_room((.0070,.0180,.0270),10); m=laptop(os.environ.get("SHOW","insert"),104); m.rotation_euler.z=math.radians(34.6); studio(m,1,(.72,.92,1))
-    camera((-3.459,-7.076,.607),(-1.81,-3.436,.762),85,1.5,(.2,.9,.95)); key(sc.camera,"location",((0,(-3.12,-7.24,.70)),(LAST,(-3.80,-6.91,.52))))
+    camera((-3.459,-7.076,.607),(-1.81,-3.436,.762),85,1.5,(.2,.9,.95)); key(sc.camera,"location",((0,(-3.188,-7.207,0.682)),(LAST,(-3.732,-6.943,0.538)))); straight(sc.camera)
 def film_display():
     """A display from a hand's breadth away: the process fills it, and its pixels show."""
-    world((0,0,0)); o=panel(lit(os.environ.get("SHOW","tree"),.74,380,.85),16,10,0,-5); o.rotation_euler=(math.radians(1),0,math.radians(-4)); camera((-.25,-14.2,.55),(-.45,0,.55),39,.045,(3.2,.1,.6)); key(sc.camera,"location",((0,(-.80,-14.6,.70)),(LAST,(.30,-13.8,.40))))
+    world((0,0,0)); o=panel(lit(os.environ.get("SHOW","tree"),.74,380,.85),16,10,0,-5); o.rotation_euler=(math.radians(1),0,math.radians(-4)); camera((-.25,-14.2,.55),(-.45,0,.55),39,.045,(3.2,.1,.6)); key(sc.camera,"location",((0,(-.80,-14.6,.70)),(LAST,(.30,-13.8,.40)))); straight(sc.camera)
