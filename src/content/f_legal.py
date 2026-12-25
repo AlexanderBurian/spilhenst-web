@@ -399,7 +399,7 @@ page("/legal/photo-credits", "Photo credits", "Photo Credits", "Authors and lice
 
      ## Renderings
 
-     The opening films, except the one of the microscope, and several still pictures were made by us on a computer. The molecules, the cells and the bacteria are drawn from imagination and from general knowledge. They are not micrographs, although some of them imitate the look of one. The building is a design. It has not been built, and it is not our address.
+     The opening films, except the one of the microscope, and several still pictures were made by us on a computer. The molecules, the cells and the bacteria are drawn from imagination and from general knowledge. They are not micrographs, although some of them imitate the look of one. The building is a design. It has not been built, and it is not our address. The laptops in the opening films are drawings as well, and so is everything on their screens. They show an idea of the work, not a recording of the application.
 
      ## If you are one of the authors
 

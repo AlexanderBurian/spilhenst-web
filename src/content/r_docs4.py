@@ -64,7 +64,7 @@ Static files. Every page is HTML written to disk before anybody asks for it, so 
 | The script | One file, about 18 kB |
 | Typefaces | Three files, about 157 kB in total, served from this site |
 | Pictures | 39 photographs and seven drawings of our own, rendered into every size and format the page needs |
-| Films | Seven, without sound, each in two sizes |
+| Films | Nine, without sound, each in two sizes |
 
 There is no framework, no component library and no build step that downloads a thousand packages. The whole generator is about 540 lines of Python in three files, and the pages themselves are another four and a half thousand lines of text and structure.
 

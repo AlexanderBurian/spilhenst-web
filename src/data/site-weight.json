@@ -2,26 +2,26 @@
  "pages": {
   "Homepage": {
    "desktop": {
-    "first": 3569,
-    "whole": 7713,
-    "requests": 19,
+    "first": 3570,
+    "whole": 7823,
+    "requests": 22,
     "by": {
-     "Page text": 72,
-     "Pictures": 545,
+     "Page text": 73,
+     "Pictures": 654,
      "Styles": 52,
      "Films": 6960,
-     "Script": 18,
-     "Fonts": 66
+     "Fonts": 66,
+     "Script": 18
     }
    },
    "phone": {
     "first": 1226,
-    "whole": 2600,
-    "requests": 18,
+    "whole": 2675,
+    "requests": 20,
     "by": {
-     "Page text": 72,
+     "Page text": 73,
      "Styles": 52,
-     "Pictures": 519,
+     "Pictures": 593,
      "Films": 1873,
      "Script": 18,
      "Fonts": 66
@@ -31,50 +31,50 @@
   "Company": {
    "desktop": {
     "first": 475,
-    "whole": 661,
-    "requests": 14,
+    "whole": 475,
+    "requests": 9,
     "by": {
      "Page text": 40,
+     "Pictures": 322,
      "Styles": 52,
-     "Pictures": 508,
      "Fonts": 44,
      "Script": 18
     }
    },
    "phone": {
-    "first": 293,
-    "whole": 485,
-    "requests": 14,
+    "first": 263,
+    "whole": 293,
+    "requests": 9,
     "by": {
      "Page text": 40,
+     "Pictures": 140,
      "Styles": 52,
-     "Pictures": 331,
-     "Fonts": 44,
-     "Script": 18
+     "Script": 18,
+     "Fonts": 44
     }
    }
   },
   "Plasmid map": {
    "desktop": {
     "first": 309,
-    "whole": 363,
-    "requests": 12,
+    "whole": 354,
+    "requests": 11,
     "by": {
      "Page text": 69,
+     "Pictures": 149,
      "Styles": 52,
-     "Pictures": 158,
      "Script": 18,
      "Fonts": 66
     }
    },
    "phone": {
     "first": 262,
-    "whole": 329,
-    "requests": 12,
+    "whole": 307,
+    "requests": 11,
     "by": {
      "Page text": 69,
+     "Pictures": 103,
      "Styles": 52,
-     "Pictures": 124,
      "Script": 18,
      "Fonts": 66
     }
@@ -100,8 +100,8 @@
     "by": {
      "Page text": 36,
      "Styles": 52,
-     "Script": 18,
      "Fonts": 132,
+     "Script": 18,
      "Pictures": 8
     }
    }

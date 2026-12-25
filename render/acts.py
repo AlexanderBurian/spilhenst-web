@@ -60,19 +60,23 @@ def clump(lobes,n,r,m,keep=lambda p:True,skin=.07,sub=2,box=4):
         p=Vector((random.uniform(-box,box),random.uniform(-box,box),random.uniform(-box,box))); d=min((p-Vector(l[:3])).length-l[3]*(1+.24*noise.noise(p*1.1)) for l in lobes)
         if abs(d)<skin and keep(p): P.append(p)
     swarm(P,r,m,sub)
+def unseen(o):
+    """Specks this small throw no shadow worth drawing, and leaving them out makes a frame many times faster."""
+    o.visible_shadow=False
+    for c in o.children_recursive: c.visible_shadow=False
 def drifting(n,box,rad,m,frm,to,turn=.08):
     """Specks carried by the water."""
-    w=empty(made(lambda:swarm([Vector([random.uniform(*b) for b in box]) for _ in range(n)],rad,m,2))); key(w,"location",((0,frm),(LAST,to))); key(w,"rotation_euler",((0,0),(LAST,turn)),1); straight(w)
+    w=empty(made(lambda:swarm([Vector([random.uniform(*b) for b in box]) for _ in range(n)],rad,m,2))); unseen(w); key(w,"location",((0,frm),(LAST,to))); key(w,"rotation_euler",((0,0),(LAST,turn)),1); straight(w)
 def debris(n,box,rad,m,frm,to,turn=.10):
     """Scraps of protein in the current: no two of them round."""
     for q in range(4):
         def one(q=q):
             P=[Vector([random.uniform(*b) for b in box]) for _ in range(n//4)]; me=bpy.data.meshes.new("p"); me.from_pydata([tuple(p) for p in P],[],[]); o=bpy.data.objects.new("p",me); link(o); z=rad*(.55,.8,1.0,1.5)[q]
             b=ball(m,z,3,(0,0,0),lambda v:Vector((v.x*(1.5,1.0,1.25,.8)[q],v.y,v.z*(.7,1.2,.9,1.1)[q]))*(1+.75*noise.noise(v*1.5/z+Vector((q*5,0,0))))); b.parent=o; o.instance_type="VERTS"; o.show_instancer_for_render=False
-        w=empty(made(one)); k_=1+.25*q; key(w,"location",((0,tuple(c*k_ for c in frm)),(LAST,tuple(c*k_ for c in to)))); key(w,"rotation_euler",((0,0),(LAST,turn*k_)),1); straight(w)
+        w=empty(made(one)); unseen(w); k_=1+.25*q; key(w,"location",((0,tuple(c*k_ for c in frm)),(LAST,tuple(c*k_ for c in to)))); key(w,"rotation_euler",((0,0),(LAST,turn*k_)),1); straight(w)
 def puffs(w,p,sun,vals,seed=2.0,scale=.30,lo=.45,hi=.68):
     """Curls of dust hanging in the light. Gives their density, and how much each side of a curl is lit."""
-    a=w.noise(p,scale,7,.60,.8,seed,.55); d=(Vector(sun)).normalized()*1.7; b=w.noise(w.v("ADD",p,tuple(d)),scale,7,.60,.8,seed,.55); q=w.f("MULTIPLY",w.span(a,lo,hi,0,1),w.level(vals)); return q,w.f("MULTIPLY",q,w.span(w.f("SUBTRACT",a,b),-.13,.15,.04,1.25))
+    a=w.noise(p,scale,5,.60,.8,seed,.35); d=(Vector(sun)).normalized()*1.7; b=w.noise(w.v("ADD",p,tuple(d)),scale,3,.60,.8,seed,.35); q=w.f("MULTIPLY",w.span(a,lo,hi,0,1),w.level(vals)); return q,w.f("MULTIPLY",q,w.span(w.f("SUBTRACT",a,b),-.13,.15,.04,1.25))
 def soft(a,b,x): t=min(1,max(0,(x-a)/(b-a))); return t*t*(3-2*t)
 def frame_of(d): a=d.cross(Vector((0,1,0))).normalized(); return a,d.cross(a)
 def film_fork():

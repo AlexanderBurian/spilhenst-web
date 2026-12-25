@@ -274,9 +274,10 @@ def doc(body, updated=None, tone="paper", note=""):
 
 
 def clip(name, first=False):
-    """A silent shot. Small screens get the smaller file; without a script the poster stays."""
+    """A silent shot. Small screens get the smaller file; without a script the poster stays. "bench@23" keeps the part 23% from the left on a narrow screen."""
+    name, _, at = name.partition("@"); at = f' style="--at:{at}%"' if at else ""
     v = f"/assets/film/{name}"; a = "" if first else "data-"
-    return f'<video{" class=on" if first else ""} muted playsinline preload="{"auto" if first else "none"}" {a}poster="{v}.jpg" width="1600" height="900" aria-hidden="true" tabindex="-1"><source media="(max-width:48em)" src="{v}-s.mp4" type="video/mp4"><source src="{v}.mp4" type="video/mp4"></video>'
+    return f'<video{" class=on" if first else ""}{at} muted playsinline preload="{"auto" if first else "none"}" {a}poster="{v}.jpg" width="1600" height="900" aria-hidden="true" tabindex="-1"><source media="(max-width:48em)" src="{v}-s.mp4" type="video/mp4"><source src="{v}.mp4" type="video/mp4"></video>'
 
 
 def reel(lines, strap, *names):

@@ -197,13 +197,16 @@ def film_campus():
     v=dust((90,40,1.9),(0,-8,.75),((0,.15),(LAST,.15)),.47,.68,.085,.45,(-.30,.05,0),.12,(.90,.96,1),glowing=0)
     camera((13.5,-31,12.6),(.5,-.4,-.9),35); key(sc.camera,"location",((0,(14.4,-31.6,13.0)),(LAST,(11.4,-30.2,11.9))))
 exec(open(__file__.replace("film.py","acts.py"),encoding="utf-8").read())
-if "film_"+SCENE not in globals(): exec(open(__file__.replace("film.py","views.py"),encoding="utf-8").read())
+for part in ("views.py","desk.py"):
+    if "film_"+SCENE not in globals(): exec(open(__file__.replace("film.py",part),encoding="utf-8").read())
 t0=time.time(); globals()["film_"+SCENE](); print("TIME build",round(time.time()-t0,1),flush=True)
 sc.render.engine="BLENDER_EEVEE"; e=sc.eevee; e.taa_render_samples=SM; e.use_shadows=True; e.use_raytracing=SCENE not in ("dust","haze","fork","orbit","recombine","crossing","uptake","tree","guide","insert")
 for q,v in (("volumetric_tile_size","4"),("volumetric_samples",96),("volumetric_sample_distribution",.75),("use_volumetric_shadows",True),("volumetric_shadow_samples",24),("use_volume_custom_range",True),("volumetric_start",2.0),("volumetric_end",130.0 if SCENE=="campus" else 78.0 if SCENE=="orbit" else 42.0),("volumetric_light_clamp",0),("shadow_pool_size","1024")):
     try: setattr(e,q,v)
     except Exception as x: print("skip",q,x)
-sc.render.fps=FPS; sc.view_settings.view_transform="AgX"; sc.view_settings.look="AgX - Medium High Contrast"; sc.view_settings.exposure=-.25; sc.render.image_settings.file_format="PNG"; sc.render.resolution_x=W; sc.render.resolution_y=round(W*9/16/2)*2
+if globals().get("TRACE"):  # hardware: real light paths, because thin edges and glass give a shortcut away
+    sc.render.engine="CYCLES"; c=sc.cycles; c.samples=SM; c.use_adaptive_sampling=True; c.adaptive_threshold=.012; c.use_denoising=True; c.denoiser="OPENIMAGEDENOISE"; c.max_bounces=8; c.sample_clamp_indirect=4; c.caustics_reflective=c.caustics_refractive=False
+sc.render.fps=FPS; sc.view_settings.view_transform,sc.view_settings.look,sc.view_settings.exposure=globals().get("LOOK",("AgX","AgX - Medium High Contrast",-.25)); sc.render.image_settings.file_format="PNG"; sc.render.resolution_x=W; sc.render.resolution_y=round(W*9/16/2)*2
 a,s_,b=map(int,FR.split(","))
 for f in range(a,b+1,s_):
     p=f"{OUT}/{f:04}.png"
